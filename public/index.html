@@ -1,141 +1,518 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Altoha Services</title>
+    <title>AL TOHA - SERVICE COMPANY</title>
+    
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Google Fonts: Sora (Headings), Inter (Body), Cairo (Arabic) -->
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        brand: { bg: '#F9F6F0', card: '#FFFFFF', text: '#1A1A1A', orange: '#F5A623', gray: '#8E8E8E' }
+                        brand: {
+                            bg: '#080312',       // Deepest Purple/Black
+                            card: 'rgba(25, 12, 45, 0.4)', // Glass Card
+                            primary: '#A855F7',  // Neon Purple
+                            secondary: '#D946EF',// Fuchsia
+                            text: '#F8FAFC',
+                            muted: '#A78BFA'     // Lavender
+                        }
                     },
-                    fontFamily: { sans: ['Inter', 'sans-serif'] }
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Sora', 'sans-serif'],
+                        arabic: ['Cairo', 'sans-serif'],
+                    }
                 }
             }
         }
     </script>
+    
     <style>
-        body { font-family: 'Inter', sans-serif; background-color: #F9F6F0; -webkit-tap-highlight-color: transparent; }
+        body { background-color: #080312; color: #F8FAFC; overflow-x: hidden; }
+        
+        /* Advanced Background Animation */
+        .bg-anim {
+            position: fixed; inset: 0; z-index: -1; overflow: hidden; background-color: #080312;
+        }
+        .blob {
+            position: absolute; border-radius: 50%; filter: blur(120px); opacity: 0.3;
+            animation: float 20s infinite alternate ease-in-out;
+        }
+        .blob-1 { top: -10%; left: -10%; width: 50vw; height: 50vw; background: #7E22CE; }
+        .blob-2 { bottom: -10%; right: -10%; width: 40vw; height: 40vw; background: #D946EF; animation-delay: -5s; }
+        .blob-3 { top: 40%; left: 30%; width: 30vw; height: 30vw; background: #A855F7; animation-delay: -10s; opacity: 0.15; }
+        @keyframes float { 100% { transform: translate(10%, 10%) scale(1.2); } }
+
+        /* Glassmorphism */
+        .glass { background: rgba(25, 12, 45, 0.5); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(168, 85, 247, 0.15); }
+        
+        /* Shimmer Button Animation */
+        .btn-shimmer { position: relative; overflow: hidden; }
+        .btn-shimmer::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.3), transparent);
+            transform: skewX(-20deg); transition: 0.5s;
+        }
+        .btn-shimmer:hover::before { left: 150%; }
+
+        /* Hover Effects */
+        .hover-glow:hover { box-shadow: 0 0 30px rgba(168, 85, 247, 0.4); border-color: rgba(168, 85, 247, 0.6); transform: translateY(-3px); }
+        .feature-card:hover i { transform: scale(1.2) rotate(5deg); color: #D946EF; text-shadow: 0 0 15px rgba(217, 70, 239, 0.8); }
+        .feature-card i { transition: all 0.4s ease; }
+
+        /* Modals */
+        .modal-overlay { display: none; position: fixed; inset: 0; z-index: 1000; background: rgba(5, 2, 10, 0.8); backdrop-filter: blur(8px); align-items: center; justify-content: center; padding: 16px; opacity: 0; transition: opacity 0.3s; }
+        .modal-overlay.show { display: flex; opacity: 1; }
+        
+        /* Side Menu */
+        #side-menu { position: fixed; top: 0; right: -100%; width: 300px; height: 100dvh; background: #080312; z-index: 1000; transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1); border-left: 1px solid rgba(168, 85, 247, 0.2); display: flex; flex-direction: column; }
+        #side-menu.open { right: 0; }
+        #menu-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); z-index: 999; display: none; opacity: 0; transition: opacity 0.3s; }
+        #menu-overlay.show { display: block; opacity: 1; }
+
+        /* Scroll Reveal */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Hide Scrollbar */
         ::-webkit-scrollbar { display: none; }
-        .service-option input:checked + label { border-color: #1A1A1A; background-color: #FFF9F0; }
-        .service-option input:checked + label .radio-circle { border-color: #1A1A1A; background-color: #1A1A1A; }
-        .service-option input:checked + label .radio-dot { display: block; }
-        .service-option input:checked + label .icon-box { background-color: #F5A623; color: #fff; }
     </style>
 </head>
-<body class="text-brand-text pb-24">
+<body class="font-sans antialiased text-brand-text relative pb-20">
 
-    <header class="bg-brand-bg sticky top-0 z-50 px-4 py-3 flex justify-between items-center">
-        <button class="p-2 text-2xl"><i class="fa-solid fa-bars"></i></button>
-        <div class="flex flex-col items-center">
-            <div class="w-10 h-10 bg-gray-900 rounded-full flex items-center justify-center text-white mb-1 shadow-sm">
-                <i class="fa-solid fa-house-chimney text-brand-orange"></i>
+    <div class="bg-anim">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- ================= HEADER ================= -->
+    <header class="fixed w-full z-50 top-0 glass border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 h-20 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-primary to-brand-secondary p-[1px] shadow-lg">
+                    <div class="w-full h-full bg-[#080312] rounded-xl flex items-center justify-center overflow-hidden">
+                        <img src="https://files.catbox.moe/k5catb.png" alt="AL TOHA Logo" class="w-full h-full object-contain p-1">
+                    </div>
+                </div>
+                <div class="flex flex-col">
+                    <h1 class="font-display font-bold text-lg text-white leading-none tracking-wide" data-en="AL TOHA" data-ar="الطهى">AL TOHA</h1>
+                    <p class="text-[9px] text-brand-secondary tracking-widest uppercase mt-1" data-en="Service Company" data-ar="شركة خدمات">Service Company</p>
+                    <p class="text-[9px] text-brand-muted font-arabic" data-en="شركة الطهى للخدمات" data-ar="شركة الطهى للخدمات">شركة الطهى للخدمات</p>
+                </div>
             </div>
-            <span class="font-bold text-lg leading-none text-gray-900">ALTOHA</span>
-        </div>
-        <div class="flex items-center gap-4">
-            <button class="text-xl text-gray-600"><i class="fa-solid fa-phone"></i></button>
+
+            <!-- Right Actions -->
+            <div class="flex items-center gap-3">
+                <div class="flex items-center bg-white/5 rounded-full px-3 py-1 border border-white/10">
+                    <button onclick="setLanguage('en')" id="btn-en" class="text-[10px] font-bold text-brand-secondary transition px-1">EN</button>
+                    <span class="text-gray-600 mx-1">|</span>
+                    <button onclick="setLanguage('ar')" id="btn-ar" class="text-[10px] font-bold text-brand-muted hover:text-white transition px-1">عربي</button>
+                </div>
+                <button onclick="toggleMenu()" class="w-10 h-10 rounded-full glass flex items-center justify-center text-white hover:text-brand-secondary transition">
+                    <i class="fa-solid fa-ellipsis-vertical text-xl"></i>
+                </button>
+            </div>
         </div>
     </header>
 
-    <main class="px-4 mt-6 max-w-lg mx-auto">
-        <h1 class="text-3xl font-bold mb-6 leading-tight text-gray-900">Which service do<br>you need?</h1>
-
-        <form id="serviceForm" class="space-y-4">
-            <div class="service-option">
-                <input type="radio" name="service" id="srv1" value="Air conditioners" class="hidden">
-                <label for="srv1" class="flex items-center justify-between p-4 bg-brand-card border border-gray-200 rounded-full cursor-pointer transition-all shadow-sm">
-                    <div class="flex items-center gap-4">
-                        <div class="icon-box w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center text-xl text-gray-600 transition-colors">
-                            <i class="fa-solid fa-wind"></i>
-                        </div>
-                        <span class="font-semibold text-[15px] text-gray-800">Air conditioners</span>
-                    </div>
-                    <div class="radio-circle w-6 h-6 rounded-full border-2 border-gray-300 flex items-center justify-center">
-                        <div class="radio-dot w-2.5 h-2.5 rounded-full bg-white hidden"></div>
-                    </div>
-                </label>
-            </div>
+    <!-- ================= SIDE MENU DRAWER ================= -->
+    <div id="menu-overlay" onclick="toggleMenu()"></div>
+    <div id="side-menu">
+        <div class="p-6 flex justify-between items-center border-b border-white/10">
+            <h2 class="font-display font-bold text-xl text-white" data-en="Menu" data-ar="القائمة">Menu</h2>
+            <button onclick="toggleMenu()" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-secondary hover:text-white text-gray-400 transition"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        
+        <div class="flex-1 overflow-y-auto py-4 px-3 space-y-1">
+            <a href="#home" onclick="toggleMenu()" class="block px-4 py-3 rounded-xl hover:bg-white/5 transition flex items-center gap-3 text-sm text-gray-300 hover:text-white"><i class="fa-solid fa-house w-5 text-brand-primary"></i> <span data-en="Home" data-ar="الرئيسية">Home</span></a>
+            <a href="#services" onclick="toggleMenu()" class="block px-4 py-3 rounded-xl hover:bg-white/5 transition flex items-center gap-3 text-sm text-gray-300 hover:text-white"><i class="fa-solid fa-screwdriver-wrench w-5 text-brand-primary"></i> <span data-en="Our Services" data-ar="خدماتنا">Our Services</span></a>
+            <a href="#about" onclick="toggleMenu()" class="block px-4 py-3 rounded-xl hover:bg-white/5 transition flex items-center gap-3 text-sm text-gray-300 hover:text-white"><i class="fa-solid fa-circle-info w-5 text-brand-primary"></i> <span data-en="About Us" data-ar="من نحن">About Us</span></a>
             
-            <div class="service-option">
-                <input type="radio" name="service" id="srv3" value="Plumbing" class="hidden">
-                <label for="srv3" class="flex items-center justify-between p-4 bg-brand-card border border-gray-200 rounded-full cursor-pointer transition-all shadow-sm">
-                    <div class="flex items-center gap-4">
-                        <div class="icon-box w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center text-xl text-gray-600 transition-colors">
-                            <i class="fa-solid fa-faucet-drip"></i>
+            <!-- Order History Button -->
+            <button onclick="toggleMenu(); openHistoryModal()" class="w-full text-left px-4 py-3 rounded-xl hover:bg-white/5 transition flex items-center gap-3 text-sm text-gray-300 hover:text-white">
+                <i class="fa-solid fa-clock-rotate-left w-5 text-brand-secondary"></i> <span data-en="Order History" data-ar="سجل الطلبات">Order History</span>
+            </button>
+
+            <div class="pt-6 pb-2 px-4 text-[10px] font-bold text-gray-500 uppercase tracking-widest" data-en="Contact Us" data-ar="اتصل بنا">Contact Us</div>
+            <a href="tel:+966502370167" class="block px-4 py-3 rounded-xl hover:bg-white/5 transition flex items-center gap-3 text-sm">
+                <div class="w-8 h-8 rounded-full bg-brand-primary/20 flex items-center justify-center text-brand-primary"><i class="fa-solid fa-phone"></i></div>
+                <div>
+                    <p class="text-[10px] text-gray-500 uppercase" data-en="Hotline" data-ar="الخط الساخن">Hotline</p>
+                    <p class="font-bold text-white" dir="ltr">+966 50 237 0167</p>
+                </div>
+            </a>
+            <a href="mailto:info@altohaservices.com" class="block px-4 py-3 rounded-xl hover:bg-white/5 transition flex items-center gap-3 text-sm">
+                <div class="w-8 h-8 rounded-full bg-brand-primary/20 flex items-center justify-center text-brand-primary"><i class="fa-solid fa-envelope"></i></div>
+                <div>
+                    <p class="text-[10px] text-gray-500 uppercase" data-en="Email Us" data-ar="راسلنا">Email Us</p>
+                    <p class="font-bold text-white text-xs">info@altohaservices.com</p>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section id="home" class="pt-32 pb-12 px-4 relative z-10">
+        <div class="max-w-3xl mx-auto text-center reveal">
+            <div class="inline-block px-4 py-1.5 rounded-full bg-brand-primary/10 border border-brand-primary/30 text-brand-secondary text-[10px] font-bold tracking-widest uppercase mb-6 shadow-[0_0_15px_rgba(168,85,247,0.2)]">
+                <i class="fa-solid fa-bolt mr-1"></i> Neat & Best Services in Riyadh 🇸🇦
+            </div>
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-display font-extrabold text-white leading-tight mb-6">
+                <span data-en="Elevate Your" data-ar="ارتقِ بـ">Elevate Your</span> <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-brand-secondary" data-en="Space & Comfort." data-ar="مساحتك وراحتك.">Space & Comfort.</span>
+            </h1>
+            <p class="text-brand-muted text-sm md:text-base max-w-lg mx-auto mb-8 font-light" data-en="Riyadh's top-rated AC Maintenance & Deep Cleaning services. Fast, professional, and guaranteed." data-ar="خدمات صيانة التكييف والتنظيف العميق الأعلى تقييماً في الرياض. سريعة واحترافية ومضمونة.">Riyadh's top-rated AC Maintenance & Deep Cleaning services. Fast, professional, and guaranteed.</p>
+        </div>
+    </section>
+
+    <!-- ================= FEATURES SECTION (NEW) ================= -->
+    <section class="py-8 px-4 relative z-10">
+        <div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 reveal">
+            <!-- Feature 1 -->
+            <div class="glass rounded-xl p-4 text-center hover-glow transition duration-300 feature-card">
+                <i class="fa-solid fa-clock text-3xl text-brand-primary mb-3 block"></i>
+                <h4 class="text-sm font-bold text-white" data-en="On-time Workers" data-ar="عمال في الموعد">On-time Workers</h4>
+            </div>
+            <!-- Feature 2 -->
+            <div class="glass rounded-xl p-4 text-center hover-glow transition duration-300 feature-card">
+                <i class="fa-solid fa-user-tie text-3xl text-brand-primary mb-3 block"></i>
+                <h4 class="text-sm font-bold text-white" data-en="Skilled Workers" data-ar="عمال مهرة">Skilled Workers</h4>
+            </div>
+            <!-- Feature 3 -->
+            <div class="glass rounded-xl p-4 text-center hover-glow transition duration-300 feature-card">
+                <i class="fa-solid fa-clipboard-check text-3xl text-brand-primary mb-3 block"></i>
+                <h4 class="text-sm font-bold text-white" data-en="Standard Implementation" data-ar="تنفيذ وفق المعايير">Standard Implementation</h4>
+            </div>
+            <!-- Feature 4 -->
+            <div class="glass rounded-xl p-4 text-center hover-glow transition duration-300 feature-card">
+                <i class="fa-solid fa-truck-fast text-3xl text-brand-primary mb-3 block"></i>
+                <h4 class="text-sm font-bold text-white" data-en="Emergency Order" data-ar="طلب طوارئ">Emergency Order</h4>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SERVICES SECTION ================= -->
+    <section id="services" class="py-12 px-4 relative z-10">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-10 reveal">
+                <h2 class="text-brand-secondary font-bold tracking-widest uppercase text-[10px] mb-2" data-en="Our Expertise" data-ar="خبرتنا">Our Expertise</h2>
+                <h3 class="text-3xl font-display font-bold text-white" data-en="OUR SERVICES" data-ar="احجز بنقرة واحدة">BOOK NOW OUR SERVICES</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- AC Service -->
+                <div class="glass rounded-2xl overflow-hidden hover-glow transition duration-400 reveal flex flex-col">
+                    <div class="h-52 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover" alt="AC Service">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#080312] to-transparent opacity-80"></div>
+                        <div class="absolute top-4 right-4 bg-brand-primary text-white font-extrabold px-4 py-1.5 rounded-lg text-sm shadow-[0_0_15px_rgba(168,85,247,0.5)]">
+                            SAR 0
                         </div>
-                        <span class="font-semibold text-[15px] text-gray-800">Plumbing</span>
                     </div>
-                    <div class="radio-circle w-6 h-6 rounded-full border-2 border-gray-300 flex items-center justify-center">
-                        <div class="radio-dot w-2.5 h-2.5 rounded-full bg-white hidden"></div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-10 h-10 rounded-lg bg-brand-primary/20 flex items-center justify-center text-brand-secondary">
+                                <i class="fa-solid fa-wind text-lg"></i>
+                            </div>
+                            <h4 class="text-xl font-display font-bold text-white" data-en="AC Maintenance" data-ar="صيانة المكيفات">AC Maintenance</h4>
+                        </div>
+                        <p class="text-brand-muted text-sm mb-6 flex-1" data-en="Installation, repair, gas refill, and deep cleaning for all AC brands." data-ar="تركيب، إصلاح، تعبئة غاز، وتنظيف عميق لجميع ماركات المكيفات.">Installation, repair, gas refill, and deep cleaning for all AC brands.</p>
+                        <button onclick="openOrderModal('AC Maintenance', '0')" class="btn-shimmer w-full bg-brand-primary text-white font-bold py-3.5 rounded-xl flex items-center justify-center gap-2 text-sm shadow-lg hover:bg-brand-secondary transition">
+                            <i class="fa-brands fa-whatsapp text-lg"></i> <span data-en="Order Now" data-ar="اطلب الآن">Order Now</span>
+                        </button>
                     </div>
-                </label>
+                </div>
+
+                <!-- Cleaning Service -->
+                <div class="glass rounded-2xl overflow-hidden hover-glow transition duration-400 reveal flex flex-col" style="transition-delay: 0.1s;">
+                    <div class="h-52 overflow-hidden relative">
+                        <!-- Professional Woman Cleaner Image -->
+                        <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover" alt="Cleaning Service">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#080312] to-transparent opacity-80"></div>
+                        <div class="absolute top-4 right-4 bg-brand-primary text-white font-extrabold px-4 py-1.5 rounded-lg text-sm shadow-[0_0_15px_rgba(168,85,247,0.5)]">
+                            SAR 0
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-10 h-10 rounded-lg bg-brand-primary/20 flex items-center justify-center text-brand-secondary">
+                                <i class="fa-solid fa-broom text-lg"></i>
+                            </div>
+                            <h4 class="text-xl font-display font-bold text-white" data-en="Deep Cleaning" data-ar="التنظيف العميق">Deep Cleaning</h4>
+                        </div>
+                        <p class="text-brand-muted text-sm mb-6 flex-1" data-en="Premium cleaning for villas, apartments, sofas, and carpets." data-ar="تنظيف متميز للفلل والشقق والكنب والسجاد.">Premium cleaning for villas, apartments, sofas, and carpets.</p>
+                        <button onclick="openOrderModal('Deep Cleaning', '0')" class="btn-shimmer w-full bg-brand-primary text-white font-bold py-3.5 rounded-xl flex items-center justify-center gap-2 text-sm shadow-lg hover:bg-brand-secondary transition">
+                            <i class="fa-brands fa-whatsapp text-lg"></i> <span data-en="Order Now" data-ar="اطلب الآن">Order Now</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ABOUT & CONTACT ================= -->
+    <section id="about" class="py-12 px-4 relative z-10">
+        <div class="max-w-4xl mx-auto glass rounded-2xl overflow-hidden reveal border border-white/5 flex flex-col md:flex-row shadow-2xl">
+            
+            <!-- Map -->
+            <div class="w-full md:w-1/2 h-64 md:h-auto relative bg-black/50">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14504.348887718146!2d46.7333333!3d24.6666667!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e2f0f0f0f0f0f0f%3A0x0!2zMjTCsDQwJzAwLjAiTiA0NsKwNDQnMDAuMCJF!5e0!3m2!1sen!2ssa!4v1620000000000!5m2!1sen!2ssa" width="100%" height="100%" style="border:0; filter: invert(90%) hue-rotate(180deg) contrast(80%);" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
             </div>
 
-            <!-- ফাইল আপলোড টেস্ট সেকশন -->
-            <div class="mt-8 p-4 bg-white rounded-xl border border-gray-200 shadow-sm">
-                <p class="text-sm font-semibold mb-2">Upload a photo of the problem (Optional)</p>
-                <input type="file" id="imageUpload" class="text-sm w-full border border-gray-300 p-2 rounded">
-                <button type="button" onclick="uploadImage()" class="mt-2 w-full bg-gray-800 text-white py-2 rounded-lg text-sm">Test Upload</button>
+            <!-- Contact Info -->
+            <div class="w-full md:w-1/2 p-8 flex flex-col justify-center">
+                <h3 class="text-2xl font-display font-bold text-white mb-2" data-en="About & Contact" data-ar="حول والاتصال">About & Contact</h3>
+                <p class="text-brand-muted text-sm mb-6" data-en="AL TOHA is a premier provider in Riyadh, dedicated to excellence and precision." data-ar="الطهى هي مزود رئيسي في الرياض، مكرسة للتميز والدقة.">AL TOHA is a premier provider in Riyadh, dedicated to excellence and precision.</p>
+                
+                <div class="space-y-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-brand-primary/10 flex items-center justify-center text-brand-primary shrink-0"><i class="fa-solid fa-location-dot"></i></div>
+                        <div>
+                            <p class="font-bold text-white text-sm" data-en="An Naseem, Riyadh" data-ar="النسيم، الرياض">An Naseem, Riyadh</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-brand-primary/10 flex items-center justify-center text-brand-primary shrink-0"><i class="fa-solid fa-phone"></i></div>
+                        <div>
+                            <p class="font-bold text-white text-sm" dir="ltr">+966 50 237 0167</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-brand-primary/10 flex items-center justify-center text-brand-primary shrink-0"><i class="fa-solid fa-envelope"></i></div>
+                        <div>
+                            <p class="font-bold text-white text-sm">info@altohaservices.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="border-t border-white/10 bg-[#05020A] py-8 text-center relative z-10">
+        <div class="flex justify-center gap-3 mb-4">
+            <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-brand-secondary transition text-white"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-brand-secondary transition text-white"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-brand-secondary transition text-white"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+        <p class="text-[11px] text-brand-muted">
+            &copy; 2026 AL TOHA SERVICE COMPANY. <span data-en="All rights reserved." data-ar="جميع الحقوق محفوظة.">All rights reserved.</span>
+        </p>
+    </footer>
+
+    <!-- ================= FLOATING ACTIONS ================= -->
+    <div class="fixed bottom-6 right-6 flex flex-col gap-3 z-50">
+        <a href="tel:+966502370167" class="w-12 h-12 bg-brand-primary text-white rounded-full flex items-center justify-center text-xl shadow-[0_0_15px_rgba(168,85,247,0.5)] hover:scale-110 transition">
+            <i class="fa-solid fa-phone"></i>
+        </a>
+        <a href="https://wa.me/966502370167" target="_blank" class="w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center text-2xl shadow-[0_0_15px_rgba(37,211,102,0.5)] hover:scale-110 transition animate-bounce">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- ================= ORDER MODAL ================= -->
+    <div id="order-modal" class="modal-overlay">
+        <div class="glass w-full max-w-sm rounded-2xl p-6 relative border border-brand-primary/30">
+            <button onclick="closeOrderModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/5 flex items-center justify-center hover:bg-red-500 hover:text-white transition text-gray-400"><i class="fa-solid fa-xmark"></i></button>
+            
+            <div class="text-center mb-6">
+                <h3 class="text-xl font-display font-bold text-white" data-en="Quick Order" data-ar="طلب سريع">Quick Order</h3>
+                <div class="mt-4 bg-black/40 p-4 rounded-xl text-left border border-white/5">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-xs text-brand-muted" data-en="Service:" data-ar="الخدمة:">Service:</span>
+                        <span id="modal-service-name" class="text-brand-primary font-bold text-sm">-</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs text-brand-muted" data-en="Price:" data-ar="السعر:">Price:</span>
+                        <span id="modal-service-price" class="text-brand-secondary font-bold text-sm">- SAR</span>
+                    </div>
+                </div>
             </div>
 
-            <div class="mt-6 flex justify-end">
-                <button type="button" onclick="goToNextStep()" class="bg-brand-orange text-white font-semibold py-3 px-8 rounded-full shadow-lg flex items-center gap-2">
-                    Next <i class="fa-solid fa-arrow-right"></i>
+            <form id="modal-form" onsubmit="processOrder(event)" class="space-y-4">
+                <input type="text" id="order-name" placeholder="Your Name / اسمك" required class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:border-brand-primary text-white text-sm outline-none transition">
+                <input type="tel" id="order-phone" placeholder="Phone Number / رقم الهاتف" required class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:border-brand-primary text-white text-sm outline-none transition" dir="ltr">
+                
+                <select id="order-time" class="w-full px-4 py-3 bg-[#080312] border border-white/10 rounded-xl focus:border-brand-primary text-white text-sm outline-none transition">
+                    <option value="Immediate" data-en="Immediate" data-ar="فوري">Immediate</option>
+                    <option value="Scheduled" data-en="Scheduled" data-ar="مجدول">Scheduled</option>
+                    <option value="Emergency" data-en="Emergency" data-ar="طارئ">Emergency</option>
+                </select>
+
+                <button type="submit" class="btn-shimmer w-full bg-[#25D366] text-white font-bold py-3.5 rounded-xl hover:bg-[#1DA851] transition flex items-center justify-center gap-2 text-sm shadow-md">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> <span data-en="Confirm & Send" data-ar="تأكيد وإرسال">Confirm & Send</span>
                 </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= ORDER HISTORY MODAL ================= -->
+    <div id="history-modal" class="modal-overlay">
+        <div class="glass w-full max-w-md rounded-2xl p-6 relative border border-brand-primary/30">
+            <button onclick="closeHistoryModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/5 flex items-center justify-center hover:bg-red-500 hover:text-white transition text-gray-400"><i class="fa-solid fa-xmark"></i></button>
+            
+            <div class="mb-6 border-b border-white/10 pb-4">
+                <h3 class="text-xl font-display font-bold text-white"><i class="fa-solid fa-clock-rotate-left text-brand-secondary mr-2"></i> <span data-en="Order History" data-ar="سجل الطلبات">Order History</span></h3>
             </div>
-        </form>
-    </main>
+
+            <div id="history-list" class="space-y-3 max-h-[60vh] overflow-y-auto pr-2">
+                <!-- History items injected via JS -->
+            </div>
+        </div>
+    </div>
 
     <!-- ================= JAVASCRIPT ================= -->
     <script>
-        // ফাইল আপলোড ফাংশন (Supabase-এ ব্যাকএন্ডের মাধ্যমে পাঠাচ্ছে)
-        async function uploadImage() {
-            const fileInput = document.getElementById('imageUpload');
-            const file = fileInput.files[0];
-
-            if (!file) {
-                alert("Please select an image first!");
-                return;
-            }
-
-            const formData = new FormData();
-            formData.append('file', file);
-
-            try {
-                // এখানে আপনার Render অ্যাপের URL দিবেন (লোকালহোস্টে টেস্ট করলে http://localhost:3000)
-                const response = await fetch('/api/upload', {
-                    method: 'POST',
-                    body: formData
-                });
-
-                const data = await response.json();
-                
-                if (response.ok) {
-                    alert("File uploaded successfully! URL: " + data.url);
-                    console.log("Image URL:", data.url);
-                } else {
-                    alert("Upload failed: " + data.error);
+        // --- Scroll Reveal ---
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
                 }
-            } catch (error) {
-                console.error("Error:", error);
-                alert("Network error occurred.");
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal();
+
+        // --- Side Menu ---
+        function toggleMenu() {
+            const menu = document.getElementById('side-menu');
+            const overlay = document.getElementById('menu-overlay');
+            if (menu.classList.contains('open')) {
+                menu.classList.remove('open');
+                overlay.classList.remove('show');
+            } else {
+                menu.classList.add('open');
+                overlay.classList.add('show');
             }
         }
 
-        function goToNextStep() {
-            const selectedService = document.querySelector('input[name="service"]:checked');
-            if (!selectedService) {
-                alert("Please select a service first!");
-                return;
+        // --- Language Toggle ---
+        let currentLang = 'en';
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            document.body.className = currentLang === 'ar' ? 'font-arabic antialiased text-brand-text relative pb-20' : 'font-sans antialiased text-brand-text relative pb-20';
+
+            document.querySelectorAll('[data-en]').forEach(el => {
+                el.innerText = el.getAttribute(`data-${currentLang}`);
+            });
+
+            const btnEn = document.getElementById('btn-en');
+            const btnAr = document.getElementById('btn-ar');
+            
+            if (currentLang === 'en') {
+                btnEn.classList.add('text-brand-secondary');
+                btnAr.classList.remove('text-brand-secondary');
+            } else {
+                btnAr.classList.add('text-brand-secondary');
+                btnEn.classList.remove('text-brand-secondary');
             }
-            localStorage.setItem('altoha_selected_service', selectedService.value);
-            alert(`You selected: ${selectedService.value}. Next step (Booking form) coming soon...`);
+        }
+
+        // --- Order Process & LocalStorage History ---
+        let currentService = "";
+        let currentPrice = "";
+
+        function openOrderModal(serviceName, price) {
+            currentService = serviceName;
+            currentPrice = price;
+            document.getElementById('modal-service-name').innerText = serviceName;
+            document.getElementById('modal-service-price').innerText = price + " SAR";
+            document.getElementById('order-modal').classList.add('show');
+        }
+
+        function closeOrderModal() {
+            document.getElementById('order-modal').classList.remove('show');
+        }
+
+        function processOrder(e) {
+            e.preventDefault();
+            const name = document.getElementById('order-name').value;
+            const phone = document.getElementById('order-phone').value;
+            const time = document.getElementById('order-time').value;
+            const date = new Date().toLocaleString();
+
+            // Save to LocalStorage
+            const orderData = {
+                service: currentService,
+                price: currentPrice,
+                name: name,
+                phone: phone,
+                time: time,
+                date: date,
+                status: "Processing"
+            };
+
+            let history = JSON.parse(localStorage.getItem('altoha_orders')) || [];
+            history.unshift(orderData); 
+            localStorage.setItem('altoha_orders', JSON.stringify(history));
+
+            // Send to WhatsApp
+            const waNumber = "966502370167";
+            const text = `*NEW ORDER - AL TOHA*%0A%0A*Service:* ${currentService}%0A*Price:* ${currentPrice} SAR%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*Time:* ${time}`;
+            
+            window.open(`https://wa.me/${waNumber}?text=${text}`, '_blank');
+            closeOrderModal();
+            e.target.reset();
+            alert(currentLang === 'en' ? "Order sent! You can check it in your Order History." : "تم إرسال الطلب! يمكنك التحقق منه في سجل الطلبات الخاص بك.");
+        }
+
+        // --- Order History Logic ---
+        function openHistoryModal() {
+            const list = document.getElementById('history-list');
+            let history = JSON.parse(localStorage.getItem('altoha_orders')) || [];
+
+            if (history.length === 0) {
+                list.innerHTML = `<div class="text-center text-brand-muted py-10">
+                    <i class="fa-solid fa-box-open text-4xl mb-3 opacity-50"></i>
+                    <p class="text-sm">No orders found.</p>
+                </div>`;
+            } else {
+                list.innerHTML = history.map((order) => `
+                    <div class="bg-white/5 border border-white/10 rounded-xl p-4 mb-3 relative hover:border-brand-primary/50 transition">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-brand-primary font-bold text-sm">${order.service}</span>
+                            <span class="text-[10px] bg-brand-secondary/20 text-brand-secondary px-2 py-0.5 rounded-full border border-brand-secondary/30">${order.status}</span>
+                        </div>
+                        <p class="text-xs text-brand-muted mb-1"><i class="fa-solid fa-calendar mr-1"></i> ${order.date}</p>
+                        <p class="text-xs text-brand-muted"><i class="fa-solid fa-clock mr-1"></i> ${order.time}</p>
+                        <div class="mt-3 pt-3 border-t border-white/5 flex justify-between items-center">
+                            <span class="text-xs text-gray-300">Total</span>
+                            <span class="text-brand-secondary font-bold text-sm">${order.price} SAR</span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            document.getElementById('history-modal').classList.add('show');
+        }
+
+        function closeHistoryModal() {
+            document.getElementById('history-modal').classList.remove('show');
+        }
+
+        // Close Modals on outside click
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal-overlay')) {
+                event.target.classList.remove('show');
+            }
         }
     </script>
 </body>
