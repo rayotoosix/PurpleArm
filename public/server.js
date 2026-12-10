@@ -1,7 +1,7 @@
 const express = require('express');
 const path = require('path');
 const multer = require('multer');
-const { createClient } = require('@supabase/supabase-js');
+const { v2: cloudinary } = require('cloudinary');
 
 const app = express();
 app.use(express.json());
@@ -10,18 +10,34 @@ app.use(express.urlencoded({ extended: true }));
 // 'public' ফোল্ডার থেকে HTML ফাইল সার্ভ করা
 app.use(express.static(path.join(__dirname, 'public')));
 
-// ⚠️ আপনার Supabase Credentials
-const SUPABASE_URL = 'https://smhksyvntphchcdncdyl.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_K07Apez9CT2VeZZFoRBN0g_ijwV5tyL';
-const BUCKET_NAME = 'Ryzeem';
+// Cloudinary কনফিগারেশন
+cloudinary.config({
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME || 'Dipu',
+    api_key: process.env.CLOUDINARY_API_KEY || '381317988329464',
+    api_secret: process.env.CLOUDINARY_API_SECRET || 'BMr4C5ApexulCT0i2ct8NsCrsLo'
+});
 
-const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const hasCloudinaryConfig = () => {
+    const cfg = cloudinary.config();
+    return Boolean(cfg.cloud_name && cfg.cloud_name !== 'your_cloud_name' && cfg.api_key && cfg.api_secret);
+};
 
-// Multer সেটআপ
+// Multer মেমোরি স্টোরেজ
 const storage = multer.memoryStorage();
-const upload = multer({ storage: storage });
+const upload = multer({ storage });
 
-// অর্ডার সাবমিট API (Supabase Storage -> Ryzeem bucket)
+// Helper: Buffer থেকে Cloudinary-তে আপলোড
+function uploadBufferToCloudinary(buffer, options = {}) {
+    return new Promise((resolve, reject) => {
+        const stream = cloudinary.uploader.upload_stream(options, (error, result) => {
+            if (error) return reject(error);
+            resolve(result);
+        });
+        stream.end(buffer);
+    });
+}
+
+// অর্ডার সাবমিট API
 app.post('/api/order', async (req, res) => {
     try {
         const { orderId, service, type, name, phone, address, date } = req.body || {};
@@ -45,64 +61,54 @@ app.post('/api/order', async (req, res) => {
             createdAt: new Date().toISOString()
         };
 
-        const filePath = `orders/${orderRecord.orderId}.json`;
-        const fileBuffer = Buffer.from(JSON.stringify(orderRecord, null, 2), 'utf8');
-
-        const { error: storageError } = await supabase.storage
-            .from(BUCKET_NAME)
-            .upload(filePath, fileBuffer, {
-                contentType: 'application/json',
-                upsert: true
+        // Cloudinary কনফিগার করা থাকলে অর্ডারের JSON ব্যাকআপ raw ফাইল হিসেবে সেভ হবে
+        let backupUrl = null;
+        if (hasCloudinaryConfig()) {
+            const jsonBuffer = Buffer.from(JSON.stringify(orderRecord, null, 2), 'utf8');
+            const cloudRes = await uploadBufferToCloudinary(jsonBuffer, {
+                folder: 'altoha/orders',
+                public_id: orderRecord.orderId,
+                resource_type: 'raw',
+                overwrite: true
             });
-
-        if (storageError) {
-            console.error('Supabase Order Storage Error:', storageError);
-            return res.status(500).json({
-                success: false,
-                message: storageError.message || 'Failed to save order in Supabase storage.'
-            });
+            backupUrl = cloudRes.secure_url;
         }
 
         return res.status(200).json({
             success: true,
             orderId: orderRecord.orderId,
+            backupUrl,
             message: 'Order received successfully.'
         });
     } catch (error) {
         console.error('Order API Error:', error);
         return res.status(500).json({
             success: false,
-            message: 'Server error while processing order.'
+            message: error.message || 'Server error while processing order.'
         });
     }
 });
 
-// ফাইল আপলোড API
+// ফাইল/ছবি আপলোড API (Cloudinary)
 app.post('/api/upload', upload.single('file'), async (req, res) => {
     try {
         if (!req.file) {
             return res.status(400).json({ error: 'No file uploaded' });
         }
 
-        const file = req.file;
-        const fileName = `${Date.now()}-${file.originalname.replace(/\s+/g, '-')}`;
+        if (!hasCloudinaryConfig()) {
+            return res.status(500).json({ error: 'Cloudinary cloud_name is not configured' });
+        }
 
-        const { data, error } = await supabase.storage
-            .from(BUCKET_NAME)
-            .upload(fileName, file.buffer, {
-                contentType: file.mimetype,
-                upsert: false
-            });
-
-        if (error) throw error;
-
-        const { data: urlData } = supabase.storage
-            .from(BUCKET_NAME)
-            .getPublicUrl(fileName);
+        const result = await uploadBufferToCloudinary(req.file.buffer, {
+            folder: 'altoha/uploads',
+            resource_type: 'auto'
+        });
 
         res.status(200).json({
             message: 'File uploaded successfully',
-            url: urlData.publicUrl
+            url: result.secure_url,
+            publicId: result.public_id
         });
     } catch (error) {
         console.error('Upload Error:', error);
