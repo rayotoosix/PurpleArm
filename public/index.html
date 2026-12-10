@@ -1,720 +1,1084 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" class="scroll-smooth">
+<html lang="en" dir="ltr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>AL TOHA - SERVICE COMPANY</title>
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts: Clean & Professional -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            bg: '#FFFFFF',       
-                            surface: '#F3F4F6',  
-                            blue: '#2563EB',     
-                            yellow: '#F59E0B',   
-                            dark: '#111827',     
-                            muted: '#6B7280'     
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        heading: ['Poppins', 'sans-serif'],
-                        feature: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        arabic: ['"IBM Plex Sans Arabic"', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    
-    <style>
-        body { background-color: #FFFFFF; color: #111827; overflow-x: hidden; }
-        
-        .service-card { transition: all 0.25s ease; border: 1px solid #E5E7EB; }
-        .service-card:hover { border-color: #CBD5E1; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05); }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AL TOHA SERVICE COMPANY — An Naseem, Riyadh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-2: #182234;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --accent: #38bdf8;
+      --success: #10b981;
+      --border: rgba(148, 163, 184, 0.16);
+      --radius: 18px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
 
-        /* Sequential Letter-by-Letter Black -> Clean Blue Animation */
-        @keyframes letterBlackToBlue {
-            0%, 100% {
-                color: #111827;
-                -webkit-text-stroke: 0;
-                text-shadow: none;
-            }
-            35%, 65% {
-                color: #2563EB;
-                -webkit-text-stroke: 0;
-                text-shadow: none;
-            }
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        .wave-letter {
-            display: inline-block;
-            -webkit-text-stroke: 0;
-            text-shadow: none;
-            animation: letterBlackToBlue 2.4s ease-in-out infinite;
-        }
+    html {
+      scroll-behavior: smooth;
+    }
 
-        /* Advanced Order Modal Backdrop */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            z-index: 1000;
-            background: rgba(15, 23, 42, 0.58);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-            opacity: 0;
-            transition: opacity 0.25s ease;
-        }
-        .modal-overlay.show { display: flex; opacity: 1; }
-        
-        .modal-content {
-            transform: translateY(20px) scale(0.97);
-            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .modal-overlay.show .modal-content {
-            transform: translateY(0) scale(1);
-        }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+      background: radial-gradient(circle at top right, rgba(37, 99, 235, 0.18), transparent 40%),
+                  radial-gradient(circle at bottom left, rgba(56, 189, 248, 0.12), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
 
-        /* Clean & Refined Input Fields */
-        .modern-field {
-            background-color: #F8FAFC;
-            border: 1px solid #E2E8F0;
-            box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03);
-            transition: all 0.2s ease;
-        }
-        .modern-field:focus {
-            background-color: #FFFFFF;
-            border-color: #2563EB;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
-            outline: none;
-        }
+    [dir="rtl"] body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+    }
 
-        /* Service Type Selector Pills */
-        .type-pill {
-            transition: all 0.2s ease;
-            border: 1px solid #E2E8F0;
-            background-color: #F8FAFC;
-            color: #475569;
-        }
-        .type-pill.active {
-            background-color: #EFF6FF;
-            border-color: #2563EB;
-            color: #1D4ED8;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
-        }
-        .type-pill.emergency.active {
-            background-color: #FFFBEB;
-            border-color: #D97706;
-            color: #B45309;
-            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.1);
-        }
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
 
-        /* Plain Icon Row + Professional Font for Why Choose Al Toha */
-        .why-plain-row {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 8px 2px;
-            background: transparent;
-            border: none;
-            box-shadow: none;
-        }
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(9, 13, 22, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
 
-        .why-plain-icon {
-            color: #2563EB;
-            font-size: 15px;
-            width: 20px;
-            text-align: center;
-            flex-shrink: 0;
-        }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 12px;
+    }
 
-        .why-plain-text {
-            font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', sans-serif;
-            font-size: 14px;
-            font-weight: 600;
-            letter-spacing: -0.01em;
-            color: #0F172A;
-            background: transparent;
-            padding: 0;
-            border-radius: 0;
-        }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
 
-        /* Hide Scrollbar */
-        ::-webkit-scrollbar { display: none; }
-    </style>
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.75);
+      flex-shrink: 0;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #1d4ed8);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px rgba(37, 99, 235, 0.45);
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 48px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-size: clamp(32px, 6vw, 56px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
+      opacity: 0;
+      transform: translateY(18px);
+      animation: heroReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .hero-title span {
+      background: linear-gradient(90deg, #60a5fa, #38bdf8, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      max-width: 640px;
+      color: var(--muted);
+      font-size: 16px;
+      margin-bottom: 28px;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: heroReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: heroReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.32s forwards;
+    }
+
+    @keyframes heroReveal {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Section Headings */
+    .section {
+      padding: 36px 0 56px;
+    }
+
+    .section-head {
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: clamp(22px, 3.5vw, 30px);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .service-card {
+      background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    .service-img-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #0b1120;
+      overflow: hidden;
+    }
+
+    .service-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .service-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .service-title {
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .service-desc {
+      color: var(--muted);
+      font-size: 13.8px;
+      flex: 1;
+    }
+
+    /* Why Choose Us */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .feature-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .feature-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .feature-text {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .footer-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(3, 7, 18, 0.76);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-box {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 22px;
+      box-shadow: var(--shadow);
+      transform: translateY(14px) scale(0.97);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.open .modal-box {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .modal-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .field-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .field-input:focus {
+      border-color: var(--accent);
+    }
+
+    .selected-service-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(37, 99, 235, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+
+    .type-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .type-btn {
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .type-btn.active {
+      border-color: var(--accent);
+      background: rgba(37, 99, 235, 0.22);
+      color: #fff;
+    }
+
+    .submit-btn {
+      width: 100%;
+      height: 46px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--primary), #1d4ed8);
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    /* History List */
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .history-item {
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .history-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-weight: 800;
+    }
+
+    .history-id {
+      color: var(--accent);
+    }
+
+    .history-status {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+    }
+
+    /* Premium Booking Confirmed Modal */
+    .altoha-confirm-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(5, 9, 18, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .altoha-confirm-overlay.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .altoha-confirm-card {
+      position: relative;
+      width: 100%;
+      max-width: 410px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      color: #111827;
+      border-radius: 22px;
+      padding: 26px 22px 22px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(37, 99, 235, 0.16);
+      transform: translateY(18px) scale(0.96);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .altoha-confirm-overlay.is-open .altoha-confirm-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .altoha-confirm-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .altoha-confirm-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.12);
+      color: #2563eb;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+
+    .altoha-confirm-check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .altoha-confirm-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #111827;
+      margin-bottom: 6px;
+    }
+
+    .altoha-confirm-sub {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #4b5563;
+      margin-bottom: 18px;
+    }
+
+    .altoha-confirm-summary {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .altoha-confirm-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .altoha-confirm-row span {
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .altoha-confirm-row strong {
+      color: #0f172a;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .altoha-status-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #fef08a;
+      color: #111827 !important;
+      font-size: 11.5px;
+      font-weight: 800 !important;
+    }
+
+    .altoha-confirm-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 10px;
+    }
+
+    .altoha-btn-secondary,
+    .altoha-btn-primary {
+      height: 44px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .altoha-btn-secondary {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #111827;
+    }
+
+    .altoha-btn-primary {
+      border: none;
+      background: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.28);
+    }
+  </style>
 </head>
-<body class="font-sans antialiased relative pb-20">
-
-    <!-- ================= HEADER ================= -->
-    <header class="fixed w-full z-50 top-0 bg-white border-b border-gray-200 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 h-20 flex justify-between items-center">
-            <button onclick="toggleMenu()" class="w-10 h-10 flex items-center justify-center text-gray-600 hover:text-brand-blue transition">
-                <i class="fa-solid fa-bars text-2xl"></i>
-            </button>
-
-            <div class="flex items-center gap-3 absolute left-1/2 -translate-x-1/2">
-                <img src="https://files.catbox.moe/r3h6d2.jpg" alt="AL TOHA Logo" class="h-10 w-auto object-contain rounded">
-                <div class="flex flex-col hidden sm:flex">
-                    <h1 class="font-heading font-bold text-lg tracking-wide leading-none text-brand-blue" data-en="AL TOHA" data-ar="الطهى">AL TOHA</h1>
-                    <p class="text-[9px] text-brand-yellow font-bold uppercase tracking-widest mt-0.5" data-en="Service Company" data-ar="شركة خدمات">Service Company</p>
-                </div>
-            </div>
-
-            <div class="flex items-center gap-3">
-                <button onclick="toggleLanguage()" class="text-xs font-bold text-gray-600 hover:text-brand-blue px-3 py-1.5 bg-gray-50 rounded-lg border border-gray-200 transition" id="lang-btn">
-                    عربي
-                </button>
-                <a href="tel:+966502370167" class="w-10 h-10 rounded-full flex items-center justify-center text-brand-yellow hover:bg-yellow-50 transition">
-                    <i class="fa-solid fa-phone-volume text-xl"></i>
-                </a>
-            </div>
-        </div>
-    </header>
-
-    <!-- ================= SIDE MENU ================= -->
-    <div id="menu-overlay" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-[999] hidden transition-opacity" onclick="toggleMenu()"></div>
-    <div id="side-menu" class="fixed top-0 left-[-100%] w-[300px] h-full bg-white z-[1000] transition-all duration-300 shadow-2xl flex flex-col">
-        <div class="p-6 border-b border-gray-100 flex items-center gap-3">
-            <img src="https://files.catbox.moe/r3h6d2.jpg" alt="Logo" class="h-12 w-auto rounded">
-            <div>
-                <h2 class="font-heading font-bold text-lg text-brand-blue" data-en="AL TOHA" data-ar="الطهى">AL TOHA</h2>
-                <p class="text-xs text-gray-500" data-en="Service Company" data-ar="شركة خدمات">Service Company</p>
-            </div>
-        </div>
-        
-        <div class="flex-1 overflow-y-auto py-6 px-6">
-            <div class="space-y-4">
-                <a href="#about" onclick="toggleMenu()" class="block text-lg font-medium text-gray-700 hover:text-brand-blue transition" data-en="About Us" data-ar="من نحن">About Us</a>
-                <a href="#services" onclick="toggleMenu()" class="block text-lg font-medium text-gray-700 hover:text-brand-blue transition" data-en="Our Services" data-ar="خدماتنا">Our Services</a>
-                <a href="#prices" onclick="toggleMenu()" class="block text-lg font-medium text-gray-700 hover:text-brand-blue transition" data-en="Prices" data-ar="الأسعار">Prices</a>
-                <button onclick="toggleMenu(); openHistoryModal()" class="block text-lg font-medium text-gray-700 hover:text-brand-blue transition text-left w-full" data-en="Order History" data-ar="سجل الطلبات">Order History</button>
-                <a href="#contact" onclick="toggleMenu()" class="block text-lg font-medium text-gray-700 hover:text-brand-blue transition" data-en="Contact" data-ar="اتصل بنا">Contact</a>
-            </div>
-
-            <div class="mt-10 pt-8 border-t border-gray-100">
-                <p class="text-xs font-bold text-brand-yellow uppercase tracking-widest mb-3" data-en="Newsletter" data-ar="النشرة الإخبارية">Newsletter</p>
-                <p class="text-sm text-gray-500 mb-4" data-en="Maintenance tips and seasonal offers, once a month." data-ar="نصائح الصيانة والعروض الموسمية، مرة واحدة في الشهر.">Maintenance tips and seasonal offers, once a month.</p>
-                <form onsubmit="event.preventDefault(); alert('Subscribed!');" class="flex flex-col gap-3">
-                    <input type="email" placeholder="Your email address" required class="w-full px-4 py-3 rounded-full border border-gray-300 focus:border-brand-blue text-sm outline-none">
-                    <button type="submit" class="w-full bg-brand-yellow text-white font-bold py-3 rounded-full hover:bg-yellow-600 transition" data-en="Subscribe" data-ar="اشترك">Subscribe</button>
-                </form>
-            </div>
-        </div>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        <span id="brandName">AL TOHA SERVICE COMPANY</span>
+      </a>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-ghost" id="historyBtn">Order History</button>
+        <button type="button" class="btn btn-ghost" id="langToggleBtn">العربية</button>
+      </div>
     </div>
+  </header>
 
-    <!-- ================= HERO SECTION ================= -->
-    <section id="home" class="pt-28 pb-12 px-4 bg-gray-50 border-b border-gray-200">
-        <div class="max-w-4xl mx-auto">
-            <div class="text-xs text-gray-400 mb-6 flex items-center gap-2 font-medium">
-                <span data-en="Home" data-ar="الرئيسية">Home</span> <i class="fa-solid fa-chevron-right text-[8px] rtl:rotate-180"></i> <span class="text-gray-700" data-en="Appointments" data-ar="المواعيد">Appointments</span>
-            </div>
-
-            <h1 id="hero-company-title" class="font-heading font-bold text-[22px] sm:text-4xl md:text-5xl text-brand-dark leading-tight tracking-tight mb-2 whitespace-nowrap"></h1>
-
-            <h2 class="font-heading font-semibold text-lg sm:text-xl text-brand-yellow mb-4" data-en="Book an appointment" data-ar="احجز موعدا">Book an appointment</h2>
-
-            <p class="text-gray-500 text-sm md:text-base max-w-lg" data-en="Choose the service, property type and a time that suits you, and we'll call to confirm." data-ar="اختر الخدمة ونوع العقار والوقت الذي يناسبك، وسنتصل لتأكيد الحجز.">Choose the service, property type and a time that suits you, and we'll call to confirm.</p>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge" id="heroBadge">An Naseem, Riyadh • 24/7 Dispatch</div>
+        <h1 class="hero-title" id="heroTitle">
+          Reliable Home &amp; Commercial <span>Maintenance</span>
+        </h1>
+        <p class="hero-sub" id="heroSub">
+          Fast, licensed, and professional AC &amp; cleaning services across An Naseem, Riyadh with transparent care and prompt response.
+        </p>
+        <div class="hero-cta">
+          <button type="button" class="btn btn-primary" id="heroBookBtn">Book Appointment</button>
+          <a href="#services" class="btn btn-ghost" id="heroServicesBtn">Explore Services</a>
         </div>
+      </div>
     </section>
 
-    <!-- ================= SERVICES SECTION ================= -->
-    <section id="services" class="py-12 px-4 bg-white">
-        <div class="max-w-4xl mx-auto">
-            <h2 class="font-heading font-bold text-2xl text-brand-dark mb-6" data-en="Which service do you need?" data-ar="ما هي الخدمة التي تحتاجها؟">Which service do you need?</h2>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <!-- AC Service -->
-                <div class="service-card bg-white rounded-xl overflow-hidden flex flex-col p-6">
-                    <div class="flex items-center gap-4 mb-4">
-                        <div class="w-12 h-12 rounded-full bg-gray-50 flex items-center justify-center text-brand-blue">
-                            <i class="fa-solid fa-wind text-xl"></i>
-                        </div>
-                        <h3 class="font-heading font-bold text-lg text-brand-dark" data-en="Air Conditioners" data-ar="المكيفات">Air Conditioners</h3>
-                    </div>
-                    <img src="https://files.catbox.moe/xsqpix.png" alt="Air Conditioner Service" class="w-full h-40 object-cover rounded-lg mb-4">
-                    <p class="text-sm text-gray-500 mb-4" data-en="We offer complete installation, repair, gas refill, and deep cleaning for all AC types." data-ar="نقدم تركيب وإصلاح وتعبئة غاز وتنظيف عميق لجميع أنواع المكيفات.">We offer complete installation, repair, gas refill, and deep cleaning for all AC types.</p>
-                    <div class="flex justify-between items-center mt-auto pt-3 border-t border-gray-100">
-                        <span class="text-sm font-semibold text-gray-500" data-en="Starting from" data-ar="ابتداء من">Starting from</span>
-                        <span class="text-brand-yellow font-bold text-lg">SAR 0</span>
-                    </div>
-                    <button type="button" onclick="openOrderModal('AC Maintenance', 'صيانة المكيفات')" class="mt-4 w-full bg-slate-950 hover:bg-slate-800 text-white font-semibold py-2.5 rounded-xl text-sm transition active:scale-[0.99] cursor-pointer" data-en="Order Now" data-ar="اطلب الآن">
-                        Order Now
-                    </button>
-                </div>
-
-                <!-- Cleaning Service -->
-                <div class="service-card bg-white rounded-xl overflow-hidden flex flex-col p-6">
-                    <div class="flex items-center gap-4 mb-4">
-                        <div class="w-12 h-12 rounded-full bg-gray-50 flex items-center justify-center text-brand-blue">
-                            <i class="fa-solid fa-broom text-xl"></i>
-                        </div>
-                        <h3 class="font-heading font-bold text-lg text-brand-dark" data-en="Deep Cleaning" data-ar="تنظيف عميق">Deep Cleaning</h3>
-                    </div>
-                    <img src="https://files.catbox.moe/3n1a2l.jpg" alt="Deep Cleaning Service" class="w-full h-40 object-cover rounded-lg mb-4">
-                    <p class="text-sm text-gray-500 mb-4" data-en="Our premium cleaning covers villas, apartments, sofas, and carpets with professional care." data-ar="يغطي تنظيفنا المتميز الفلل والشقق والكنب والسجاد بعناية احترافية.">Our premium cleaning covers villas, apartments, sofas, and carpets with professional care.</p>
-                    <div class="flex justify-between items-center mt-auto pt-3 border-t border-gray-100">
-                        <span class="text-sm font-semibold text-gray-500" data-en="Starting from" data-ar="ابتداء من">Starting from</span>
-                        <span class="text-brand-yellow font-bold text-lg">SAR 0</span>
-                    </div>
-                    <button type="button" onclick="openOrderModal('Deep Cleaning', 'تنظيف عميق')" class="mt-4 w-full bg-slate-950 hover:bg-slate-800 text-white font-semibold py-2.5 rounded-xl text-sm transition active:scale-[0.99] cursor-pointer" data-en="Order Now" data-ar="اطلب الآن">
-                        Order Now
-                    </button>
-                </div>
-            </div>
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="servicesHeading">Our Services</h2>
+          <p class="section-desc" id="servicesSub">Select a service to schedule your visit in minutes.</p>
         </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-img-wrap">
+              <img src="xsqpix.png" alt="AC Maintenance" />
+            </div>
+            <div class="service-body">
+              <h3 class="service-title" id="acTitle">AC Maintenance</h3>
+              <p class="service-desc" id="acDesc">
+                Complete inspection, coil &amp; filter servicing, cooling optimization, and rapid troubleshooting for split and central AC units.
+              </p>
+              <button type="button" class="btn btn-primary book-service-btn" data-service="AC Maintenance">
+                Book AC Maintenance
+              </button>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-img-wrap">
+              <img src="3n1a2l.jpg" alt="Deep Cleaning" />
+            </div>
+            <div class="service-body">
+              <h3 class="service-title" id="cleanTitle">Deep Cleaning</h3>
+              <p class="service-desc" id="cleanDesc">
+                Thorough residential and commercial sanitization, floor &amp; surface detailing, and hygienic deep cleaning by trained staff.
+              </p>
+              <button type="button" class="btn btn-primary book-service-btn" data-service="Deep Cleaning">
+                Book Deep Cleaning
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <!-- ================= WHY CHOOSE US ================= -->
-    <section class="py-12 px-4 bg-gray-50 border-y border-gray-200">
-        <div class="max-w-xl mx-auto">
-            <h2 class="font-heading font-bold text-2xl text-brand-dark mb-6 text-center" data-en="Why Choose Al Toha?" data-ar="لماذا تختار الطهى؟">Why Choose Al Toha?</h2>
-            <div class="flex flex-col gap-2">
-                <div class="why-plain-row">
-                    <i class="fa-solid fa-certificate why-plain-icon"></i>
-                    <span class="why-plain-text" data-en="Verified Licensed Business" data-ar="نشاط مرخص ومعتمد">Verified Licensed Business</span>
-                </div>
-                <div class="why-plain-row">
-                    <i class="fa-solid fa-users why-plain-icon"></i>
-                    <span class="why-plain-text" data-en="Skilled Service Team" data-ar="فريق خدمة ماهر">Skilled Service Team</span>
-                </div>
-                <div class="why-plain-row">
-                    <i class="fa-solid fa-wrench why-plain-icon"></i>
-                    <span class="why-plain-text" data-en="Skilled Technician" data-ar="فني ماهر">Skilled Technician</span>
-                </div>
-                <div class="why-plain-row">
-                    <i class="fa-solid fa-bolt why-plain-icon"></i>
-                    <span class="why-plain-text" data-en="Affordable Professional Care" data-ar="عناية احترافية بأسعار مناسبة">Affordable Professional Care</span>
-                </div>
-                <div class="why-plain-row">
-                    <i class="fa-solid fa-clock why-plain-icon"></i>
-                    <span class="why-plain-text" data-en="24/7 - Service Available" data-ar="24/7 - الخدمة متاحة">24/7 - Service Available</span>
-                </div>
-            </div>
+    <section class="section" id="why-us">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="whyHeading">Why Choose Us</h2>
+          <p class="section-desc" id="whySub">Built on trust, technical skill, and dependable service in Riyadh.</p>
         </div>
-    </section>
 
-    <!-- ================= ABOUT & CONTACT ================= -->
-    <section id="about" class="py-12 px-4 bg-white">
-        <div class="max-w-4xl mx-auto">
-            <div class="mb-8">
-                <h2 class="font-heading font-bold text-2xl text-brand-dark mb-2" data-en="About Us" data-ar="من نحن">About Us</h2>
-                <p class="text-gray-600 text-sm leading-relaxed" data-en="AL TOHA is a Saudi company founded to provide residential and commercial building maintenance and cleaning services. We serve public and private sector facilities on annual contracts and emergency visits." data-ar="الطهى هي شركة سعودية تأسست لتقديم خدمات صيانة وتنظيف المباني السكنية والتجارية. نحن نخدم مرافق القطاعين العام والخاص بعقود سنوية وزيارات طوارئ.">
-                    AL TOHA is a Saudi company founded to provide residential and commercial building maintenance and cleaning services. We serve public and private sector facilities on annual contracts and emergency visits.
-                </p>
-            </div>
-
-            <!-- Unified Number -->
-            <div class="mb-6">
-                <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2" data-en="Unified Number" data-ar="الرقم الموحد">Unified Number</p>
-                <div class="flex items-center gap-3">
-                    <span class="text-2xl font-bold text-brand-dark" dir="ltr">+966 50 237 0167</span>
-                    <a href="tel:+966502370167" class="w-10 h-10 rounded-full bg-gray-800 text-white flex items-center justify-center"><i class="fa-solid fa-phone"></i></a>
-                    <a href="https://wa.me/966502370167" class="w-10 h-10 rounded-full bg-[#25D366] text-white flex items-center justify-center"><i class="fa-brands fa-whatsapp text-lg"></i></a>
-                </div>
-                <p class="text-sm text-gray-500 mt-2 flex items-center gap-2"><i class="fa-solid fa-envelope"></i> info@altohaservices.com</p>
-            </div>
-
-            <!-- Direct Booking Lines -->
-            <div class="bg-gray-50 p-6 rounded-xl border border-gray-200 mb-8">
-                <h3 class="text-xs font-bold text-brand-yellow uppercase tracking-widest mb-4" data-en="Direct Booking Lines" data-ar="خطوط الحجز المباشر">Direct Booking Lines</h3>
-                <div class="space-y-3">
-                    <div class="flex justify-between items-center bg-white p-3 rounded-lg border border-gray-100 shadow-sm">
-                        <div class="flex items-center gap-3">
-                            <img src="https://flagcdn.com/w20/sa.png" alt="Saudi Flag" class="w-5 h-auto rounded-sm">
-                            <span class="font-bold text-brand-dark text-sm" dir="ltr">+966 11 500 1257</span>
-                        </div>
-                        <div class="flex gap-2">
-                            <a href="tel:+966115001257" class="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center text-gray-600 border border-gray-200 hover:bg-gray-100"><i class="fa-solid fa-phone text-xs"></i></a>
-                        </div>
-                    </div>
-                    <div class="flex justify-between items-center bg-white p-3 rounded-lg border border-gray-100 shadow-sm">
-                        <div class="flex items-center gap-3">
-                            <img src="https://flagcdn.com/w20/sa.png" alt="Saudi Flag" class="w-5 h-auto rounded-sm">
-                            <span class="font-bold text-brand-dark text-sm" dir="ltr">+966 11 500 1258</span>
-                        </div>
-                        <div class="flex gap-2">
-                            <a href="tel:+966115001258" class="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center text-gray-600 border border-gray-200 hover:bg-gray-100"><i class="fa-solid fa-phone text-xs"></i></a>
-                        </div>
-                    </div>
-                    <div class="flex justify-between items-center bg-white p-3 rounded-lg border border-gray-100 shadow-sm">
-                        <div class="flex items-center gap-3">
-                            <img src="https://flagcdn.com/w20/sa.png" alt="Saudi Flag" class="w-5 h-auto rounded-sm">
-                            <span class="font-bold text-brand-dark text-sm" dir="ltr">+966 59 983 9850</span>
-                        </div>
-                        <div class="flex gap-2">
-                            <a href="tel:+966599839850" class="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center text-gray-600 border border-gray-200 hover:bg-gray-100"><i class="fa-solid fa-phone text-xs"></i></a>
-                        </div>
-                    </div>
-                    <div class="flex justify-between items-center bg-white p-3 rounded-lg border border-gray-100 shadow-sm">
-                        <div class="flex items-center gap-3">
-                            <img src="https://flagcdn.com/w20/sa.png" alt="Saudi Flag" class="w-5 h-auto rounded-sm">
-                            <span class="font-bold text-brand-dark text-sm" dir="ltr">+966 59 839 6824</span>
-                        </div>
-                        <div class="flex gap-2">
-                            <a href="tel:+966598396824" class="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center text-gray-600 border border-gray-200 hover:bg-gray-100"><i class="fa-solid fa-phone text-xs"></i></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Google Map Location -->
-            <div class="mb-8">
-                <h3 class="text-xs font-bold text-brand-yellow uppercase tracking-widest mb-3" data-en="Our Location" data-ar="موقعنا">Our Location</h3>
-                <div class="h-64 rounded-xl overflow-hidden border border-gray-200 shadow-sm relative mb-4">
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14504.348887718146!2d46.7333333!3d24.6666667!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e2f0f0f0f0f0f0f%3A0x0!2zMjTCsDQwJzAwLjAiTiA0NsKwNDQnMDAuMCJF!5e0!3m2!1sen!2ssa!4v1620000000000!5m2!1sen!2ssa" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                </div>
-                <div class="flex items-center gap-3 bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
-                    <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-brand-blue">
-                        <i class="fa-solid fa-location-dot text-lg"></i>
-                    </div>
-                    <div>
-                        <h4 class="text-sm font-bold text-brand-dark" data-en="An Naseem, Riyadh" data-ar="النسيم، الرياض">An Naseem, Riyadh</h4>
-                        <p class="text-xs text-gray-500" data-en="Saudi Arabia" data-ar="المملكة العربية السعودية">Saudi Arabia</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Social Icons -->
-            <div class="mb-8">
-                <h3 class="text-xs font-bold text-brand-yellow uppercase tracking-widest mb-4 text-center" data-en="Follow Us" data-ar="تابعنا">Follow Us</h3>
-                <div class="flex justify-center gap-4">
-                    <a href="#" class="w-12 h-12 rounded-full bg-gray-50 flex items-center justify-center text-gray-600 border border-gray-200 hover:bg-blue-600 hover:text-white transition shadow-sm hover:shadow-lg">
-                        <i class="fa-brands fa-facebook-f text-xl"></i>
-                    </a>
-                    <a href="#" class="w-12 h-12 rounded-full bg-gray-50 flex items-center justify-center text-gray-600 border border-gray-200 hover:bg-pink-600 hover:text-white transition shadow-sm hover:shadow-lg">
-                        <i class="fa-brands fa-instagram text-xl"></i>
-                    </a>
-                    <a href="#" class="w-12 h-12 rounded-full bg-gray-50 flex items-center justify-center text-gray-600 border border-gray-200 hover:bg-black hover:text-white transition shadow-sm hover:shadow-lg">
-                        <i class="fa-brands fa-tiktok text-xl"></i>
-                    </a>
-                </div>
-            </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-tag">01 • Trust</div>
+            <div class="feature-title">Verified Licensed Business</div>
+            <div class="feature-text">Officially registered and compliant service operations.</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-tag">02 • Team</div>
+            <div class="feature-title">Skilled Service Team</div>
+            <div class="feature-text">Disciplined staff trained for clean and careful execution.</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-tag">03 • Expertise</div>
+            <div class="feature-title">Skilled Technician</div>
+            <div class="feature-text">Accurate diagnostics and reliable repairs every time.</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-tag">04 • Value</div>
+            <div class="feature-title">Affordable Professional Care</div>
+            <div class="feature-text">Fair pricing without compromising quality standards.</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-tag">05 • Anytime</div>
+            <div class="feature-title">24/7 Availability</div>
+            <div class="feature-text">Round-the-clock support for standard and urgent calls.</div>
+          </div>
         </div>
+      </div>
     </section>
+  </main>
 
-    <!-- ================= FIXED BOTTOM BAR ================= -->
-    <div class="fixed bottom-0 left-0 w-full bg-brand-dark border-t border-gray-800 p-2 flex justify-between items-center z-50">
-        <a href="tel:+966502370167" class="flex-1 bg-brand-yellow text-brand-dark font-bold py-2.5 rounded-full flex items-center justify-center gap-2 shadow-lg text-sm">
-            <i class="fa-solid fa-phone"></i> +966 50 237 0167
-        </a>
-        <button onclick="openOrderModal('General Service', 'خدمة عامة')" class="flex-1 ml-2 border border-white/20 text-white font-bold py-2.5 rounded-full flex items-center justify-center gap-2 hover:bg-white/10 transition text-sm">
-            <i class="fa-regular fa-calendar-check"></i> Book Service
+  <footer>
+    <div class="container footer-wrap">
+      <div><strong>AL TOHA SERVICE COMPANY</strong> — An Naseem, Riyadh</div>
+      <div>© <span id="yearSpan">2026</span> All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- Book Appointment Modal -->
+  <div class="modal-backdrop" id="bookingModal" aria-hidden="true">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="closeBookingModal" aria-label="Close">✕</button>
+      <h3 class="modal-title" id="bookingModalTitle">Book Appointment</h3>
+      <p class="modal-sub" id="bookingModalSub">Fill details to schedule your visit</p>
+
+      <div class="selected-service-pill">
+        <span style="color: var(--muted); font-weight: 700;">SERVICE</span>
+        <strong id="selectedServiceLabel">AC Maintenance</strong>
+      </div>
+
+      <form id="orderForm">
+        <div class="field-group">
+          <label class="field-label" for="customerName">Full Name</label>
+          <input class="field-input" type="text" id="customerName" name="name" placeholder="Enter your name" required />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="customerPhone">Phone Number</label>
+          <input class="field-input" type="tel" id="customerPhone" name="phone" placeholder="05XXXXXXXX" required />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="customerAddress">Address (An Naseem / Riyadh)</label>
+          <input class="field-input" type="text" id="customerAddress" name="address" placeholder="Street, building, district" required />
+        </div>
+
+        <div class="type-grid">
+          <button type="button" class="type-btn active" data-type="Standard">Standard</button>
+          <button type="button" class="type-btn" data-type="Emergency">Emergency</button>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitOrderBtn">Confirm Booking</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Order History Modal -->
+  <div class="modal-backdrop" id="historyModal" aria-hidden="true">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="closeHistoryModal" aria-label="Close">✕</button>
+      <h3 class="modal-title">Order History</h3>
+      <p class="modal-sub">Your recent bookings on this device</p>
+      <div class="history-list" id="historyListContainer"></div>
+    </div>
+  </div>
+
+  <!-- Premium Booking Confirmed Modal -->
+  <div id="altoha-confirm-overlay" class="altoha-confirm-overlay" aria-hidden="true">
+    <div class="altoha-confirm-card" role="dialog" aria-modal="true" aria-labelledby="altohaConfirmTitle">
+      <button type="button" class="altoha-confirm-close" id="altohaConfirmClose" aria-label="Close">✕</button>
+
+      <div class="altoha-confirm-badge">
+        <span class="altoha-confirm-check">✓</span>
+        <span>BOOKING CONFIRMED</span>
+      </div>
+
+      <h3 id="altohaConfirmTitle" class="altoha-confirm-title">Appointment Scheduled</h3>
+      <p class="altoha-confirm-sub">
+        Thank you for choosing <strong>AL TOHA SERVICE COMPANY</strong>. Our dispatch team in An Naseem, Riyadh will call you shortly.
+      </p>
+
+      <div class="altoha-confirm-summary">
+        <div class="altoha-confirm-row">
+          <span>Order ID</span>
+          <strong id="altohaConfirmOrderId">#ALTOHA-000000</strong>
+        </div>
+        <div class="altoha-confirm-row">
+          <span>Service</span>
+          <strong id="altohaConfirmService">Deep Cleaning</strong>
+        </div>
+        <div class="altoha-confirm-row">
+          <span>Priority</span>
+          <strong id="altohaConfirmType">Standard</strong>
+        </div>
+        <div class="altoha-confirm-row">
+          <span>Status</span>
+          <strong class="altoha-status-pill">Call Confirmation</strong>
+        </div>
+      </div>
+
+      <div class="altoha-confirm-actions">
+        <button type="button" class="altoha-btn-secondary" id="altohaConfirmHistoryBtn">
+          Order History
         </button>
+        <button type="button" class="altoha-btn-primary" id="altohaConfirmDoneBtn">
+          Done
+        </button>
+      </div>
     </div>
+  </div>
 
-    <!-- ================= FLOATING WHATSAPP ================= -->
-    <a href="https://wa.me/966502370167" target="_blank" class="fixed bottom-20 right-4 w-12 h-12 bg-[#25D366] text-white rounded-full flex items-center justify-center text-2xl shadow-lg hover:scale-110 transition z-40">
-        <i class="fa-brands fa-whatsapp"></i>
-    </a>
+  <script>
+    (function () {
+      const STORAGE_KEY = 'altoha_orders';
+      let selectedService = 'AC Maintenance';
+      let selectedType = 'Standard';
+      let isArabic = false;
 
-    <!-- ================= ORDER MODAL (CLEAN REFINED PREMIUM) ================= -->
-    <div id="order-modal" class="modal-overlay">
-        <div class="bg-white w-full max-w-sm rounded-3xl p-5 sm:p-6 relative modal-content border border-slate-200/90 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.28)]">
-            
-            <!-- Header -->
-            <div class="flex items-start justify-between gap-3 pb-4 border-b border-slate-100">
-                <div class="flex items-center gap-3 min-w-0">
-                    <div class="w-10 h-10 rounded-2xl bg-slate-900 text-white flex items-center justify-center shrink-0">
-                        <i class="fa-solid fa-calendar-plus text-sm"></i>
-                    </div>
-                    <div class="min-w-0">
-                        <h3 class="font-heading font-bold text-lg text-slate-900 leading-tight" data-en="Book Appointment" data-ar="احجز موعدا">Book Appointment</h3>
-                        <p class="text-xs text-slate-400 mt-0.5 truncate" data-en="Fill details to schedule your visit" data-ar="أدخل البيانات لتحديد موعد الزيارة">Fill details to schedule your visit</p>
-                    </div>
-                </div>
-                <button type="button" onclick="closeOrderModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition shrink-0">
-                    <i class="fa-solid fa-xmark text-sm"></i>
-                </button>
+      document.getElementById('yearSpan').textContent = new Date().getFullYear();
+
+      // Modals
+      const bookingModal = document.getElementById('bookingModal');
+      const historyModal = document.getElementById('historyModal');
+      const confirmOverlay = document.getElementById('altoha-confirm-overlay');
+
+      function openBooking(serviceName) {
+        selectedService = serviceName || 'AC Maintenance';
+        document.getElementById('selectedServiceLabel').textContent = selectedService;
+        bookingModal.classList.add('open');
+        bookingModal.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeBooking() {
+        bookingModal.classList.remove('open');
+        bookingModal.setAttribute('aria-hidden', 'true');
+      }
+
+      function renderHistory() {
+        const container = document.getElementById('historyListContainer');
+        const orders = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        if (!orders.length) {
+          container.innerHTML = '<p style="color: var(--muted); font-size: 13.5px;">No bookings found yet.</p>';
+          return;
+        }
+        container.innerHTML = orders
+          .slice()
+          .reverse()
+          .map((item) => `
+            <div class="history-item">
+              <div class="history-top">
+                <span class="history-id">#${item.orderId}</span>
+                <span class="history-status">${item.status || 'Confirmed'}</span>
+              </div>
+              <div><strong>${item.service}</strong> • ${item.type}</div>
+              <div style="color: var(--muted); margin-top: 4px;">${item.address}</div>
+              <div style="color: var(--muted); font-size: 11.5px; margin-top: 4px;">${item.date}</div>
             </div>
+          `)
+          .join('');
+      }
 
-            <!-- Selected Service Strip -->
-            <div class="mt-4 mb-3 bg-slate-50/90 border border-slate-200/75 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
-                <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider" data-en="Service" data-ar="الخدمة">Service</span>
-                <span id="modal-service-name" class="text-xs font-bold text-slate-800 bg-white px-3 py-1 rounded-xl border border-slate-200/80 shadow-2xs">-</span>
-            </div>
+      window.openHistoryModal = function () {
+        renderHistory();
+        historyModal.classList.add('open');
+        historyModal.setAttribute('aria-hidden', 'false');
+      };
 
-            <!-- Call Confirmation Notice -->
-            <div class="mb-4 bg-slate-900 text-white rounded-2xl px-3.5 py-3 flex items-start gap-2.5">
-                <span class="w-6 h-6 rounded-lg bg-white/10 text-amber-300 flex items-center justify-center shrink-0 mt-0.5">
-                    <i class="fa-solid fa-phone-volume text-xs"></i>
-                </span>
-                <p class="text-[11.5px] leading-relaxed text-slate-200" data-en="After you submit, our team will call you to confirm the appointment." data-ar="بعد إرسال الطلب، سيتصل بك فريقنا لتأكيد الموعد.">
-                    After you submit, our team will call you to confirm the appointment.
-                </p>
-            </div>
+      function closeHistoryModal() {
+        historyModal.classList.remove('open');
+        historyModal.setAttribute('aria-hidden', 'true');
+      }
 
-            <!-- Form -->
-            <form id="modal-form" onsubmit="processOrder(event)" class="space-y-3">
-                <div class="relative">
-                    <i class="fa-regular fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                    <input type="text" id="order-name" placeholder="Your Full Name" required class="modern-field w-full pl-9 pr-3.5 py-2.5 rounded-xl text-slate-900 text-sm placeholder:text-slate-400">
-                </div>
+      function closePremiumOrderModal() {
+        confirmOverlay.classList.remove('is-open');
+        confirmOverlay.setAttribute('aria-hidden', 'true');
+      }
 
-                <div class="relative">
-                    <i class="fa-solid fa-phone absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                    <input type="tel" id="order-phone" placeholder="Contact Number" required class="modern-field w-full pl-9 pr-3.5 py-2.5 rounded-xl text-slate-900 text-sm placeholder:text-slate-400" dir="ltr">
-                </div>
+      window.showPremiumOrderModal = function (details = {}) {
+        document.getElementById('altohaConfirmOrderId').textContent =
+          details.orderId ? `#${String(details.orderId).replace(/^#/, '')}` : '#ALTOHA-NEW';
+        document.getElementById('altohaConfirmService').textContent =
+          details.service || 'Service Request';
+        document.getElementById('altohaConfirmType').textContent =
+          details.type || 'Standard';
 
-                <div class="relative">
-                    <i class="fa-solid fa-location-dot absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                    <input type="text" id="order-address" placeholder="Address (e.g. An Naseem, Riyadh)" required class="modern-field w-full pl-9 pr-3.5 py-2.5 rounded-xl text-slate-900 text-sm placeholder:text-slate-400">
-                </div>
+        confirmOverlay.classList.add('is-open');
+        confirmOverlay.setAttribute('aria-hidden', 'false');
+      };
 
-                <!-- Interactive Service Type Cards + Synced Hidden Input -->
-                <div class="pt-0.5">
-                    <input type="hidden" id="order-type" value="Standard">
-                    <div class="grid grid-cols-2 gap-2.5">
-                        <button type="button" id="pill-standard" onclick="selectServiceType('Standard')" class="type-pill active rounded-xl px-3 py-2.5 flex items-center justify-center gap-2 text-xs font-semibold cursor-pointer">
-                            <i class="fa-regular fa-calendar-check"></i>
-                            <span data-en="Standard" data-ar="عادي">Standard</span>
-                        </button>
-                        <button type="button" id="pill-emergency" onclick="selectServiceType('Emergency')" class="type-pill emergency rounded-xl px-3 py-2.5 flex items-center justify-center gap-2 text-xs font-semibold cursor-pointer">
-                            <i class="fa-solid fa-bolt"></i>
-                            <span data-en="Emergency" data-ar="طوارئ">Emergency</span>
-                        </button>
-                    </div>
-                </div>
+      // Event listeners
+      document.getElementById('heroBookBtn').addEventListener('click', () => openBooking('AC Maintenance'));
+      document.querySelectorAll('.book-service-btn').forEach((btn) => {
+        btn.addEventListener('click', () => openBooking(btn.dataset.service));
+      });
+      document.getElementById('closeBookingModal').addEventListener('click', closeBooking);
+      bookingModal.addEventListener('click', (e) => {
+        if (e.target === bookingModal) closeBooking();
+      });
 
-                <!-- Confirm Order CTA -->
-                <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3 rounded-xl active:scale-[0.99] transition flex items-center justify-center gap-2 text-sm shadow-md mt-2 cursor-pointer">
-                    <i class="fa-solid fa-circle-check text-emerald-400 text-sm"></i>
-                    <span data-en="Confirm Order" data-ar="تأكيد الطلب">Confirm Order</span>
-                </button>
-            </form>
-        </div>
-    </div>
+      document.getElementById('historyBtn').addEventListener('click', window.openHistoryModal);
+      document.getElementById('closeHistoryModal').addEventListener('click', closeHistoryModal);
+      historyModal.addEventListener('click', (e) => {
+        if (e.target === historyModal) closeHistoryModal();
+      });
 
-    <!-- ================= ORDER HISTORY MODAL ================= -->
-    <div id="history-modal" class="modal-overlay">
-        <div class="bg-white border border-gray-200 w-full max-w-md rounded-3xl p-6 relative shadow-2xl modal-content">
-            <button onclick="closeHistoryModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center hover:bg-red-100 hover:text-red-500 transition text-gray-500"><i class="fa-solid fa-xmark"></i></button>
-            <h3 class="font-heading font-bold text-xl text-brand-dark mb-4 border-b border-gray-100 pb-4">Order History</h3>
-            <div id="history-list" class="space-y-3 max-h-[60vh] overflow-y-auto pr-2">
-                <!-- Injected via JS -->
-            </div>
-        </div>
-    </div>
+      document.getElementById('altohaConfirmClose').addEventListener('click', closePremiumOrderModal);
+      document.getElementById('altohaConfirmDoneBtn').addEventListener('click', closePremiumOrderModal);
+      confirmOverlay.addEventListener('click', (e) => {
+        if (e.target === confirmOverlay) closePremiumOrderModal();
+      });
+      document.getElementById('altohaConfirmHistoryBtn').addEventListener('click', () => {
+        closePremiumOrderModal();
+        window.openHistoryModal();
+      });
 
-    <!-- ================= JAVASCRIPT ================= -->
-    <script>
-        // Render sequential letter-by-letter black -> clean blue animation
-        function renderAnimatedBrandTitle(lang) {
-            const container = document.getElementById('hero-company-title');
-            if (!container) return;
+      // Standard / Emergency toggle
+      document.querySelectorAll('.type-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.type-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          selectedType = btn.dataset.type;
+        });
+      });
 
-            const animatedWord = lang === 'ar' ? 'الطهى' : 'AL TOHA';
-            const suffixText = lang === 'ar' ? ' للخدمات' : ' SERVICE COMPANY';
+      // Language toggle (EN / AR)
+      document.getElementById('langToggleBtn').addEventListener('click', function () {
+        isArabic = !isArabic;
+        document.documentElement.lang = isArabic ? 'ar' : 'en';
+        document.documentElement.dir = isArabic ? 'rtl' : 'ltr';
+        this.textContent = isArabic ? 'English' : 'العربية';
+        document.getElementById('heroTitle').innerHTML = isArabic
+          ? 'صيانة منزلية وتجارية <span>موثوقة</span>'
+          : 'Reliable Home &amp; Commercial <span>Maintenance</span>';
+        document.getElementById('heroSub').textContent = isArabic
+          ? 'خدمات تكييف وتنظيف احترافية وسريعة في النسيم، الرياض مع استجابة فورية.'
+          : 'Fast, licensed, and professional AC & cleaning services across An Naseem, Riyadh with transparent care and prompt response.';
+      });
 
-            let index = 0;
-            const lettersHtml = Array.from(animatedWord).map(ch => {
-                if (ch === ' ') {
-                    return `<span class="inline-block w-2"></span>`;
-                }
-                const delay = (index * 0.14).toFixed(2);
-                index += 1;
-                return `<span class="wave-letter" style="animation-delay: ${delay}s;">${ch}</span>`;
-            }).join('');
+      // Order submit
+      const orderForm = document.getElementById('orderForm');
+      const submitOrderBtn = document.getElementById('submitOrderBtn');
 
-            container.innerHTML = `${lettersHtml}<span>${suffixText}</span>`;
+      orderForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById('customerName').value.trim();
+        const phone = document.getElementById('customerPhone').value.trim();
+        const address = document.getElementById('customerAddress').value.trim();
+        const generatedId = `ALTOHA-${Math.floor(100000 + Math.random() * 900000)}`;
+        const dateStr = new Date().toLocaleString();
+
+        const payload = {
+          orderId: generatedId,
+          service: selectedService,
+          type: selectedType,
+          name,
+          phone,
+          address,
+          date: dateStr
+        };
+
+        submitOrderBtn.disabled = true;
+        const prevBtnText = submitOrderBtn.textContent;
+        submitOrderBtn.textContent = 'Submitting...';
+
+        try {
+          const res = await fetch('/api/order', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          const data = await res.json();
+          if (!res.ok || !data.success) {
+            throw new Error(data.message || 'Failed to submit order');
+          }
+
+          const finalOrderId = data.orderId || generatedId;
+          const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+          existing.push({
+            ...payload,
+            orderId: finalOrderId,
+            status: 'Processing (Call Confirmation)'
+          });
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+
+          orderForm.reset();
+          closeBooking();
+
+          showPremiumOrderModal({
+            orderId: finalOrderId,
+            service: selectedService,
+            type: selectedType
+          });
+        } catch (err) {
+          alert(err.message || 'Server connection error');
+        } finally {
+          submitOrderBtn.disabled = false;
+          submitOrderBtn.textContent = prevBtnText;
         }
-
-        // Menu Logic
-        function toggleMenu() {
-            const menu = document.getElementById('side-menu');
-            const overlay = document.getElementById('menu-overlay');
-            
-            if (menu.classList.contains('left-0')) {
-                menu.classList.remove('left-0');
-                menu.classList.add('left-[-100%]');
-                overlay.classList.add('hidden');
-            } else {
-                menu.classList.remove('left-[-100%]');
-                menu.classList.add('left-0');
-                overlay.classList.remove('hidden');
-            }
-        }
-
-        // Language Switch Logic
-        let currentLang = 'en';
-        function toggleLanguage() {
-            currentLang = currentLang === 'en' ? 'ar' : 'en';
-            
-            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
-            document.body.className = currentLang === 'ar' 
-                ? 'font-arabic antialiased relative pb-20' 
-                : 'font-sans antialiased relative pb-20';
-
-            renderAnimatedBrandTitle(currentLang);
-
-            document.querySelectorAll('[data-en]').forEach(el => {
-                const textVal = el.getAttribute(`data-${currentLang}`);
-                if (textVal) {
-                    el.textContent = textVal;
-                }
-            });
-
-            const langBtn = document.getElementById('lang-btn');
-            langBtn.innerText = currentLang === 'en' ? 'عربي' : 'English';
-        }
-
-        // Initialize animated title on load
-        renderAnimatedBrandTitle(currentLang);
-
-        // Service Type Selector Logic
-        function selectServiceType(type) {
-            document.getElementById('order-type').value = type;
-            const stdPill = document.getElementById('pill-standard');
-            const emgPill = document.getElementById('pill-emergency');
-
-            if (type === 'Standard') {
-                stdPill.classList.add('active');
-                emgPill.classList.remove('active');
-            } else {
-                emgPill.classList.add('active');
-                stdPill.classList.remove('active');
-            }
-        }
-
-        // Order Process connected to Server.js (/api/order)
-        let currentServiceEn = "";
-        let currentServiceAr = "";
-
-        function openOrderModal(serviceEn, serviceAr) {
-            currentServiceEn = serviceEn;
-            currentServiceAr = serviceAr;
-            selectServiceType('Standard');
-            
-            document.getElementById('modal-service-name').textContent = currentLang === 'en' ? serviceEn : serviceAr;
-            document.getElementById('order-modal').classList.add('show');
-        }
-
-        function closeOrderModal() {
-            document.getElementById('order-modal').classList.remove('show');
-        }
-
-        async function processOrder(e) {
-            e.preventDefault();
-            const submitBtn = e.target.querySelector('button[type="submit"]');
-            const originalBtnHtml = submitBtn.innerHTML;
-
-            const name = document.getElementById('order-name').value.trim();
-            const phone = document.getElementById('order-phone').value.trim();
-            const address = document.getElementById('order-address').value.trim();
-            const type = document.getElementById('order-type').value;
-            const date = new Date().toLocaleString();
-            const orderId = "ALTOHA-" + Math.floor(100000 + Math.random() * 900000);
-
-            const orderPayload = {
-                orderId,
-                service: currentServiceEn,
-                type,
-                name,
-                phone,
-                address,
-                date
-            };
-
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-sm"></i> <span>Submitting...</span>`;
-
-            try {
-                const res = await fetch('/api/order', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(orderPayload)
-                });
-
-                const result = await res.json();
-
-                if (res.ok && result.success) {
-                    const historyItem = {
-                        service: currentServiceEn,
-                        type,
-                        name,
-                        phone,
-                        address,
-                        date,
-                        status: "Processing (Call Confirmation)"
-                    };
-
-                    let history = JSON.parse(localStorage.getItem('altoha_orders')) || [];
-                    history.unshift(historyItem);
-                    localStorage.setItem('altoha_orders', JSON.stringify(history));
-
-                    alert(currentLang === 'en'
-                        ? "Order confirmed! Our team will call you shortly to confirm your appointment."
-                        : "تم تأكيد الطلب! سيتصل بك فريقنا قريباً لتأكيد الموعد.");
-
-                    closeOrderModal();
-                    e.target.reset();
-                    selectServiceType('Standard');
-                } else {
-                    alert(result.message || (currentLang === 'en'
-                        ? "Could not submit order. Please try again."
-                        : "تعذر إرسال الطلب. يرجى المحاولة مرة أخرى."));
-                }
-            } catch (err) {
-                alert(currentLang === 'en'
-                    ? "Server connection error. Please try again or call us."
-                    : "خطأ في الاتصال بالخادم. يرجى المحاولة مرة أخرى أو الاتصال بنا.");
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = originalBtnHtml;
-            }
-        }
-
-        // Order History
-        function openHistoryModal() {
-            const list = document.getElementById('history-list');
-            let history = JSON.parse(localStorage.getItem('altoha_orders')) || [];
-
-            if (history.length === 0) {
-                list.innerHTML = `<div class="text-center text-gray-400 py-8">
-                    <i class="fa-solid fa-box-open text-4xl mb-3 opacity-50"></i>
-                    <p class="text-sm font-medium">No orders found.</p>
-                </div>`;
-            } else {
-                list.innerHTML = history.map((order) => `
-                    <div class="bg-gray-50 border border-gray-100 rounded-xl p-4 mb-3">
-                        <div class="flex justify-between items-start mb-2">
-                            <span class="text-brand-dark font-bold text-sm">${order.service}</span>
-                            <span class="text-[10px] bg-blue-100 text-blue-700 px-2.5 py-1 rounded-full font-bold">${order.status}</span>
-                        </div>
-                        <p class="text-xs text-gray-500 mb-1 flex items-center gap-1"><i class="fa-solid fa-calendar"></i> ${order.date}</p>
-                        <p class="text-xs text-gray-500 mb-1 flex items-center gap-1"><i class="fa-solid fa-location-dot"></i> ${order.address}</p>
-                        <div class="mt-3 pt-3 border-t border-gray-200 flex justify-between items-center">
-                            <span class="text-xs text-gray-500 font-bold">Type</span>
-                            <span class="text-brand-blue font-bold text-sm">${order.type}</span>
-                        </div>
-                    </div>
-                `).join('');
-            }
-            document.getElementById('history-modal').classList.add('show');
-        }
-
-        function closeHistoryModal() {
-            document.getElementById('history-modal').classList.remove('show');
-        }
-
-        window.onclick = function(event) {
-            if (event.target.classList.contains('modal-overlay')) {
-                event.target.classList.remove('show');
-            }
-        }
-    </script>
+      });
+    })();
+  </script>
 </body>
-    </html>
+</html>
