@@ -55,11 +55,111 @@
         html {
             scroll-behavior: smooth;
         }
+
         body {
             background-color: #FFFFFF;
             color: #111827;
             overflow-x: hidden;
             scroll-behavior: smooth;
+        }
+
+        /* 6-Group Dense Watermark Layer Behind the AL-TOHA Header Bar */
+        .header-watermark-box {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        .header-watermark-box > :not(.header-wm-bg) {
+            position: relative;
+            z-index: 2;
+        }
+
+        .header-wm-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .header-wm-grid {
+            position: absolute;
+            top: -120%;
+            left: -25%;
+            width: 150%;
+            height: 340%;
+            transform: rotate(-24deg);
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+            gap: 4px 5px;
+            align-items: center;
+            justify-items: center;
+        }
+
+        .altoha-watermark-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 2.5px;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        .altoha-watermark-logo {
+            width: 11px;
+            height: 11px;
+            border-radius: 9999px;
+            object-fit: cover;
+            opacity: 0.16;
+            filter: saturate(70%);
+            flex-shrink: 0;
+        }
+
+        .altoha-watermark-text-wrap {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1;
+        }
+
+        .altoha-wm-title {
+            font-family: 'Montserrat', 'Oswald', 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', sans-serif;
+            font-size: 6.4px;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            color: rgba(11, 44, 122, 0.17);
+        }
+
+        .altoha-wm-sub {
+            font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', sans-serif;
+            font-size: 4.3px;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            color: rgba(249, 115, 22, 0.21);
+        }
+
+        .altoha-wm-ar {
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+            font-size: 6px;
+            font-weight: 700;
+            color: rgba(11, 44, 122, 0.17);
+        }
+
+        /* Desktop / Computer Layout Enhancements */
+        @media (min-width: 1024px) {
+            .desktop-container {
+                max-width: 1120px !important;
+            }
+
+            .service-card img {
+                height: 220px;
+                object-fit: cover;
+            }
+
+            .fixed-bottom-bar-inner {
+                max-width: 1120px;
+                margin: 0 auto;
+            }
         }
         
         .service-card { transition: all 0.25s ease; border: 1px solid #E5E7EB; }
@@ -294,26 +394,27 @@
 <body class="font-sans antialiased relative pb-20">
 
     <!-- ================= HEADER ================= -->
-    <header class="fixed w-full z-50 top-0 bg-white border-b border-gray-200 shadow-sm">
-        <div class="max-w-7xl mx-auto pl-1.5 pr-3 sm:px-4 h-20 flex justify-between items-center gap-1">
-            <button onclick="toggleMenu()" class="w-7 h-7 sm:w-10 sm:h-10 flex items-center justify-center text-[#0B2C7A] hover:text-brand-blue transition shrink-0">
+    <header class="header-watermark-box fixed w-full z-50 top-0 bg-white border-b border-gray-200 shadow-sm">
+        <div id="header-watermark-layer" class="header-wm-bg" aria-hidden="true"></div>
+        <div class="desktop-container max-w-7xl mx-auto pl-1.5 pr-3 sm:px-6 lg:px-8 h-20 flex justify-between items-center gap-2">
+            <button onclick="toggleMenu()" class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center text-[#0B2C7A] hover:text-brand-blue transition shrink-0">
                 <i class="fa-solid fa-bars text-base sm:text-2xl"></i>
             </button>
 
-            <div class="flex items-center gap-1 sm:gap-2 min-w-0 flex-1">
-                <img src="https://files.catbox.moe/r3h6d2.jpg" alt="AL-TOHA Logo" class="h-9 sm:h-11 w-9 sm:w-11 object-cover rounded-full border border-orange-400 shrink-0">
+            <div class="flex items-center gap-1.5 sm:gap-2.5 min-w-0 flex-1">
+                <img src="https://files.catbox.moe/r3h6d2.jpg" alt="AL-TOHA Logo" class="h-9 sm:h-11 lg:h-12 w-9 sm:w-11 lg:w-12 object-cover rounded-full border border-orange-400 shrink-0">
                 <span class="brand-divider-line" aria-hidden="true"></span>
-                <span class="text-[12.5px] sm:text-[17px] md:text-[19px] typewriter-brand">
+                <span class="text-[12.5px] sm:text-[17px] md:text-[19px] lg:text-[21px] typewriter-brand">
                     <span class="brand-part-navy brand-primary-text">AL-TOHA</span>
                     <span class="brand-part-orange brand-secondary-text">SERVICE COMPANY</span>
                 </span>
             </div>
 
-            <div class="flex items-center gap-1 sm:gap-2 pr-1 sm:pr-0 shrink-0">
-                <button onclick="toggleLanguage()" class="text-[10px] sm:text-xs font-bold text-gray-700 hover:text-brand-blue px-1.5 sm:px-3 py-1 sm:py-1.5 bg-gray-50 rounded-lg border border-gray-200 transition whitespace-nowrap" id="lang-btn">
+            <div class="flex items-center gap-1.5 sm:gap-2.5 pr-1 sm:pr-0 shrink-0">
+                <button onclick="toggleLanguage()" class="text-[10px] sm:text-xs font-bold text-gray-700 hover:text-brand-blue px-2 sm:px-3.5 py-1 sm:py-1.5 bg-gray-50 rounded-lg border border-gray-200 transition whitespace-nowrap" id="lang-btn">
                     عربي
                 </button>
-                <a href="tel:+966502370167" class="w-6 h-6 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-[#F97316] hover:bg-orange-50 transition shrink-0">
+                <a href="tel:+966502370167" class="w-7 h-7 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-[#F97316] hover:bg-orange-50 transition shrink-0">
                     <i class="fa-solid fa-phone-volume text-sm sm:text-xl"></i>
                 </a>
             </div>
@@ -353,24 +454,24 @@
     </div>
 
     <!-- ================= HERO SECTION ================= -->
-    <section id="home" class="pt-28 pb-10 px-4 bg-gray-50 border-b border-gray-200">
-        <div class="max-w-4xl mx-auto">
+    <section id="home" class="pt-28 lg:pt-32 pb-10 lg:pb-12 px-4 lg:px-8 bg-gray-50 border-b border-gray-200">
+        <div class="desktop-container max-w-4xl mx-auto">
             <div class="text-xs text-gray-400 mb-4 flex items-center gap-2 font-medium">
                 <span data-en="Home" data-ar="الرئيسية">Home</span> <i class="fa-solid fa-chevron-right text-[8px] rtl:rotate-180"></i> <span class="text-gray-700" data-en="Appointments" data-ar="المواعيد">Appointments</span>
             </div>
 
-            <h1 class="font-heading font-bold text-xl sm:text-2xl text-brand-yellow mb-2.5" data-en="Book an appointment" data-ar="احجز موعدا">Book an appointment</h1>
+            <h1 class="font-heading font-bold text-xl sm:text-2xl lg:text-3xl text-brand-yellow mb-2.5" data-en="Book an appointment" data-ar="احجز موعدا">Book an appointment</h1>
 
-            <p class="text-gray-500 text-sm md:text-base max-w-lg" data-en="Choose the service, property type and a time that suits you, and we'll call to confirm." data-ar="اختر الخدمة ونوع العقار والوقت الذي يناسبك، وسنتصل لتأكيد الحجز.">Choose the service, property type and a time that suits you, and we'll call to confirm.</p>
+            <p class="text-gray-500 text-sm md:text-base lg:text-[17px] max-w-2xl" data-en="Choose the service, property type and a time that suits you, and we'll call to confirm." data-ar="اختر الخدمة ونوع العقار والوقت الذي يناسبك، وسنتصل لتأكيد الحجز.">Choose the service, property type and a time that suits you, and we'll call to confirm.</p>
         </div>
     </section>
 
     <!-- ================= SERVICES SECTION ================= -->
-    <section id="services" class="py-12 px-4 bg-white scroll-reveal">
-        <div class="max-w-4xl mx-auto">
-            <h2 class="font-heading font-bold text-2xl text-brand-dark mb-6" data-en="Which service do you need?" data-ar="ما هي الخدمة التي تحتاجها؟">Which service do you need?</h2>
+    <section id="services" class="py-12 lg:py-16 px-4 lg:px-8 bg-white scroll-reveal">
+        <div class="desktop-container max-w-4xl mx-auto">
+            <h2 class="font-heading font-bold text-2xl lg:text-3xl text-brand-dark mb-6 lg:mb-8" data-en="Which service do you need?" data-ar="ما هي الخدمة التي تحتاجها؟">Which service do you need?</h2>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6">
                 <!-- AC Service -->
                 <div class="service-card bg-white rounded-xl overflow-hidden flex flex-col p-6 scroll-reveal">
                     <div class="flex items-center gap-4 mb-4">
@@ -413,8 +514,8 @@
     </section>
 
     <!-- ================= OUR SERVICES INFO ================= -->
-    <section id="about" class="py-12 px-4 bg-white border-t border-gray-200 font-about scroll-reveal">
-        <div class="max-w-4xl mx-auto">
+    <section id="about" class="py-12 lg:py-16 px-4 lg:px-8 bg-white border-t border-gray-200 font-about scroll-reveal">
+        <div class="desktop-container max-w-4xl mx-auto">
             <h2 class="about-heading-black">
                 <i class="fa-solid fa-circle-info"></i>
                 <span data-en="Our Services Info" data-ar="معلومات خدماتنا">Our Services Info</span>
@@ -459,14 +560,14 @@
     </section>
 
     <!-- ================= WHY CHOOSE US (PLAIN ICON + TEXT) ================= -->
-    <section id="why-choose-us" class="py-12 px-4 bg-white border-t border-gray-200 scroll-reveal">
-        <div class="max-w-4xl mx-auto">
+    <section id="why-choose-us" class="py-12 lg:py-16 px-4 lg:px-8 bg-white border-t border-gray-200 scroll-reveal">
+        <div class="desktop-container max-w-4xl mx-auto">
             <h2 class="why-choose-heading">
                 <i class="fa-solid fa-circle-check verified-green-icon"></i>
                 <span data-en="Why choose AL Toha Services?" data-ar="لماذا تختار AL Toha Services؟">Why choose AL Toha Services?</span>
             </h2>
 
-            <div class="flex flex-col gap-1.5">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5">
                 <div class="plain-item-row">
                     <i class="fa-solid fa-user-check plain-item-icon"></i>
                     <span class="plain-item-text" data-en="Professional and skilled service teams." data-ar="فرق خدمة محترفة وماهرة.">Professional and skilled service teams.</span>
@@ -514,8 +615,8 @@
     </section>
 
     <!-- ================= CONTACT ================= -->
-    <section id="contact" class="py-12 px-4 bg-white border-t border-gray-200 scroll-reveal">
-        <div class="max-w-4xl mx-auto">
+    <section id="contact" class="py-12 lg:py-16 px-4 lg:px-8 bg-white border-t border-gray-200 scroll-reveal">
+        <div class="desktop-container max-w-4xl mx-auto">
             <!-- Unified Number -->
             <div class="mb-6">
                 <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2" data-en="Unified Number" data-ar="الرقم الموحد">Unified Number</p>
@@ -530,7 +631,7 @@
             <!-- Direct Booking Lines -->
             <div class="bg-gray-50 p-6 rounded-xl border border-gray-200 mb-8 scroll-reveal">
                 <h3 class="text-xs font-bold text-brand-yellow uppercase tracking-widest mb-4" data-en="Direct Booking Lines" data-ar="خطوط الحجز المباشر">Direct Booking Lines</h3>
-                <div class="space-y-3">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div class="flex justify-between items-center bg-white p-3 rounded-lg border border-gray-100 shadow-sm">
                         <div class="flex items-center gap-3">
                             <img src="https://flagcdn.com/w20/sa.png" alt="Saudi Flag" class="w-5 h-auto rounded-sm">
@@ -573,7 +674,7 @@
             <!-- Google Map Location -->
             <div class="mb-8 scroll-reveal">
                 <h3 class="text-xs font-bold text-brand-yellow uppercase tracking-widest mb-3" data-en="Our Location" data-ar="موقعنا">Our Location</h3>
-                <div class="h-64 rounded-xl overflow-hidden border border-gray-200 shadow-sm relative mb-4">
+                <div class="h-64 lg:h-80 rounded-xl overflow-hidden border border-gray-200 shadow-sm relative mb-4">
                     <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14504.348887718146!2d46.7333333!3d24.6666667!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e2f0f0f0f0f0f0f%3A0x0!2zMjTCsDQwJzAwLjAiTiA0NsKwNDQnMDAuMCJF!5e0!3m2!1sen!2ssa!4v1620000000000!5m2!1sen!2ssa" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                 </div>
                 <div class="flex items-center gap-3 bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
@@ -606,13 +707,15 @@
     </section>
 
     <!-- ================= FIXED BOTTOM BAR ================= -->
-    <div class="fixed bottom-0 left-0 w-full bg-brand-dark border-t border-gray-800 p-2 flex justify-between items-center z-50">
-        <a href="tel:+966502370167" class="flex-1 bg-brand-yellow text-brand-dark font-bold py-2.5 rounded-full flex items-center justify-center gap-2 shadow-lg text-sm">
-            <i class="fa-solid fa-phone"></i> +966 50 237 0167
-        </a>
-        <button onclick="openOrderModal('General Service', 'خدمة عامة')" class="flex-1 ml-2 border border-white/20 text-white font-bold py-2.5 rounded-full flex items-center justify-center gap-2 hover:bg-white/10 transition text-sm">
-            <i class="fa-regular fa-calendar-check"></i> Book Service
-        </button>
+    <div class="fixed bottom-0 left-0 w-full bg-brand-dark border-t border-gray-800 p-2 z-50">
+        <div class="fixed-bottom-bar-inner flex justify-between items-center">
+            <a href="tel:+966502370167" class="flex-1 bg-brand-yellow text-brand-dark font-bold py-2.5 rounded-full flex items-center justify-center gap-2 shadow-lg text-sm">
+                <i class="fa-solid fa-phone"></i> +966 50 237 0167
+            </a>
+            <button onclick="openOrderModal('General Service', 'خدمة عامة')" class="flex-1 ml-2 border border-white/20 text-white font-bold py-2.5 rounded-full flex items-center justify-center gap-2 hover:bg-white/10 transition text-sm">
+                <i class="fa-regular fa-calendar-check"></i> Book Service
+            </button>
+        </div>
     </div>
 
     <!-- ================= FLOATING WHATSAPP ================= -->
@@ -759,6 +862,29 @@
 
     <!-- ================= JAVASCRIPT ================= -->
     <script>
+        // Render 6 Watermark Groups Behind the AL-TOHA Header Bar
+        function renderHeaderWatermark() {
+            const layer = document.getElementById('header-watermark-layer');
+            if (!layer) return;
+            const logoUrl = 'https://files.catbox.moe/r3h6d2.jpg';
+
+            const watermarkGroups = [
+                `<span class="altoha-watermark-item"><img src="${logoUrl}" alt="" class="altoha-watermark-logo"><span class="altoha-watermark-text-wrap"><span class="altoha-wm-title">AL-TOHA</span><span class="altoha-wm-sub">Service Company</span></span></span>`,
+                `<span class="altoha-watermark-item"><img src="${logoUrl}" alt="" class="altoha-watermark-logo"><span class="altoha-watermark-text-wrap"><span class="altoha-wm-title">AL-TOHA</span><span class="altoha-wm-sub">Facility Care</span></span></span>`,
+                `<span class="altoha-watermark-item"><img src="${logoUrl}" alt="" class="altoha-watermark-logo"><span class="altoha-watermark-text-wrap"><span class="altoha-wm-title">SERVICE</span><span class="altoha-wm-sub">Company</span></span></span>`,
+                `<span class="altoha-watermark-item"><img src="${logoUrl}" alt="" class="altoha-watermark-logo"><span class="altoha-watermark-text-wrap"><span class="altoha-wm-ar">الطهى</span><span class="altoha-wm-sub">للخدمات</span></span></span>`,
+                `<span class="altoha-watermark-item"><img src="${logoUrl}" alt="" class="altoha-watermark-logo"><span class="altoha-watermark-text-wrap"><span class="altoha-wm-title">AL-TOHA</span><span class="altoha-wm-sub">Maintenance</span></span></span>`,
+                `<span class="altoha-watermark-item"><img src="${logoUrl}" alt="" class="altoha-watermark-logo"><span class="altoha-watermark-text-wrap"><span class="altoha-wm-title">AL-TOHA</span><span class="altoha-wm-sub">Cleaning Co.</span></span></span>`
+            ];
+
+            let tilesHtml = '';
+            for (let i = 0; i < 216; i++) {
+                tilesHtml += watermarkGroups[i % watermarkGroups.length];
+            }
+            layer.innerHTML = `<div class="header-wm-grid">${tilesHtml}</div>`;
+        }
+        renderHeaderWatermark();
+
         // Smooth anchor scrolling with fixed header offset
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
