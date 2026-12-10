@@ -12,7 +12,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 // Cloudinary কনফিগারেশন
 cloudinary.config({
-    cloud_name: process.env.CLOUDINARY_CLOUD_NAME || 'Dipu',
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME || 'aemxhchv',
     api_key: process.env.CLOUDINARY_API_KEY || '381317988329464',
     api_secret: process.env.CLOUDINARY_API_SECRET || 'BMr4C5ApexulCT0i2ct8NsCrsLo'
 });
