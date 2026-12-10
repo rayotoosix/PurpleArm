@@ -12,7 +12,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 // Cloudinary কনফিগারেশন
 cloudinary.config({
-    cloud_name: process.env.CLOUDINARY_CLOUD_NAME || 'Dipu',
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME || 'aemxhchv',
     api_key: process.env.CLOUDINARY_API_KEY || '381317988329464',
     api_secret: process.env.CLOUDINARY_API_SECRET || 'BMr4C5ApexulCT0i2ct8NsCrsLo'
 });
@@ -21,6 +21,9 @@ const hasCloudinaryConfig = () => {
     const cfg = cloudinary.config();
     return Boolean(cfg.cloud_name && cfg.cloud_name !== 'your_cloud_name' && cfg.api_key && cfg.api_secret);
 };
+
+// অ্যাপে লিস্ট দেখানোর জন্য সাম্প্রতিক অর্ডার স্টোর
+const recentOrders = [];
 
 // Multer মেমোরি স্টোরেজ
 const storage = multer.memoryStorage();
@@ -61,6 +64,11 @@ app.post('/api/order', async (req, res) => {
             createdAt: new Date().toISOString()
         };
 
+        recentOrders.unshift(orderRecord);
+        if (recentOrders.length > 100) {
+            recentOrders.pop();
+        }
+
         // Cloudinary কনফিগার করা থাকলে অর্ডারের JSON ব্যাকআপ raw ফাইল হিসেবে সেভ হবে
         let backupUrl = null;
         if (hasCloudinaryConfig()) {
@@ -87,6 +95,14 @@ app.post('/api/order', async (req, res) => {
             message: error.message || 'Server error while processing order.'
         });
     }
+});
+
+// Android অ্যাপের জন্য অর্ডার লিস্ট API
+app.get('/api/orders', (req, res) => {
+    return res.status(200).json({
+        success: true,
+        orders: recentOrders
+    });
 });
 
 // ফাইল/ছবি আপলোড API (Cloudinary)
