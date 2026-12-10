@@ -145,6 +145,29 @@
             color: rgba(11, 44, 122, 0.17);
         }
 
+        /* Mobile Fit: Shift Brand Slightly Left & Give Bigger Name Room Without Clipping */
+        @media (max-width: 639px) {
+            .header-brand-cluster {
+                margin-left: -4px;
+                gap: 4px;
+            }
+            .typewriter-brand {
+                letter-spacing: -0.04em;
+                gap: 2.5px;
+            }
+            .typewriter-brand.is-arabic {
+                letter-spacing: 0;
+                font-family: 'IBM Plex Sans Arabic', sans-serif;
+                font-weight: 800;
+            }
+        }
+
+        .typewriter-brand.is-arabic {
+            letter-spacing: 0;
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+            font-weight: 800;
+        }
+
         /* Desktop / Computer Layout Enhancements */
         @media (min-width: 1024px) {
             .desktop-container {
@@ -205,7 +228,7 @@
 
         .brand-divider-line {
             width: 2px;
-            height: 22px;
+            height: 20px;
             background-color: #0B2C7A;
             border-radius: 2px;
             flex-shrink: 0;
@@ -396,26 +419,26 @@
     <!-- ================= HEADER ================= -->
     <header class="header-watermark-box fixed w-full z-50 top-0 bg-white border-b border-gray-200 shadow-sm">
         <div id="header-watermark-layer" class="header-wm-bg" aria-hidden="true"></div>
-        <div class="desktop-container max-w-7xl mx-auto pl-1.5 pr-3 sm:px-6 lg:px-8 h-20 flex justify-between items-center gap-2">
-            <button onclick="toggleMenu()" class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center text-[#0B2C7A] hover:text-brand-blue transition shrink-0">
-                <i class="fa-solid fa-bars text-base sm:text-2xl"></i>
+        <div class="desktop-container max-w-7xl mx-auto pl-0.5 pr-1.5 sm:px-6 lg:px-8 h-20 flex justify-between items-center gap-1">
+            <button onclick="toggleMenu()" class="w-6 h-6 sm:w-10 sm:h-10 flex items-center justify-center text-[#0B2C7A] hover:text-brand-blue transition shrink-0">
+                <i class="fa-solid fa-bars text-sm sm:text-2xl"></i>
             </button>
 
-            <div class="flex items-center gap-1.5 sm:gap-2.5 min-w-0 flex-1">
-                <img src="https://files.catbox.moe/r3h6d2.jpg" alt="AL-TOHA Logo" class="h-9 sm:h-11 lg:h-12 w-9 sm:w-11 lg:w-12 object-cover rounded-full border border-orange-400 shrink-0">
+            <div class="header-brand-cluster flex items-center gap-1 sm:gap-2.5 min-w-0 flex-1">
+                <img src="https://files.catbox.moe/r3h6d2.jpg" alt="AL-TOHA Logo" class="h-7 sm:h-11 lg:h-12 w-7 sm:w-11 lg:w-12 object-cover rounded-full border border-orange-400 shrink-0">
                 <span class="brand-divider-line" aria-hidden="true"></span>
-                <span class="text-[12.5px] sm:text-[17px] md:text-[19px] lg:text-[21px] typewriter-brand">
+                <span class="text-[12.5px] sm:text-[18.5px] md:text-[20px] lg:text-[22px] typewriter-brand">
                     <span class="brand-part-navy brand-primary-text">AL-TOHA</span>
                     <span class="brand-part-orange brand-secondary-text">SERVICE COMPANY</span>
                 </span>
             </div>
 
-            <div class="flex items-center gap-1.5 sm:gap-2.5 pr-1 sm:pr-0 shrink-0">
-                <button onclick="toggleLanguage()" class="text-[10px] sm:text-xs font-bold text-gray-700 hover:text-brand-blue px-2 sm:px-3.5 py-1 sm:py-1.5 bg-gray-50 rounded-lg border border-gray-200 transition whitespace-nowrap" id="lang-btn">
+            <div class="flex items-center gap-0.5 sm:gap-2.5 pr-0.5 sm:pr-0 shrink-0">
+                <button onclick="toggleLanguage()" class="text-[10px] sm:text-xs font-bold text-gray-700 hover:text-brand-blue px-1.5 sm:px-3.5 py-1 sm:py-1.5 bg-gray-50 rounded-lg border border-gray-200 transition whitespace-nowrap" id="lang-btn">
                     عربي
                 </button>
-                <a href="tel:+966502370167" class="w-7 h-7 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-[#F97316] hover:bg-orange-50 transition shrink-0">
-                    <i class="fa-solid fa-phone-volume text-sm sm:text-xl"></i>
+                <a href="tel:+966502370167" class="w-6 h-6 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-[#F97316] hover:bg-orange-50 transition shrink-0">
+                    <i class="fa-solid fa-phone-volume text-xs sm:text-xl"></i>
                 </a>
             </div>
         </div>
@@ -427,7 +450,7 @@
         <div class="p-5 border-b border-gray-100 flex items-center gap-2">
             <img src="https://files.catbox.moe/r3h6d2.jpg" alt="Logo" class="h-11 w-11 object-cover rounded-full border border-orange-400 shrink-0">
             <span class="brand-divider-line" aria-hidden="true"></span>
-            <div class="text-[11px] font-black typewriter-brand flex-wrap">
+            <div class="text-[12.5px] font-black typewriter-brand flex-wrap">
                 <span class="brand-part-navy brand-primary-text">AL-TOHA</span>
                 <span class="brand-part-orange brand-secondary-text">SERVICE COMPANY</span>
             </div>
@@ -815,7 +838,7 @@
             </div>
 
             <h3 class="font-heading font-bold text-xl text-slate-900 mb-1" data-en="Appointment Scheduled" data-ar="تم جدولة الموعد">Appointment Scheduled</h3>
-            <p class="text-xs text-slate-500 leading-relaxed mb-4" data-en="Thank you for choosing AL-TOHA SERVICE COMPANY. Our team in An Naseem, Riyadh will call you shortly to confirm." data-ar="شكراً لاختيارك شركة الطهى للخدمات. سيتصل بك فريقنا في النسيم، الرياض قريباً لتأكيد الموعد.">
+            <p class="text-xs text-slate-500 leading-relaxed mb-4" data-en="Thank you for choosing AL-TOHA SERVICE COMPANY. Our team in An Naseem, Riyadh will call you shortly to confirm." data-ar="شكراً لاختيارك شركة أل توها للخدمات. سيتصل بك فريقنا في النسيم، الرياض قريباً لتأكيد الموعد.">
                 Thank you for choosing AL-TOHA SERVICE COMPANY. Our team in An Naseem, Riyadh will call you shortly to confirm.
             </p>
 
@@ -872,7 +895,7 @@
                 `<span class="altoha-watermark-item"><img src="${logoUrl}" alt="" class="altoha-watermark-logo"><span class="altoha-watermark-text-wrap"><span class="altoha-wm-title">AL-TOHA</span><span class="altoha-wm-sub">Service Company</span></span></span>`,
                 `<span class="altoha-watermark-item"><img src="${logoUrl}" alt="" class="altoha-watermark-logo"><span class="altoha-watermark-text-wrap"><span class="altoha-wm-title">AL-TOHA</span><span class="altoha-wm-sub">Facility Care</span></span></span>`,
                 `<span class="altoha-watermark-item"><img src="${logoUrl}" alt="" class="altoha-watermark-logo"><span class="altoha-watermark-text-wrap"><span class="altoha-wm-title">SERVICE</span><span class="altoha-wm-sub">Company</span></span></span>`,
-                `<span class="altoha-watermark-item"><img src="${logoUrl}" alt="" class="altoha-watermark-logo"><span class="altoha-watermark-text-wrap"><span class="altoha-wm-ar">الطهى</span><span class="altoha-wm-sub">للخدمات</span></span></span>`,
+                `<span class="altoha-watermark-item"><img src="${logoUrl}" alt="" class="altoha-watermark-logo"><span class="altoha-watermark-text-wrap"><span class="altoha-wm-ar">أل توها</span><span class="altoha-wm-sub">للخدمات</span></span></span>`,
                 `<span class="altoha-watermark-item"><img src="${logoUrl}" alt="" class="altoha-watermark-logo"><span class="altoha-watermark-text-wrap"><span class="altoha-wm-title">AL-TOHA</span><span class="altoha-wm-sub">Maintenance</span></span></span>`,
                 `<span class="altoha-watermark-item"><img src="${logoUrl}" alt="" class="altoha-watermark-logo"><span class="altoha-watermark-text-wrap"><span class="altoha-wm-title">AL-TOHA</span><span class="altoha-wm-sub">Cleaning Co.</span></span></span>`
             ];
@@ -926,14 +949,18 @@
         let currentLang = 'en';
 
         function syncBrandLabels() {
-            const primaryLabel = currentLang === 'ar' ? 'الطهى' : 'AL-TOHA';
-            const secondaryLabel = currentLang === 'ar' ? 'للخدمات' : 'SERVICE COMPANY';
+            const isArabic = currentLang === 'ar';
+            const primaryLabel = isArabic ? 'شركة أل توها' : 'AL-TOHA';
+            const secondaryLabel = isArabic ? 'للخدمات' : 'SERVICE COMPANY';
 
             document.querySelectorAll('.brand-primary-text').forEach((el) => {
                 el.textContent = primaryLabel;
             });
             document.querySelectorAll('.brand-secondary-text').forEach((el) => {
                 el.textContent = secondaryLabel;
+            });
+            document.querySelectorAll('.typewriter-brand').forEach((el) => {
+                el.classList.toggle('is-arabic', isArabic);
             });
         }
 
