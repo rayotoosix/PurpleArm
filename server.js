@@ -24,6 +24,9 @@ const hasCloudinaryConfig = () => {
 const recentOrders = [];
 const liveAlerts = [];
 const usersList = [];
+const staffCardsByUser = {};
+const staffRejectsByUser = {};
+const staffGpsByUser = {};
 
 let cloudPointers = {
     cloud_sales_url: '',
@@ -34,6 +37,14 @@ let cloudPointers = {
 
 const storage = multer.memoryStorage();
 const upload = multer({ storage });
+
+function sanitizeSlug(raw) {
+    const cleaned = String(raw || 'unknown_staff')
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9_-]/g, '_');
+    return cleaned || 'unknown_staff';
+}
 
 function uploadBufferToCloudinary(buffer, options = {}) {
     return new Promise((resolve, reject) => {
@@ -361,6 +372,119 @@ app.post('/api/sync', (req, res) => {
         items: liveAlerts,
         pointers: cloudPointers
     });
+});
+
+// ==========================================
+// স্টাফ Cards / Reject / GPS Sync APIs
+// ==========================================
+app.post('/api/staff/cards', async (req, res) => {
+    try {
+        const body = req.body || {};
+        const slug = sanitizeSlug(body.staff_username || body.username);
+        const cards = Array.isArray(body.cards) ? body.cards : [];
+
+        const record = {
+            staff_username: slug,
+            staff_name: String(body.staff_name || slug).trim(),
+            position: String(body.position || 'Technician').trim(),
+            cards_count: cards.length,
+            cards,
+            updatedAt: new Date().toISOString()
+        };
+
+        staffCardsByUser[slug] = record;
+
+        let backupUrl = null;
+        if (hasCloudinaryConfig()) {
+            backupUrl = await backupJsonToCloudinary(`altoha/staff/${slug}`, 'cards.json', record);
+        }
+
+        return res.status(200).json({
+            success: true,
+            ok: true,
+            backupUrl,
+            record
+        });
+    } catch (error) {
+        console.error('Staff Cards Sync Error:', error);
+        return res.status(500).json({
+            success: false,
+            ok: false,
+            message: error.message || 'Failed to sync staff cards.'
+        });
+    }
+});
+
+app.get('/api/staff/cards', (req, res) => {
+    const slug = sanitizeSlug(req.query.username);
+    if (staffCardsByUser[slug]) {
+        return res.status(200).json({ success: true, ok: true, ...staffCardsByUser[slug] });
+    }
+    return res.status(200).json({ success: true, ok: true, records: staffCardsByUser });
+});
+
+app.post('/api/staff/reject', async (req, res) => {
+    try {
+        const body = req.body || {};
+        const slug = sanitizeSlug(body.staff_username || body.username);
+
+        const list = staffRejectsByUser[slug] || [];
+        list.unshift({
+            ...body,
+            staff_username: slug,
+            rejectedAt: new Date().toISOString()
+        });
+        if (list.length > 100) list.pop();
+        staffRejectsByUser[slug] = list;
+
+        let backupUrl = null;
+        if (hasCloudinaryConfig()) {
+            backupUrl = await backupJsonToCloudinary(`altoha/staff/${slug}`, 'rejects.json', list);
+        }
+
+        return res.status(200).json({
+            success: true,
+            ok: true,
+            backupUrl
+        });
+    } catch (error) {
+        return res.status(500).json({
+            success: false,
+            ok: false,
+            message: error.message || 'Failed to save rejection.'
+        });
+    }
+});
+
+app.post('/api/staff/gps', async (req, res) => {
+    try {
+        const body = req.body || {};
+        const slug = sanitizeSlug(body.staff_username || body.username);
+
+        const gpsRecord = {
+            ...body,
+            staff_username: slug,
+            updatedAt: new Date().toISOString()
+        };
+        staffGpsByUser[slug] = gpsRecord;
+
+        let backupUrl = null;
+        if (hasCloudinaryConfig()) {
+            backupUrl = await backupJsonToCloudinary(`altoha/staff/${slug}`, 'gps.json', gpsRecord);
+        }
+
+        return res.status(200).json({
+            success: true,
+            ok: true,
+            backupUrl
+        });
+    } catch (error) {
+        return res.status(500).json({
+            success: false,
+            ok: false,
+            message: error.message || 'Failed to save GPS.'
+        });
+    }
 });
 
 // ==========================================
