@@ -28,6 +28,9 @@ const recentOrders = [];
 // AL TOHA ADMIN -> AL TOHA STUFF ডিরেক্ট Live Push স্টোর
 const liveAlerts = [];
 
+// ইউজার / স্টাফ স্টোর
+const usersList = [];
+
 // Multer মেমোরি স্টোরেজ
 const storage = multer.memoryStorage();
 const upload = multer({ storage });
@@ -43,7 +46,121 @@ function uploadBufferToCloudinary(buffer, options = {}) {
     });
 }
 
-// ডিরেক্ট Live Push API (AL TOHA ADMIN পাঠায়, AL TOHA STUFF পোল করে)
+// Helper: JSON অবজেক্ট Cloudinary-তে ব্যাকআপ রাখা
+async function backupJsonToCloudinary(folder, id, payload) {
+    if (!hasCloudinaryConfig()) return null;
+    const jsonBuffer = Buffer.from(JSON.stringify(payload, null, 2), 'utf8');
+    const cloudRes = await uploadBufferToCloudinary(jsonBuffer, {
+        folder,
+        public_id: id,
+        resource_type: 'raw',
+        overwrite: true
+    });
+    return cloudRes.secure_url;
+}
+
+// ==========================================
+// ইউজার / স্টাফ ম্যানেজমেন্ট API
+// ==========================================
+async function handleCreateUser(req, res) {
+    try {
+        const body = req.body || {};
+        const name = String(body.name || body.fullName || body.userName || '').trim();
+        const phone = String(body.phone || body.mobile || body.phoneNumber || '').trim();
+        const email = String(body.email || '').trim();
+        const username = String(body.username || body.user || phone || email || '').trim();
+        const password = String(body.password || body.pass || '').trim();
+        const role = String(body.role || body.type || body.userType || 'staff').trim();
+
+        if (!name && !username && !phone) {
+            return res.status(400).json({
+                success: false,
+                ok: false,
+                message: 'Please provide user name, phone, or username.'
+            });
+        }
+
+        const userRecord = {
+            id: String(body.id || `USR-${Date.now()}-${Math.floor(100 + Math.random() * 900)}`),
+            name: name || username,
+            phone,
+            email,
+            username,
+            password,
+            role,
+            active: body.active !== undefined ? Boolean(body.active) : true,
+            createdAt: new Date().toISOString()
+        };
+
+        usersList.unshift(userRecord);
+        if (usersList.length > 200) {
+            usersList.pop();
+        }
+
+        let backupUrl = null;
+        try {
+            backupUrl = await backupJsonToCloudinary('altoha/users', userRecord.id, userRecord);
+        } catch (cloudErr) {
+            console.error('User Cloudinary Backup Warning:', cloudErr.message);
+        }
+
+        return res.status(201).json({
+            success: true,
+            ok: true,
+            user: userRecord,
+            data: userRecord,
+            backupUrl,
+            message: 'User created successfully.'
+        });
+    } catch (error) {
+        console.error('Create User Error:', error);
+        return res.status(500).json({
+            success: false,
+            ok: false,
+            message: error.message || 'Server error while creating user.'
+        });
+    }
+}
+
+function handleGetUsers(req, res) {
+    return res.status(200).json({
+        success: true,
+        ok: true,
+        users: usersList,
+        items: usersList
+    });
+}
+
+function handleDeleteUser(req, res) {
+    const { id } = req.params;
+    const index = usersList.findIndex((u) => u.id === id);
+    if (index === -1) {
+        return res.status(404).json({
+            success: false,
+            ok: false,
+            message: 'User not found.'
+        });
+    }
+
+    const [removed] = usersList.splice(index, 1);
+    return res.status(200).json({
+        success: true,
+        ok: true,
+        deleted: removed,
+        message: 'User deleted successfully.'
+    });
+}
+
+app.post('/api/users', handleCreateUser);
+app.post('/api/create-user', handleCreateUser);
+app.post('/api/staff', handleCreateUser);
+app.get('/api/users', handleGetUsers);
+app.get('/api/staff', handleGetUsers);
+app.delete('/api/users/:id', handleDeleteUser);
+
+// ==========================================
+// ডিরেক্ট Live Push API
+// ==========================================
 app.post('/api/live-push', (req, res) => {
     const body = req.body || {};
     const alertItem = {
@@ -77,7 +194,9 @@ app.get('/api/live-push', (req, res) => {
     });
 });
 
-// অর্ডার সাবমিট API
+// ==========================================
+// অর্ডার API
+// ==========================================
 async function handleCreateOrder(req, res) {
     try {
         const { orderId, service, type, name, phone, address, date } = req.body || {};
@@ -106,17 +225,9 @@ async function handleCreateOrder(req, res) {
             recentOrders.pop();
         }
 
-        // Cloudinary কনফিগার করা থাকলে অর্ডারের JSON ব্যাকআপ raw ফাইল হিসেবে সেভ হবে
         let backupUrl = null;
         if (hasCloudinaryConfig()) {
-            const jsonBuffer = Buffer.from(JSON.stringify(orderRecord, null, 2), 'utf8');
-            const cloudRes = await uploadBufferToCloudinary(jsonBuffer, {
-                folder: 'altoha/orders',
-                public_id: orderRecord.orderId,
-                resource_type: 'raw',
-                overwrite: true
-            });
-            backupUrl = cloudRes.secure_url;
+            backupUrl = await backupJsonToCloudinary('altoha/orders', orderRecord.orderId, orderRecord);
         }
 
         return res.status(200).json({
@@ -145,7 +256,9 @@ app.get('/api/orders', (req, res) => {
     });
 });
 
+// ==========================================
 // ফাইল/ছবি আপলোড API (Cloudinary)
+// ==========================================
 app.post('/api/upload', upload.single('file'), async (req, res) => {
     try {
         if (!req.file) {
@@ -174,9 +287,7 @@ app.post('/api/upload', upload.single('file'), async (req, res) => {
 
 app.get('/health', (req, res) => res.send('OK'));
 
-app.get('*', (req, res) => {
-    res.sendFile(path.join(__dirname, 'public', 'index.html'));
-});
-
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`🚀 Altoha Services running on port ${PORT}`));
+// অজানা /api পাথে HTML না পাঠিয়ে JSON 404 রিটার্ন করা
+app.use('/api', (req, res) => {
+    return res.status(404).json({
+        success: false,
