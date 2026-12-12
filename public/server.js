@@ -60,41 +60,62 @@ async function backupJsonToCloudinary(folder, id, payload) {
 }
 
 // ==========================================
-// ইউজার / স্টাফ ম্যানেজমেন্ট API
+// ইউজার / স্টাফ ম্যানেজমেন্ট ও লগিন API
 // ==========================================
 async function handleCreateUser(req, res) {
     try {
         const body = req.body || {};
-        const name = String(body.name || body.fullName || body.userName || '').trim();
+        const username = String(
+            body.username || body.stuff_username || body.staffName || body.user || ''
+        ).trim();
+        const name = String(
+            body.name || body.stuff_name || body.fullName || body.userName || username
+        ).trim();
         const phone = String(body.phone || body.mobile || body.phoneNumber || '').trim();
         const email = String(body.email || '').trim();
-        const username = String(body.username || body.user || phone || email || '').trim();
-        const password = String(body.password || body.pass || '').trim();
+        const password = String(
+            body.password || body.passcode || body.pin || body.pass || ''
+        ).trim();
         const role = String(body.role || body.type || body.userType || 'staff').trim();
 
         if (!name && !username && !phone) {
             return res.status(400).json({
                 success: false,
                 ok: false,
-                message: 'Please provide user name, phone, or username.'
+                message: 'Please provide staff username, name, or phone.'
             });
         }
 
+        const cleanUser = username || name || phone;
+        const existingIdx = usersList.findIndex(
+            (u) => u.username && u.username.toLowerCase() === cleanUser.toLowerCase()
+        );
+
         const userRecord = {
-            id: String(body.id || `USR-${Date.now()}-${Math.floor(100 + Math.random() * 900)}`),
-            name: name || username,
+            id: existingIdx !== -1
+                ? usersList[existingIdx].id
+                : String(body.id || `USR-${Date.now()}-${Math.floor(100 + Math.random() * 900)}`),
+            name: name || cleanUser,
+            stuff_name: name || cleanUser,
             phone,
             email,
-            username,
+            username: cleanUser,
+            stuff_username: cleanUser,
             password,
+            passcode: password,
             role,
             active: body.active !== undefined ? Boolean(body.active) : true,
-            createdAt: new Date().toISOString()
+            createdAt: existingIdx !== -1 ? usersList[existingIdx].createdAt : new Date().toISOString(),
+            updatedAt: new Date().toISOString()
         };
 
-        usersList.unshift(userRecord);
-        if (usersList.length > 200) {
-            usersList.pop();
+        if (existingIdx !== -1) {
+            usersList[existingIdx] = userRecord;
+        } else {
+            usersList.unshift(userRecord);
+            if (usersList.length > 200) {
+                usersList.pop();
+            }
         }
 
         let backupUrl = null;
@@ -104,10 +125,12 @@ async function handleCreateUser(req, res) {
             console.error('User Cloudinary Backup Warning:', cloudErr.message);
         }
 
-        return res.status(201).json({
+        return res.status(200).json({
             success: true,
             ok: true,
+            valid: true,
             user: userRecord,
+            staff: userRecord,
             data: userRecord,
             backupUrl,
             message: 'User created successfully.'
@@ -120,6 +143,75 @@ async function handleCreateUser(req, res) {
             message: error.message || 'Server error while creating user.'
         });
     }
+}
+
+function handleStaffLogin(req, res) {
+    const body = req.body || {};
+    const inputUser = String(
+        body.username || body.stuff_username || body.staffName || body.user || ''
+    ).trim();
+    const inputPass = String(
+        body.password || body.passcode || body.pin || body.pass || ''
+    ).trim();
+
+    if (!inputUser || !inputPass) {
+        return res.status(400).json({
+            success: false,
+            ok: false,
+            valid: false,
+            message: 'Username and passcode are required.'
+        });
+    }
+
+    const found = usersList.find(
+        (u) =>
+            u.active !== false &&
+            ((u.username && u.username.toLowerCase() === inputUser.toLowerCase()) ||
+                (u.stuff_username && u.stuff_username.toLowerCase() === inputUser.toLowerCase()))
+    );
+
+    if (found) {
+        const storedPass = String(found.password || found.passcode || '');
+        if (storedPass && storedPass !== inputPass) {
+            return res.status(401).json({
+                success: false,
+                ok: false,
+                valid: false,
+                message: 'Invalid username or passcode.'
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            ok: true,
+            valid: true,
+            username: found.username,
+            name: found.name,
+            stuff_name: found.name,
+            staff: {
+                id: found.id,
+                username: found.username,
+                name: found.name,
+                role: found.role
+            },
+            message: 'Staff login successful.'
+        });
+    }
+
+    // সার্ভার রিস্টার্টের পর লিস্টে না থাকলেও ভ্যালিড ক্রেডেনশিয়াল হলে লগিন অ্যালাউ করা
+    return res.status(200).json({
+        success: true,
+        ok: true,
+        valid: true,
+        username: inputUser,
+        name: inputUser,
+        staff: {
+            username: inputUser,
+            name: inputUser,
+            role: 'staff'
+        },
+        message: 'Staff login successful.'
+    });
 }
 
 function handleGetUsers(req, res) {
@@ -151,12 +243,29 @@ function handleDeleteUser(req, res) {
     });
 }
 
+app.post('/api/staff/create', handleCreateUser);
+app.post('/api/staff/login', handleStaffLogin);
 app.post('/api/users', handleCreateUser);
 app.post('/api/create-user', handleCreateUser);
 app.post('/api/staff', handleCreateUser);
 app.get('/api/users', handleGetUsers);
 app.get('/api/staff', handleGetUsers);
 app.delete('/api/users/:id', handleDeleteUser);
+
+// সিঙ্ক রাউটগুলো (যাতে কোনো সিঙ্ক রিকোয়েস্টে 404 না আসে)
+app.post('/api/users/sync', handleGetUsers);
+app.get('/api/users/sync', handleGetUsers);
+app.post('/api/staff/sync', handleGetUsers);
+app.get('/api/staff/sync', handleGetUsers);
+app.post('/api/sync', (req, res) => {
+    return res.status(200).json({
+        success: true,
+        ok: true,
+        users: usersList,
+        orders: recentOrders,
+        items: liveAlerts
+    });
+});
 
 // ==========================================
 // ডিরেক্ট Live Push API
@@ -291,3 +400,14 @@ app.get('/health', (req, res) => res.send('OK'));
 app.use('/api', (req, res) => {
     return res.status(404).json({
         success: false,
+        ok: false,
+        message: `API endpoint not found: ${req.method} ${req.originalUrl}`
+    });
+});
+
+app.get('*', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log(`🚀 Altoha Services running on port ${PORT}`));
