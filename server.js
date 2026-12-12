@@ -27,6 +27,8 @@ const usersList = [];
 const staffCardsByUser = {};
 const staffRejectsByUser = {};
 const staffGpsByUser = {};
+const staffCompletedByUser = {};
+const staffDismissedByUser = {};
 
 let cloudPointers = {
     cloud_sales_url: '',
@@ -375,7 +377,7 @@ app.post('/api/sync', (req, res) => {
 });
 
 // ==========================================
-// স্টাফ Cards / Reject / GPS Sync APIs
+// স্টাফ Cards / Reject / GPS / Complete / Dismiss APIs
 // ==========================================
 app.post('/api/staff/cards', async (req, res) => {
     try {
@@ -483,6 +485,78 @@ app.post('/api/staff/gps', async (req, res) => {
             success: false,
             ok: false,
             message: error.message || 'Failed to save GPS.'
+        });
+    }
+});
+
+app.post('/api/staff/complete', async (req, res) => {
+    try {
+        const body = req.body || {};
+        const slug = sanitizeSlug(body.staff_username || body.username);
+
+        const list = staffCompletedByUser[slug] || [];
+        const entry = {
+            ...body,
+            staff_username: slug,
+            status: 'COMPLETED',
+            completedAt: new Date().toISOString()
+        };
+        list.unshift(entry);
+        if (list.length > 100) list.pop();
+        staffCompletedByUser[slug] = list;
+
+        let backupUrl = null;
+        if (hasCloudinaryConfig()) {
+            backupUrl = await backupJsonToCloudinary(`altoha/staff/${slug}`, 'completed.json', list);
+        }
+
+        return res.status(200).json({
+            success: true,
+            ok: true,
+            backupUrl,
+            entry
+        });
+    } catch (error) {
+        return res.status(500).json({
+            success: false,
+            ok: false,
+            message: error.message || 'Failed to save completed work.'
+        });
+    }
+});
+
+app.post('/api/staff/dismiss', async (req, res) => {
+    try {
+        const body = req.body || {};
+        const slug = sanitizeSlug(body.staff_username || body.username);
+
+        const list = staffDismissedByUser[slug] || [];
+        const entry = {
+            ...body,
+            staff_username: slug,
+            status: 'DISMISSED',
+            dismissedAt: new Date().toISOString()
+        };
+        list.unshift(entry);
+        if (list.length > 100) list.pop();
+        staffDismissedByUser[slug] = list;
+
+        let backupUrl = null;
+        if (hasCloudinaryConfig()) {
+            backupUrl = await backupJsonToCloudinary(`altoha/staff/${slug}`, 'dismissed.json', list);
+        }
+
+        return res.status(200).json({
+            success: true,
+            ok: true,
+            backupUrl,
+            entry
+        });
+    } catch (error) {
+        return res.status(500).json({
+            success: false,
+            ok: false,
+            message: error.message || 'Failed to save dismissed work.'
         });
     }
 });
@@ -612,97 +686,4 @@ app.get('/api/orders', (req, res) => {
 });
 
 // ==========================================
-// Cloudinary URL Pointers API (Sales / Staff / Tasks)
-// ==========================================
-app.post('/api/cloud-pointers', async (req, res) => {
-    try {
-        const body = req.body || {};
-        const key = String(body.key || '').trim();
-        const url = String(body.url || '').trim();
-
-        const allowedKeys = ['cloud_sales_url', 'cloud_staff_url', 'cloud_tasks_url'];
-        if (!allowedKeys.includes(key) || !url) {
-            return res.status(400).json({
-                success: false,
-                ok: false,
-                message: 'Valid key and url are required.'
-            });
-        }
-
-        cloudPointers[key] = url;
-        cloudPointers.updatedAt = new Date().toISOString();
-
-        await persistPointersToCloudinary();
-
-        return res.status(200).json({
-            success: true,
-            ok: true,
-            pointers: cloudPointers
-        });
-    } catch (error) {
-        console.error('Save Cloud Pointer Error:', error);
-        return res.status(500).json({
-            success: false,
-            ok: false,
-            message: error.message || 'Failed to save cloud pointer.'
-        });
-    }
-});
-
-app.get('/api/cloud-pointers', (req, res) => {
-    return res.status(200).json({
-        success: true,
-        ok: true,
-        ...cloudPointers,
-        pointers: cloudPointers
-    });
-});
-
-// ==========================================
-// ফাইল/ছবি আপলোড API (Cloudinary)
-// ==========================================
-app.post('/api/upload', upload.single('file'), async (req, res) => {
-    try {
-        if (!req.file) {
-            return res.status(400).json({ error: 'No file uploaded' });
-        }
-
-        if (!hasCloudinaryConfig()) {
-            return res.status(500).json({ error: 'Cloudinary cloud_name is not configured' });
-        }
-
-        const result = await uploadBufferToCloudinary(req.file.buffer, {
-            folder: 'altoha/uploads',
-            resource_type: 'auto'
-        });
-
-        res.status(200).json({
-            message: 'File uploaded successfully',
-            url: result.secure_url,
-            publicId: result.public_id
-        });
-    } catch (error) {
-        console.error('Upload Error:', error);
-        res.status(500).json({ error: 'Failed to upload file' });
-    }
-});
-
-app.get('/health', (req, res) => res.send('OK'));
-
-app.use('/api', (req, res) => {
-    return res.status(404).json({
-        success: false,
-        ok: false,
-        message: `API endpoint not found: ${req.method} ${req.originalUrl}`
-    });
-});
-
-app.get('*', (req, res) => {
-    res.sendFile(path.join(__dirname, 'public', 'index.html'));
-});
-
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, async () => {
-    console.log(`🚀 Altoha Services running on port ${PORT}`);
-    await restoreStateFromCloudinary();
-});
+// Cloudinary URL Pointers API (
