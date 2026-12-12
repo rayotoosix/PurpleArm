@@ -1,5 +1,6 @@
 const express = require('express');
 const path = require('path');
+const https = require('https');
 const multer = require('multer');
 const { v2: cloudinary } = require('cloudinary');
 
@@ -31,6 +32,14 @@ const liveAlerts = [];
 // ইউজার / স্টাফ স্টোর
 const usersList = [];
 
+// Cloudinary URL Pointers স্টোর (Sales / Staff / Tasks)
+let cloudPointers = {
+    cloud_sales_url: '',
+    cloud_staff_url: '',
+    cloud_tasks_url: '',
+    updatedAt: new Date().toISOString()
+};
+
 // Multer মেমোরি স্টোরেজ
 const storage = multer.memoryStorage();
 const upload = multer({ storage });
@@ -57,6 +66,53 @@ async function backupJsonToCloudinary(folder, id, payload) {
         overwrite: true
     });
     return cloudRes.secure_url;
+}
+
+async function persistPointersToCloudinary() {
+    try {
+        if (!hasCloudinaryConfig()) return;
+        await backupJsonToCloudinary('altoha/meta', 'pointers', cloudPointers);
+    } catch (err) {
+        console.error('Pointers Cloudinary Backup Warning:', err.message);
+    }
+}
+
+function fetchJsonHttps(url) {
+    return new Promise((resolve, reject) => {
+        https.get(url, (resp) => {
+            if (resp.statusCode < 200 || resp.statusCode >= 300) {
+                return reject(new Error(`HTTP ${resp.statusCode}`));
+            }
+            let data = '';
+            resp.on('data', (chunk) => { data += chunk; });
+            resp.on('end', () => {
+                try {
+                    resolve(JSON.parse(data));
+                } catch (e) {
+                    reject(e);
+                }
+            });
+        }).on('error', reject);
+    });
+}
+
+async function loadPointersFromCloudinary() {
+    try {
+        if (!hasCloudinaryConfig()) return;
+        const cfg = cloudinary.config();
+        const rawUrl = `https://res.cloudinary.com/${cfg.cloud_name}/raw/upload/altoha/meta/pointers?t=${Date.now()}`;
+        const saved = await fetchJsonHttps(rawUrl);
+        if (saved && typeof saved === 'object') {
+            cloudPointers = {
+                cloud_sales_url: String(saved.cloud_sales_url || cloudPointers.cloud_sales_url || ''),
+                cloud_staff_url: String(saved.cloud_staff_url || cloudPointers.cloud_staff_url || ''),
+                cloud_tasks_url: String(saved.cloud_tasks_url || cloudPointers.cloud_tasks_url || ''),
+                updatedAt: String(saved.updatedAt || cloudPointers.updatedAt || new Date().toISOString())
+            };
+        }
+    } catch (err) {
+        console.log('No prior cloud pointers snapshot on Cloudinary yet:', err.message);
+    }
 }
 
 // ==========================================
@@ -198,7 +254,6 @@ function handleStaffLogin(req, res) {
         });
     }
 
-    // সার্ভার রিস্টার্টের পর লিস্টে না থাকলেও ভ্যালিড ক্রেডেনশিয়াল হলে লগিন অ্যালাউ করা
     return res.status(200).json({
         success: true,
         ok: true,
@@ -252,7 +307,6 @@ app.get('/api/users', handleGetUsers);
 app.get('/api/staff', handleGetUsers);
 app.delete('/api/users/:id', handleDeleteUser);
 
-// সিঙ্ক রাউটগুলো (যাতে কোনো সিঙ্ক রিকোয়েস্টে 404 না আসে)
 app.post('/api/users/sync', handleGetUsers);
 app.get('/api/users/sync', handleGetUsers);
 app.post('/api/staff/sync', handleGetUsers);
@@ -263,7 +317,8 @@ app.post('/api/sync', (req, res) => {
         ok: true,
         users: usersList,
         orders: recentOrders,
-        items: liveAlerts
+        items: liveAlerts,
+        pointers: cloudPointers
     });
 });
 
@@ -357,11 +412,57 @@ async function handleCreateOrder(req, res) {
 app.post('/api/order', handleCreateOrder);
 app.post('/api/orders', handleCreateOrder);
 
-// Android অ্যাপের জন্য অর্ডার লিস্ট API
 app.get('/api/orders', (req, res) => {
     return res.status(200).json({
         success: true,
         orders: recentOrders
+    });
+});
+
+// ==========================================
+// Cloudinary URL Pointers API (Sales / Staff / Tasks)
+// ==========================================
+app.post('/api/cloud-pointers', async (req, res) => {
+    try {
+        const body = req.body || {};
+        const key = String(body.key || '').trim();
+        const url = String(body.url || '').trim();
+
+        const allowedKeys = ['cloud_sales_url', 'cloud_staff_url', 'cloud_tasks_url'];
+        if (!allowedKeys.includes(key) || !url) {
+            return res.status(400).json({
+                success: false,
+                ok: false,
+                message: 'Valid key and url are required.'
+            });
+        }
+
+        cloudPointers[key] = url;
+        cloudPointers.updatedAt = new Date().toISOString();
+
+        await persistPointersToCloudinary();
+
+        return res.status(200).json({
+            success: true,
+            ok: true,
+            pointers: cloudPointers
+        });
+    } catch (error) {
+        console.error('Save Cloud Pointer Error:', error);
+        return res.status(500).json({
+            success: false,
+            ok: false,
+            message: error.message || 'Failed to save cloud pointer.'
+        });
+    }
+});
+
+app.get('/api/cloud-pointers', (req, res) => {
+    return res.status(200).json({
+        success: true,
+        ok: true,
+        ...cloudPointers,
+        pointers: cloudPointers
     });
 });
 
@@ -396,7 +497,6 @@ app.post('/api/upload', upload.single('file'), async (req, res) => {
 
 app.get('/health', (req, res) => res.send('OK'));
 
-// অজানা /api পাথে HTML না পাঠিয়ে JSON 404 রিটার্ন করা
 app.use('/api', (req, res) => {
     return res.status(404).json({
         success: false,
@@ -410,4 +510,7 @@ app.get('*', (req, res) => {
 });
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`🚀 Altoha Services running on port ${PORT}`));
+app.listen(PORT, async () => {
+    console.log(`🚀 Altoha Services running on port ${PORT}`);
+    await loadPointersFromCloudinary();
+});
