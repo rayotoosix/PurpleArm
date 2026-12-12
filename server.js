@@ -8,10 +8,8 @@ const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// 'public' ফোল্ডার থেকে HTML ফাইল সার্ভ করা
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Cloudinary কনফিগারেশন
 cloudinary.config({
     cloud_name: process.env.CLOUDINARY_CLOUD_NAME || 'aemxhchv',
     api_key: process.env.CLOUDINARY_API_KEY || '381317988329464',
@@ -23,16 +21,10 @@ const hasCloudinaryConfig = () => {
     return Boolean(cfg.cloud_name && cfg.cloud_name !== 'your_cloud_name' && cfg.api_key && cfg.api_secret);
 };
 
-// অ্যাপে লিস্ট দেখানোর জন্য সাম্প্রতিক অর্ডার স্টোর
 const recentOrders = [];
-
-// AL TOHA ADMIN -> AL TOHA STUFF ডিরেক্ট Live Push স্টোর
 const liveAlerts = [];
-
-// ইউজার / স্টাফ স্টোর
 const usersList = [];
 
-// Cloudinary URL Pointers স্টোর (Sales / Staff / Tasks)
 let cloudPointers = {
     cloud_sales_url: '',
     cloud_staff_url: '',
@@ -40,11 +32,9 @@ let cloudPointers = {
     updatedAt: new Date().toISOString()
 };
 
-// Multer মেমোরি স্টোরেজ
 const storage = multer.memoryStorage();
 const upload = multer({ storage });
 
-// Helper: Buffer থেকে Cloudinary-তে আপলোড
 function uploadBufferToCloudinary(buffer, options = {}) {
     return new Promise((resolve, reject) => {
         const stream = cloudinary.uploader.upload_stream(options, (error, result) => {
@@ -55,7 +45,6 @@ function uploadBufferToCloudinary(buffer, options = {}) {
     });
 }
 
-// Helper: JSON অবজেক্ট Cloudinary-তে ব্যাকআপ রাখা
 async function backupJsonToCloudinary(folder, id, payload) {
     if (!hasCloudinaryConfig()) return null;
     const jsonBuffer = Buffer.from(JSON.stringify(payload, null, 2), 'utf8');
@@ -66,15 +55,6 @@ async function backupJsonToCloudinary(folder, id, payload) {
         overwrite: true
     });
     return cloudRes.secure_url;
-}
-
-async function persistPointersToCloudinary() {
-    try {
-        if (!hasCloudinaryConfig()) return;
-        await backupJsonToCloudinary('altoha/meta', 'pointers', cloudPointers);
-    } catch (err) {
-        console.error('Pointers Cloudinary Backup Warning:', err.message);
-    }
 }
 
 function fetchJsonHttps(url) {
@@ -96,22 +76,68 @@ function fetchJsonHttps(url) {
     });
 }
 
-async function loadPointersFromCloudinary() {
+async function persistPointersToCloudinary() {
     try {
         if (!hasCloudinaryConfig()) return;
-        const cfg = cloudinary.config();
-        const rawUrl = `https://res.cloudinary.com/${cfg.cloud_name}/raw/upload/altoha/meta/pointers?t=${Date.now()}`;
-        const saved = await fetchJsonHttps(rawUrl);
-        if (saved && typeof saved === 'object') {
+        await backupJsonToCloudinary('altoha/meta', 'pointers.json', cloudPointers);
+    } catch (err) {
+        console.error('Pointers Cloudinary Backup Warning:', err.message);
+    }
+}
+
+async function persistUsersSnapshotToCloudinary() {
+    try {
+        if (!hasCloudinaryConfig()) return;
+        await backupJsonToCloudinary('altoha/meta', 'users_snapshot.json', usersList);
+    } catch (err) {
+        console.error('Users Snapshot Backup Warning:', err.message);
+    }
+}
+
+async function persistAlertsSnapshotToCloudinary() {
+    try {
+        if (!hasCloudinaryConfig()) return;
+        await backupJsonToCloudinary('altoha/meta', 'live_alerts_snapshot.json', liveAlerts);
+    } catch (err) {
+        console.error('Alerts Snapshot Backup Warning:', err.message);
+    }
+}
+
+async function restoreStateFromCloudinary() {
+    if (!hasCloudinaryConfig()) return;
+    const cfg = cloudinary.config();
+    const baseRaw = `https://res.cloudinary.com/${cfg.cloud_name}/raw/upload`;
+
+    try {
+        const savedPointers = await fetchJsonHttps(`${baseRaw}/altoha/meta/pointers.json?t=${Date.now()}`);
+        if (savedPointers && typeof savedPointers === 'object') {
             cloudPointers = {
-                cloud_sales_url: String(saved.cloud_sales_url || cloudPointers.cloud_sales_url || ''),
-                cloud_staff_url: String(saved.cloud_staff_url || cloudPointers.cloud_staff_url || ''),
-                cloud_tasks_url: String(saved.cloud_tasks_url || cloudPointers.cloud_tasks_url || ''),
-                updatedAt: String(saved.updatedAt || cloudPointers.updatedAt || new Date().toISOString())
+                cloud_sales_url: String(savedPointers.cloud_sales_url || cloudPointers.cloud_sales_url || ''),
+                cloud_staff_url: String(savedPointers.cloud_staff_url || cloudPointers.cloud_staff_url || ''),
+                cloud_tasks_url: String(savedPointers.cloud_tasks_url || cloudPointers.cloud_tasks_url || ''),
+                updatedAt: String(savedPointers.updatedAt || cloudPointers.updatedAt || new Date().toISOString())
             };
         }
     } catch (err) {
-        console.log('No prior cloud pointers snapshot on Cloudinary yet:', err.message);
+        console.log('No prior pointers snapshot:', err.message);
+    }
+
+    try {
+        const savedUsers = await fetchJsonHttps(`${baseRaw}/altoha/meta/users_snapshot.json?t=${Date.now()}`);
+        if (Array.isArray(savedUsers) && usersList.length === 0) {
+            usersList.push(...savedUsers.slice(0, 200));
+        }
+    } catch (err) {
+        console.log('No prior users snapshot:', err.message);
+    }
+
+    try {
+        const savedAlerts = await fetchJsonHttps(`${baseRaw}/altoha/meta/live_alerts_snapshot.json?t=${Date.now()}`);
+        if (Array.isArray(savedAlerts) && liveAlerts.length === 0) {
+            liveAlerts.push(...savedAlerts.slice(0, 100));
+        }
+    } catch (err) {
+        console.log('No prior live alerts snapshot:', err.message);
     }
 }
 
@@ -132,7 +158,9 @@ async function handleCreateUser(req, res) {
         const password = String(
             body.password || body.passcode || body.pin || body.pass || ''
         ).trim();
-        const role = String(body.role || body.type || body.userType || 'staff').trim();
+        const position = String(
+            body.position || body.role || body.type || body.userType || 'Technician'
+        ).trim();
 
         if (!name && !username && !phone) {
             return res.status(400).json({
@@ -159,7 +187,8 @@ async function handleCreateUser(req, res) {
             stuff_username: cleanUser,
             password,
             passcode: password,
-            role,
+            position,
+            role: position,
             active: body.active !== undefined ? Boolean(body.active) : true,
             createdAt: existingIdx !== -1 ? usersList[existingIdx].createdAt : new Date().toISOString(),
             updatedAt: new Date().toISOString()
@@ -176,7 +205,8 @@ async function handleCreateUser(req, res) {
 
         let backupUrl = null;
         try {
-            backupUrl = await backupJsonToCloudinary('altoha/users', userRecord.id, userRecord);
+            backupUrl = await backupJsonToCloudinary('altoha/users', `${userRecord.id}.json`, userRecord);
+            await persistUsersSnapshotToCloudinary();
         } catch (cloudErr) {
             console.error('User Cloudinary Backup Warning:', cloudErr.message);
         }
@@ -244,11 +274,13 @@ function handleStaffLogin(req, res) {
             username: found.username,
             name: found.name,
             stuff_name: found.name,
+            position: found.position || found.role || 'Technician',
             staff: {
                 id: found.id,
                 username: found.username,
                 name: found.name,
-                role: found.role
+                position: found.position || found.role || 'Technician',
+                role: found.role || found.position || 'Technician'
             },
             message: 'Staff login successful.'
         });
@@ -260,10 +292,12 @@ function handleStaffLogin(req, res) {
         valid: true,
         username: inputUser,
         name: inputUser,
+        position: 'Technician',
         staff: {
             username: inputUser,
             name: inputUser,
-            role: 'staff'
+            position: 'Technician',
+            role: 'Technician'
         },
         message: 'Staff login successful.'
     });
@@ -278,9 +312,13 @@ function handleGetUsers(req, res) {
     });
 }
 
-function handleDeleteUser(req, res) {
-    const { id } = req.params;
-    const index = usersList.findIndex((u) => u.id === id);
+async function handleDeleteUser(req, res) {
+    const targetKey = decodeURIComponent(String(req.params.id || req.params.username || '')).trim();
+    const index = usersList.findIndex(
+        (u) =>
+            u.id === targetKey ||
+            (u.username && u.username.toLowerCase() === targetKey.toLowerCase())
+    );
     if (index === -1) {
         return res.status(404).json({
             success: false,
@@ -290,6 +328,8 @@ function handleDeleteUser(req, res) {
     }
 
     const [removed] = usersList.splice(index, 1);
+    await persistUsersSnapshotToCloudinary();
+
     return res.status(200).json({
         success: true,
         ok: true,
@@ -306,6 +346,7 @@ app.post('/api/staff', handleCreateUser);
 app.get('/api/users', handleGetUsers);
 app.get('/api/staff', handleGetUsers);
 app.delete('/api/users/:id', handleDeleteUser);
+app.delete('/api/staff/:username', handleDeleteUser);
 
 app.post('/api/users/sync', handleGetUsers);
 app.get('/api/users/sync', handleGetUsers);
@@ -323,10 +364,21 @@ app.post('/api/sync', (req, res) => {
 });
 
 // ==========================================
-// ডিরেক্ট Live Push API
+// ডিরেক্ট Live Push API (Targeted & Everyone)
 // ==========================================
-app.post('/api/live-push', (req, res) => {
+app.post('/api/live-push', async (req, res) => {
     const body = req.body || {};
+    const pushToEveryone = Boolean(body.pushToEveryone || body.broadcastAll);
+    const assignedToUsername = pushToEveryone
+        ? 'ALL'
+        : String(body.assignedToUsername || body.targetUsername || body.staffUsername || '').trim();
+    const assignedToName = pushToEveryone
+        ? 'EVERYONE'
+        : String(body.assignedToName || assignedToUsername || '').trim();
+    const assignedToPosition = pushToEveryone
+        ? 'ALL STAFF'
+        : String(body.assignedToPosition || 'Technician').trim();
+
     const alertItem = {
         id: String(body.id || `LIVE-${Date.now()}-${Math.floor(100 + Math.random() * 900)}`),
         title: String(body.title || body.work || 'New Direction').trim(),
@@ -335,6 +387,11 @@ app.post('/api/live-push', (req, res) => {
         location: String(body.location || body.address || '').trim(),
         mapLink: String(body.mapLink || '').trim(),
         phone: String(body.phone || body.customerNumber || '').trim(),
+        assignedToUsername,
+        assignedToName,
+        assignedToPosition,
+        pushToEveryone,
+        broadcastAll: pushToEveryone,
         createdAt: Date.now()
     };
 
@@ -342,6 +399,8 @@ app.post('/api/live-push', (req, res) => {
     if (liveAlerts.length > 100) {
         liveAlerts.pop();
     }
+
+    await persistAlertsSnapshotToCloudinary();
 
     return res.status(200).json({
         success: true,
@@ -351,10 +410,19 @@ app.post('/api/live-push', (req, res) => {
 });
 
 app.get('/api/live-push', (req, res) => {
+    const usernameFilter = String(req.query.username || '').trim().toLowerCase();
+    const items = !usernameFilter
+        ? liveAlerts
+        : liveAlerts.filter((item) => {
+            if (item.pushToEveryone || item.broadcastAll) return true;
+            const target = String(item.assignedToUsername || '').trim().toLowerCase();
+            return !target || target === 'all' || target === usernameFilter;
+        });
+
     return res.status(200).json({
         success: true,
         ok: true,
-        items: liveAlerts
+        items
     });
 });
 
@@ -391,7 +459,7 @@ async function handleCreateOrder(req, res) {
 
         let backupUrl = null;
         if (hasCloudinaryConfig()) {
-            backupUrl = await backupJsonToCloudinary('altoha/orders', orderRecord.orderId, orderRecord);
+            backupUrl = await backupJsonToCloudinary('altoha/orders', `${orderRecord.orderId}.json`, orderRecord);
         }
 
         return res.status(200).json({
@@ -512,5 +580,5 @@ app.get('*', (req, res) => {
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, async () => {
     console.log(`🚀 Altoha Services running on port ${PORT}`);
-    await loadPointersFromCloudinary();
+    await restoreStateFromCloudinary();
 });
