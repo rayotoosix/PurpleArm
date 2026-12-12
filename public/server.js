@@ -25,6 +25,9 @@ const hasCloudinaryConfig = () => {
 // অ্যাপে লিস্ট দেখানোর জন্য সাম্প্রতিক অর্ডার স্টোর
 const recentOrders = [];
 
+// AL TOHA ADMIN -> AL TOHA STUFF ডিরেক্ট Live Push স্টোর
+const liveAlerts = [];
+
 // Multer মেমোরি স্টোরেজ
 const storage = multer.memoryStorage();
 const upload = multer({ storage });
@@ -40,8 +43,42 @@ function uploadBufferToCloudinary(buffer, options = {}) {
     });
 }
 
+// ডিরেক্ট Live Push API (AL TOHA ADMIN পাঠায়, AL TOHA STUFF পোল করে)
+app.post('/api/live-push', (req, res) => {
+    const body = req.body || {};
+    const alertItem = {
+        id: String(body.id || `LIVE-${Date.now()}-${Math.floor(100 + Math.random() * 900)}`),
+        title: String(body.title || body.work || 'New Direction').trim(),
+        direction: String(body.direction || body.workDetails || body.title || '').trim(),
+        time: String(body.time || body.dateTime || new Date().toLocaleString()).trim(),
+        location: String(body.location || body.address || '').trim(),
+        mapLink: String(body.mapLink || '').trim(),
+        phone: String(body.phone || body.customerNumber || '').trim(),
+        createdAt: Date.now()
+    };
+
+    liveAlerts.unshift(alertItem);
+    if (liveAlerts.length > 100) {
+        liveAlerts.pop();
+    }
+
+    return res.status(200).json({
+        success: true,
+        ok: true,
+        item: alertItem
+    });
+});
+
+app.get('/api/live-push', (req, res) => {
+    return res.status(200).json({
+        success: true,
+        ok: true,
+        items: liveAlerts
+    });
+});
+
 // অর্ডার সাবমিট API
-app.post('/api/order', async (req, res) => {
+async function handleCreateOrder(req, res) {
     try {
         const { orderId, service, type, name, phone, address, date } = req.body || {};
 
@@ -95,7 +132,10 @@ app.post('/api/order', async (req, res) => {
             message: error.message || 'Server error while processing order.'
         });
     }
-});
+}
+
+app.post('/api/order', handleCreateOrder);
+app.post('/api/orders', handleCreateOrder);
 
 // Android অ্যাপের জন্য অর্ডার লিস্ট API
 app.get('/api/orders', (req, res) => {
