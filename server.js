@@ -154,8 +154,18 @@ async function restoreStateFromCloudinary() {
     }
 }
 
+function findUserIndexByKey(rawKey) {
+    const targetKey = decodeURIComponent(String(rawKey || '')).trim().toLowerCase();
+    if (!targetKey) return -1;
+    return usersList.findIndex((u) =>
+        (u.id && String(u.id).toLowerCase() === targetKey) ||
+        (u.username && String(u.username).toLowerCase() === targetKey) ||
+        (u.stuff_username && String(u.stuff_username).toLowerCase() === targetKey)
+    );
+}
+
 // ==========================================
-// ইউজার / স্টাফ ম্যানেজমেন্ট ও লগিন API
+// ইউজার / স্টাফ ম্যানেজমেন্ট, ব্যান ও লগিন API
 // ==========================================
 async function handleCreateUser(req, res) {
     try {
@@ -188,6 +198,9 @@ async function handleCreateUser(req, res) {
             (u) => u.username && u.username.toLowerCase() === cleanUser.toLowerCase()
         );
 
+        const banned = body.banned !== undefined ? Boolean(body.banned) : false;
+        const active = banned ? false : (body.active !== undefined ? Boolean(body.active) : true);
+
         const userRecord = {
             id: existingIdx !== -1
                 ? usersList[existingIdx].id
@@ -202,7 +215,8 @@ async function handleCreateUser(req, res) {
             passcode: password,
             position,
             role: position,
-            active: body.active !== undefined ? Boolean(body.active) : true,
+            active,
+            banned,
             createdAt: existingIdx !== -1 ? usersList[existingIdx].createdAt : new Date().toISOString(),
             updatedAt: new Date().toISOString()
         };
@@ -244,6 +258,50 @@ async function handleCreateUser(req, res) {
     }
 }
 
+async function handleSetBanStatus(req, res, forceBanned) {
+    try {
+        const body = req.body || {};
+        const key = body.username || body.stuff_username || body.user || body.id || req.params.username || req.params.id || '';
+        const idx = findUserIndexByKey(key);
+        if (idx === -1) {
+            return res.status(404).json({
+                success: false,
+                ok: false,
+                message: 'Staff account not found.'
+            });
+        }
+
+        const nextBanned = typeof forceBanned === 'boolean'
+            ? forceBanned
+            : Boolean(body.banned);
+
+        usersList[idx] = {
+            ...usersList[idx],
+            banned: nextBanned,
+            active: !nextBanned,
+            updatedAt: new Date().toISOString()
+        };
+
+        await persistUsersSnapshotToCloudinary();
+
+        return res.status(200).json({
+            success: true,
+            ok: true,
+            banned: nextBanned,
+            user: usersList[idx],
+            staff: usersList[idx],
+            message: nextBanned ? 'Staff account banned.' : 'Staff account unbanned.'
+        });
+    } catch (error) {
+        console.error('Ban Status Error:', error);
+        return res.status(500).json({
+            success: false,
+            ok: false,
+            message: error.message || 'Failed to update ban status.'
+        });
+    }
+}
+
 function handleStaffLogin(req, res) {
     const body = req.body || {};
     const inputUser = String(
@@ -264,38 +322,36 @@ function handleStaffLogin(req, res) {
 
     const found = usersList.find(
         (u) =>
-            u.active !== false &&
-            ((u.username && u.username.toLowerCase() === inputUser.toLowerCase()) ||
-                (u.stuff_username && u.stuff_username.toLowerCase() === inputUser.toLowerCase()))
+            (u.username && u.username.toLowerCase() === inputUser.toLowerCase()) ||
+            (u.stuff_username && u.stuff_username.toLowerCase() === inputUser.toLowerCase())
     );
 
-    if (found) {
-        const storedPass = String(found.password || found.passcode || '');
-        if (storedPass && storedPass !== inputPass) {
-            return res.status(401).json({
-                success: false,
-                ok: false,
-                valid: false,
-                message: 'Invalid username or passcode.'
-            });
-        }
+    if (!found) {
+        return res.status(401).json({
+            success: false,
+            ok: false,
+            valid: false,
+            message: 'Staff account not found.'
+        });
+    }
 
-        return res.status(200).json({
-            success: true,
-            ok: true,
-            valid: true,
-            username: found.username,
-            name: found.name,
-            stuff_name: found.name,
-            position: found.position || found.role || 'Technician',
-            staff: {
-                id: found.id,
-                username: found.username,
-                name: found.name,
-                position: found.position || found.role || 'Technician',
-                role: found.role || found.position || 'Technician'
-            },
-            message: 'Staff login successful.'
+    if (found.banned || found.active === false) {
+        return res.status(403).json({
+            success: false,
+            ok: false,
+            valid: false,
+            banned: true,
+            message: 'This staff account is banned.'
+        });
+    }
+
+    const storedPass = String(found.password || found.passcode || '');
+    if (storedPass && storedPass !== inputPass) {
+        return res.status(401).json({
+            success: false,
+            ok: false,
+            valid: false,
+            message: 'Invalid username or passcode.'
         });
     }
 
@@ -303,14 +359,18 @@ function handleStaffLogin(req, res) {
         success: true,
         ok: true,
         valid: true,
-        username: inputUser,
-        name: inputUser,
-        position: 'Technician',
+        banned: false,
+        username: found.username,
+        name: found.name,
+        stuff_name: found.name,
+        position: found.position || found.role || 'Technician',
         staff: {
-            username: inputUser,
-            name: inputUser,
-            position: 'Technician',
-            role: 'Technician'
+            id: found.id,
+            username: found.username,
+            name: found.name,
+            position: found.position || found.role || 'Technician',
+            role: found.role || found.position || 'Technician',
+            banned: false
         },
         message: 'Staff login successful.'
     });
@@ -326,12 +386,8 @@ function handleGetUsers(req, res) {
 }
 
 async function handleDeleteUser(req, res) {
-    const targetKey = decodeURIComponent(String(req.params.id || req.params.username || '')).trim();
-    const index = usersList.findIndex(
-        (u) =>
-            u.id === targetKey ||
-            (u.username && u.username.toLowerCase() === targetKey.toLowerCase())
-    );
+    const rawKey = req.params.id || req.params.username || (req.body && (req.body.username || req.body.id)) || '';
+    const index = findUserIndexByKey(rawKey);
     if (index === -1) {
         return res.status(404).json({
             success: false,
@@ -353,6 +409,10 @@ async function handleDeleteUser(req, res) {
 
 app.post('/api/staff/create', handleCreateUser);
 app.post('/api/staff/login', handleStaffLogin);
+app.post('/api/staff/ban', (req, res) => handleSetBanStatus(req, res, true));
+app.post('/api/staff/unban', (req, res) => handleSetBanStatus(req, res, false));
+app.post('/api/users/ban', (req, res) => handleSetBanStatus(req, res, true));
+app.post('/api/users/unban', (req, res) => handleSetBanStatus(req, res, false));
 app.post('/api/users', handleCreateUser);
 app.post('/api/create-user', handleCreateUser);
 app.post('/api/staff', handleCreateUser);
@@ -360,6 +420,8 @@ app.get('/api/users', handleGetUsers);
 app.get('/api/staff', handleGetUsers);
 app.delete('/api/users/:id', handleDeleteUser);
 app.delete('/api/staff/:username', handleDeleteUser);
+app.post('/api/staff/delete', handleDeleteUser);
+app.post('/api/users/delete', handleDeleteUser);
 
 app.post('/api/users/sync', handleGetUsers);
 app.get('/api/users/sync', handleGetUsers);
@@ -686,4 +748,75 @@ app.get('/api/orders', (req, res) => {
 });
 
 // ==========================================
-// Cloudinary URL Pointers API (
+// Cloudinary URL Pointers API
+// ==========================================
+app.get('/api/cloud-pointers', (req, res) => {
+    return res.status(200).json({
+        success: true,
+        ok: true,
+        ...cloudPointers
+    });
+});
+
+app.post('/api/cloud-pointers', async (req, res) => {
+    try {
+        const body = req.body || {};
+        const key = String(body.key || '').trim();
+        const url = String(body.url || '').trim();
+
+        if (key && ['cloud_sales_url', 'cloud_staff_url', 'cloud_tasks_url'].includes(key)) {
+            cloudPointers[key] = url;
+        }
+        if (typeof body.cloud_sales_url === 'string') cloudPointers.cloud_sales_url = body.cloud_sales_url.trim();
+        if (typeof body.cloud_staff_url === 'string') cloudPointers.cloud_staff_url = body.cloud_staff_url.trim();
+        if (typeof body.cloud_tasks_url === 'string') cloudPointers.cloud_tasks_url = body.cloud_tasks_url.trim();
+
+        cloudPointers.updatedAt = new Date().toISOString();
+        await persistPointersToCloudinary();
+
+        return res.status(200).json({
+            success: true,
+            ok: true,
+            ...cloudPointers
+        });
+    } catch (error) {
+        return res.status(500).json({
+            success: false,
+            ok: false,
+            message: error.message || 'Failed to update cloud pointers.'
+        });
+    }
+});
+
+// ==========================================
+// ফাইল আপলোড ও সার্ভার স্টার্ট
+// ==========================================
+app.post('/api/upload', upload.single('file'), async (req, res) => {
+    try {
+        if (!req.file) {
+            return res.status(400).json({ success: false, message: 'No file provided.' });
+        }
+        if (!hasCloudinaryConfig()) {
+            return res.status(500).json({ success: false, message: 'Cloudinary is not configured.' });
+        }
+        const folder = String((req.body && req.body.folder) || 'altoha/uploads').trim();
+        const result = await uploadBufferToCloudinary(req.file.buffer, {
+            folder,
+            resource_type: 'auto'
+        });
+        return res.status(200).json({
+            success: true,
+            url: result.secure_url,
+            public_id: result.public_id
+        });
+    } catch (error) {
+        return res.status(500).json({ success: false, message: error.message || 'Upload failed.' });
+    }
+});
+
+const PORT = process.env.PORT || 3000;
+restoreStateFromCloudinary().finally(() => {
+    app.listen(PORT, () => {
+        console.log(`Server running on port ${PORT}`);
+    });
+});
