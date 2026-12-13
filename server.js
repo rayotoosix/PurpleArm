@@ -116,6 +116,36 @@ async function persistAlertsSnapshotToCloudinary() {
     }
 }
 
+function mergeUsersIntoMemory(rawList) {
+    if (!Array.isArray(rawList)) return;
+    for (const u of rawList) {
+        if (!u || typeof u !== 'object') continue;
+        const uname = String(u.username || u.stuff_username || '').trim();
+        if (!uname) continue;
+        const idx = usersList.findIndex(
+            (existing) => String(existing.username || '').toLowerCase() === uname.toLowerCase()
+        );
+        const normalized = {
+            ...u,
+            username: uname,
+            stuff_username: uname,
+            name: String(u.name || u.stuff_name || uname).trim(),
+            stuff_name: String(u.stuff_name || u.name || uname).trim(),
+            password: String(u.password || u.passcode || '').trim(),
+            passcode: String(u.passcode || u.password || '').trim(),
+            position: String(u.position || u.role || 'Technician').trim(),
+            role: String(u.role || u.position || 'Technician').trim(),
+            banned: Boolean(u.banned),
+            active: u.banned ? false : (u.active !== undefined ? Boolean(u.active) : true)
+        };
+        if (idx === -1) {
+            usersList.push(normalized);
+        } else {
+            usersList[idx] = { ...usersList[idx], ...normalized };
+        }
+    }
+}
+
 async function restoreStateFromCloudinary() {
     if (!hasCloudinaryConfig()) return;
     const cfg = cloudinary.config();
@@ -137,11 +167,16 @@ async function restoreStateFromCloudinary() {
 
     try {
         const savedUsers = await fetchJsonHttps(`${baseRaw}/altoha/meta/users_snapshot.json?t=${Date.now()}`);
-        if (Array.isArray(savedUsers) && usersList.length === 0) {
-            usersList.push(...savedUsers.slice(0, 200));
-        }
+        mergeUsersIntoMemory(savedUsers);
     } catch (err) {
         console.log('No prior users snapshot:', err.message);
+    }
+
+    try {
+        const directStaffDb = await fetchJsonHttps(`${baseRaw}/altoha_staff_users_db.json?t=${Date.now()}`);
+        mergeUsersIntoMemory(directStaffDb);
+    } catch (err) {
+        console.log('No direct staff db snapshot:', err.message);
     }
 
     try {
@@ -185,17 +220,28 @@ async function handleCreateUser(req, res) {
             body.position || body.role || body.type || body.userType || 'Technician'
         ).trim();
 
-        if (!name && !username && !phone) {
+        if (!username) {
             return res.status(400).json({
                 success: false,
                 ok: false,
-                message: 'Please provide staff username, name, or phone.'
+                valid: false,
+                authenticated: false,
+                message: 'Staff username is required.'
             });
         }
 
-        const cleanUser = username || name || phone;
+        if (!password) {
+            return res.status(400).json({
+                success: false,
+                ok: false,
+                valid: false,
+                authenticated: false,
+                message: 'Staff password is required.'
+            });
+        }
+
         const existingIdx = usersList.findIndex(
-            (u) => u.username && u.username.toLowerCase() === cleanUser.toLowerCase()
+            (u) => u.username && u.username.toLowerCase() === username.toLowerCase()
         );
 
         const banned = body.banned !== undefined ? Boolean(body.banned) : false;
@@ -205,12 +251,12 @@ async function handleCreateUser(req, res) {
             id: existingIdx !== -1
                 ? usersList[existingIdx].id
                 : String(body.id || `USR-${Date.now()}-${Math.floor(100 + Math.random() * 900)}`),
-            name: name || cleanUser,
-            stuff_name: name || cleanUser,
+            name: name || username,
+            stuff_name: name || username,
             phone,
             email,
-            username: cleanUser,
-            stuff_username: cleanUser,
+            username,
+            stuff_username: username,
             password,
             passcode: password,
             position,
@@ -242,6 +288,7 @@ async function handleCreateUser(req, res) {
             success: true,
             ok: true,
             valid: true,
+            authenticated: true,
             user: userRecord,
             staff: userRecord,
             data: userRecord,
@@ -253,6 +300,8 @@ async function handleCreateUser(req, res) {
         return res.status(500).json({
             success: false,
             ok: false,
+            valid: false,
+            authenticated: false,
             message: error.message || 'Server error while creating user.'
         });
     }
@@ -302,7 +351,7 @@ async function handleSetBanStatus(req, res, forceBanned) {
     }
 }
 
-function handleStaffLogin(req, res) {
+async function handleStaffLogin(req, res) {
     const body = req.body || {};
     const inputUser = String(
         body.username || body.stuff_username || body.staffName || body.user || ''
@@ -312,18 +361,24 @@ function handleStaffLogin(req, res) {
     ).trim();
 
     if (!inputUser || !inputPass) {
-        return res.status(400).json({
+        return res.status(401).json({
             success: false,
             ok: false,
             valid: false,
-            message: 'Username and passcode are required.'
+            authenticated: false,
+            matched: false,
+            message: 'Username and password are required.'
         });
+    }
+
+    if (usersList.length === 0) {
+        await restoreStateFromCloudinary();
     }
 
     const found = usersList.find(
         (u) =>
-            (u.username && u.username.toLowerCase() === inputUser.toLowerCase()) ||
-            (u.stuff_username && u.stuff_username.toLowerCase() === inputUser.toLowerCase())
+            (u.username && String(u.username).trim().toLowerCase() === inputUser.toLowerCase()) ||
+            (u.stuff_username && String(u.stuff_username).trim().toLowerCase() === inputUser.toLowerCase())
     );
 
     if (!found) {
@@ -331,7 +386,9 @@ function handleStaffLogin(req, res) {
             success: false,
             ok: false,
             valid: false,
-            message: 'Staff account not found.'
+            authenticated: false,
+            matched: false,
+            message: 'Staff account is not registered.'
         });
     }
 
@@ -340,18 +397,22 @@ function handleStaffLogin(req, res) {
             success: false,
             ok: false,
             valid: false,
+            authenticated: false,
+            matched: false,
             banned: true,
             message: 'This staff account is banned.'
         });
     }
 
-    const storedPass = String(found.password || found.passcode || '');
-    if (storedPass && storedPass !== inputPass) {
+    const storedPass = String(found.password || found.passcode || '').trim();
+    if (!storedPass || storedPass !== inputPass) {
         return res.status(401).json({
             success: false,
             ok: false,
             valid: false,
-            message: 'Invalid username or passcode.'
+            authenticated: false,
+            matched: false,
+            message: 'Invalid username or password.'
         });
     }
 
@@ -359,6 +420,8 @@ function handleStaffLogin(req, res) {
         success: true,
         ok: true,
         valid: true,
+        authenticated: true,
+        matched: true,
         banned: false,
         username: found.username,
         name: found.name,
