@@ -48,6 +48,17 @@ function sanitizeSlug(raw) {
     return cleaned || 'unknown_staff';
 }
 
+function normalizeBooleanFlag(val, defaultValue = false) {
+    if (typeof val === 'boolean') return val;
+    if (typeof val === 'number') return val !== 0;
+    if (typeof val === 'string') {
+        const s = val.trim().toLowerCase();
+        if (s === 'true' || s === '1' || s === 'yes') return true;
+        if (s === 'false' || s === '0' || s === 'no' || s === '') return false;
+    }
+    return defaultValue;
+}
+
 function uploadBufferToCloudinary(buffer, options = {}) {
     return new Promise((resolve, reject) => {
         const stream = cloudinary.uploader.upload_stream(options, (error, result) => {
@@ -70,9 +81,17 @@ async function backupJsonToCloudinary(folder, id, payload) {
     return cloudRes.secure_url;
 }
 
-function fetchJsonHttps(url) {
+function fetchJsonHttps(url, redirectCount = 0) {
     return new Promise((resolve, reject) => {
+        if (redirectCount > 4) {
+            return reject(new Error('Too many redirects'));
+        }
         https.get(url, (resp) => {
+            if (resp.statusCode >= 300 && resp.statusCode < 400 && resp.headers.location) {
+                return fetchJsonHttps(resp.headers.location, redirectCount + 1)
+                    .then(resolve)
+                    .catch(reject);
+            }
             if (resp.statusCode < 200 || resp.statusCode >= 300) {
                 return reject(new Error(`HTTP ${resp.statusCode}`));
             }
@@ -102,6 +121,7 @@ async function persistUsersSnapshotToCloudinary() {
     try {
         if (!hasCloudinaryConfig()) return;
         await backupJsonToCloudinary('altoha/meta', 'users_snapshot.json', usersList);
+        await backupJsonToCloudinary('', 'altoha_staff_users_db.json', usersList);
     } catch (err) {
         console.error('Users Snapshot Backup Warning:', err.message);
     }
@@ -116,28 +136,65 @@ async function persistAlertsSnapshotToCloudinary() {
     }
 }
 
+async function persistOrdersSnapshotToCloudinary() {
+    try {
+        if (!hasCloudinaryConfig()) return;
+        await backupJsonToCloudinary('altoha/meta', 'orders_snapshot.json', recentOrders);
+    } catch (err) {
+        console.error('Orders Snapshot Backup Warning:', err.message);
+    }
+}
+
+function extractArrayFromPayload(raw) {
+    if (Array.isArray(raw)) return raw;
+    if (raw && typeof raw === 'object') {
+        if (Array.isArray(raw.users)) return raw.users;
+        if (Array.isArray(raw.items)) return raw.items;
+        if (Array.isArray(raw.staffs)) return raw.staffs;
+        if (Array.isArray(raw.staff)) return raw.staff;
+        if (Array.isArray(raw.data)) return raw.data;
+        if (Array.isArray(raw.orders)) return raw.orders;
+    }
+    return [];
+}
+
 function mergeUsersIntoMemory(rawList) {
-    if (!Array.isArray(rawList)) return;
-    for (const u of rawList) {
+    const items = extractArrayFromPayload(rawList);
+    for (const u of items) {
         if (!u || typeof u !== 'object') continue;
-        const uname = String(u.username || u.stuff_username || '').trim();
+        const uname = String(
+            u.username || u.stuff_username || u.staffName || u.user || u.id || ''
+        ).trim();
         if (!uname) continue;
+
+        const storedPass = String(
+            u.password || u.passcode || u.pin || u.pass || ''
+        ).trim();
+
+        const isBanned = normalizeBooleanFlag(u.banned, false);
+        const isActive = isBanned ? false : normalizeBooleanFlag(u.active, true);
+
         const idx = usersList.findIndex(
-            (existing) => String(existing.username || '').toLowerCase() === uname.toLowerCase()
+            (existing) =>
+                String(existing.username || '').trim().toLowerCase() === uname.toLowerCase() ||
+                String(existing.stuff_username || '').trim().toLowerCase() === uname.toLowerCase()
         );
+
         const normalized = {
             ...u,
+            id: idx !== -1 ? usersList[idx].id : String(u.id || `USR-${uname}`),
             username: uname,
             stuff_username: uname,
-            name: String(u.name || u.stuff_name || uname).trim(),
-            stuff_name: String(u.stuff_name || u.name || uname).trim(),
-            password: String(u.password || u.passcode || '').trim(),
-            passcode: String(u.passcode || u.password || '').trim(),
-            position: String(u.position || u.role || 'Technician').trim(),
-            role: String(u.role || u.position || 'Technician').trim(),
-            banned: Boolean(u.banned),
-            active: u.banned ? false : (u.active !== undefined ? Boolean(u.active) : true)
+            name: String(u.name || u.stuff_name || u.fullName || uname).trim(),
+            stuff_name: String(u.stuff_name || u.name || u.fullName || uname).trim(),
+            password: storedPass || (idx !== -1 ? usersList[idx].password : ''),
+            passcode: storedPass || (idx !== -1 ? usersList[idx].passcode : ''),
+            position: String(u.position || u.role || u.type || 'Technician').trim(),
+            role: String(u.role || u.position || u.type || 'Technician').trim(),
+            banned: isBanned,
+            active: isActive
         };
+
         if (idx === -1) {
             usersList.push(normalized);
         } else {
@@ -179,13 +236,34 @@ async function restoreStateFromCloudinary() {
         console.log('No direct staff db snapshot:', err.message);
     }
 
+    if (cloudPointers.cloud_staff_url) {
+        try {
+            const sep = cloudPointers.cloud_staff_url.includes('?') ? '&' : '?';
+            const pointerStaff = await fetchJsonHttps(`${cloudPointers.cloud_staff_url}${sep}t=${Date.now()}`);
+            mergeUsersIntoMemory(pointerStaff);
+        } catch (err) {
+            console.log('No pointer staff snapshot:', err.message);
+        }
+    }
+
     try {
         const savedAlerts = await fetchJsonHttps(`${baseRaw}/altoha/meta/live_alerts_snapshot.json?t=${Date.now()}`);
-        if (Array.isArray(savedAlerts) && liveAlerts.length === 0) {
-            liveAlerts.push(...savedAlerts.slice(0, 100));
+        const alertItems = extractArrayFromPayload(savedAlerts);
+        if (alertItems.length > 0 && liveAlerts.length === 0) {
+            liveAlerts.push(...alertItems.slice(0, 100));
         }
     } catch (err) {
         console.log('No prior live alerts snapshot:', err.message);
+    }
+
+    try {
+        const savedOrders = await fetchJsonHttps(`${baseRaw}/altoha/meta/orders_snapshot.json?t=${Date.now()}`);
+        const orderItems = extractArrayFromPayload(savedOrders);
+        if (orderItems.length > 0 && recentOrders.length === 0) {
+            recentOrders.push(...orderItems.slice(0, 100));
+        }
+    } catch (err) {
+        console.log('No prior orders snapshot:', err.message);
     }
 }
 
@@ -195,7 +273,8 @@ function findUserIndexByKey(rawKey) {
     return usersList.findIndex((u) =>
         (u.id && String(u.id).toLowerCase() === targetKey) ||
         (u.username && String(u.username).toLowerCase() === targetKey) ||
-        (u.stuff_username && String(u.stuff_username).toLowerCase() === targetKey)
+        (u.stuff_username && String(u.stuff_username).toLowerCase() === targetKey) ||
+        (u.user && String(u.user).toLowerCase() === targetKey)
     );
 }
 
@@ -244,8 +323,8 @@ async function handleCreateUser(req, res) {
             (u) => u.username && u.username.toLowerCase() === username.toLowerCase()
         );
 
-        const banned = body.banned !== undefined ? Boolean(body.banned) : false;
-        const active = banned ? false : (body.active !== undefined ? Boolean(body.active) : true);
+        const banned = body.banned !== undefined ? normalizeBooleanFlag(body.banned, false) : false;
+        const active = banned ? false : (body.active !== undefined ? normalizeBooleanFlag(body.active, true) : true);
 
         const userRecord = {
             id: existingIdx !== -1
@@ -322,7 +401,7 @@ async function handleSetBanStatus(req, res, forceBanned) {
 
         const nextBanned = typeof forceBanned === 'boolean'
             ? forceBanned
-            : Boolean(body.banned);
+            : normalizeBooleanFlag(body.banned, false);
 
         usersList[idx] = {
             ...usersList[idx],
@@ -371,15 +450,15 @@ async function handleStaffLogin(req, res) {
         });
     }
 
-    if (usersList.length === 0) {
-        await restoreStateFromCloudinary();
-    }
+    await restoreStateFromCloudinary();
 
-    const found = usersList.find(
-        (u) =>
-            (u.username && String(u.username).trim().toLowerCase() === inputUser.toLowerCase()) ||
-            (u.stuff_username && String(u.stuff_username).trim().toLowerCase() === inputUser.toLowerCase())
-    );
+    const targetLower = inputUser.toLowerCase();
+    const found = usersList.find((u) => {
+        const c1 = String(u.username || '').trim().toLowerCase();
+        const c2 = String(u.stuff_username || '').trim().toLowerCase();
+        const c3 = String(u.user || '').trim().toLowerCase();
+        return c1 === targetLower || c2 === targetLower || c3 === targetLower;
+    });
 
     if (!found) {
         return res.status(401).json({
@@ -392,7 +471,8 @@ async function handleStaffLogin(req, res) {
         });
     }
 
-    if (found.banned || found.active === false) {
+    const isBanned = normalizeBooleanFlag(found.banned, false) || found.active === false;
+    if (isBanned) {
         return res.status(403).json({
             success: false,
             ok: false,
@@ -404,7 +484,10 @@ async function handleStaffLogin(req, res) {
         });
     }
 
-    const storedPass = String(found.password || found.passcode || '').trim();
+    const storedPass = String(
+        found.password || found.passcode || found.pin || found.pass || ''
+    ).trim();
+
     if (!storedPass || storedPass !== inputPass) {
         return res.status(401).json({
             success: false,
@@ -416,6 +499,10 @@ async function handleStaffLogin(req, res) {
         });
     }
 
+    const resolvedUsername = String(found.username || found.stuff_username || inputUser).trim();
+    const resolvedName = String(found.name || found.stuff_name || resolvedUsername).trim();
+    const resolvedPosition = String(found.position || found.role || 'Technician').trim();
+
     return res.status(200).json({
         success: true,
         ok: true,
@@ -423,23 +510,30 @@ async function handleStaffLogin(req, res) {
         authenticated: true,
         matched: true,
         banned: false,
-        username: found.username,
-        name: found.name,
-        stuff_name: found.name,
-        position: found.position || found.role || 'Technician',
+        username: resolvedUsername,
+        stuff_username: resolvedUsername,
+        name: resolvedName,
+        stuff_name: resolvedName,
+        position: resolvedPosition,
+        role: resolvedPosition,
         staff: {
             id: found.id,
-            username: found.username,
-            name: found.name,
-            position: found.position || found.role || 'Technician',
-            role: found.role || found.position || 'Technician',
+            username: resolvedUsername,
+            stuff_username: resolvedUsername,
+            name: resolvedName,
+            stuff_name: resolvedName,
+            position: resolvedPosition,
+            role: resolvedPosition,
             banned: false
         },
         message: 'Staff login successful.'
     });
 }
 
-function handleGetUsers(req, res) {
+async function handleGetUsers(req, res) {
+    if (usersList.length === 0) {
+        await restoreStateFromCloudinary();
+    }
     return res.status(200).json({
         success: true,
         ok: true,
@@ -490,7 +584,10 @@ app.post('/api/users/sync', handleGetUsers);
 app.get('/api/users/sync', handleGetUsers);
 app.post('/api/staff/sync', handleGetUsers);
 app.get('/api/staff/sync', handleGetUsers);
-app.post('/api/sync', (req, res) => {
+app.post('/api/sync', async (req, res) => {
+    if (usersList.length === 0 || liveAlerts.length === 0 || recentOrders.length === 0) {
+        await restoreStateFromCloudinary();
+    }
     return res.status(200).json({
         success: true,
         ok: true,
@@ -732,7 +829,10 @@ app.post('/api/live-push', async (req, res) => {
     });
 });
 
-app.get('/api/live-push', (req, res) => {
+app.get('/api/live-push', async (req, res) => {
+    if (liveAlerts.length === 0) {
+        await restoreStateFromCloudinary();
+    }
     const usernameFilter = String(req.query.username || '').trim().toLowerCase();
     const items = !usernameFilter
         ? liveAlerts
@@ -783,6 +883,7 @@ async function handleCreateOrder(req, res) {
         let backupUrl = null;
         if (hasCloudinaryConfig()) {
             backupUrl = await backupJsonToCloudinary('altoha/orders', `${orderRecord.orderId}.json`, orderRecord);
+            await persistOrdersSnapshotToCloudinary();
         }
 
         return res.status(200).json({
@@ -803,7 +904,10 @@ async function handleCreateOrder(req, res) {
 app.post('/api/order', handleCreateOrder);
 app.post('/api/orders', handleCreateOrder);
 
-app.get('/api/orders', (req, res) => {
+app.get('/api/orders', async (req, res) => {
+    if (recentOrders.length === 0) {
+        await restoreStateFromCloudinary();
+    }
     return res.status(200).json({
         success: true,
         orders: recentOrders
