@@ -154,6 +154,7 @@ function extractArrayFromPayload(raw) {
         if (Array.isArray(raw.staff)) return raw.staff;
         if (Array.isArray(raw.data)) return raw.data;
         if (Array.isArray(raw.orders)) return raw.orders;
+        if (Array.isArray(raw.tasks)) return raw.tasks;
     }
     return [];
 }
@@ -594,6 +595,7 @@ app.post('/api/sync', async (req, res) => {
         users: usersList,
         orders: recentOrders,
         items: liveAlerts,
+        tasks: liveAlerts,
         pointers: cloudPointers
     });
 });
@@ -784,29 +786,46 @@ app.post('/api/staff/dismiss', async (req, res) => {
 });
 
 // ==========================================
-// ডিরেক্ট Live Push API (Targeted & Everyone)
+// ডিরেক্ট Live Push & Tasks API (Targeted & Everyone)
 // ==========================================
-app.post('/api/live-push', async (req, res) => {
-    const body = req.body || {};
+function buildAlertRecord(body = {}) {
     const pushToEveryone = Boolean(body.pushToEveryone || body.broadcastAll);
     const assignedToUsername = pushToEveryone
         ? 'ALL'
-        : String(body.assignedToUsername || body.targetUsername || body.staffUsername || '').trim();
+        : String(
+            body.assignedToUsername ||
+            body.assignedTo ||
+            body.assigned_to ||
+            body.targetUsername ||
+            body.staffUsername ||
+            body.username ||
+            ''
+        ).trim();
     const assignedToName = pushToEveryone
         ? 'EVERYONE'
-        : String(body.assignedToName || assignedToUsername || '').trim();
+        : String(body.assignedToName || body.clientName || assignedToUsername || '').trim();
     const assignedToPosition = pushToEveryone
         ? 'ALL STAFF'
-        : String(body.assignedToPosition || 'Technician').trim();
+        : String(body.assignedToPosition || body.category || 'Technician').trim();
 
-    const alertItem = {
-        id: String(body.id || `LIVE-${Date.now()}-${Math.floor(100 + Math.random() * 900)}`),
-        title: String(body.title || body.work || 'New Direction').trim(),
-        direction: String(body.direction || body.workDetails || body.title || '').trim(),
+    const taskCode = String(body.code || body.id || `LIVE-${Date.now()}-${Math.floor(100 + Math.random() * 900)}`).trim();
+    const taskTitle = String(body.title || body.work || 'New Direction').trim();
+    const taskLocation = String(body.location || body.address || 'Al Yarmuk, Riyadh').trim();
+
+    return {
+        id: taskCode,
+        code: taskCode,
+        title: taskTitle,
+        clientName: String(body.clientName || body.customerName || assignedToName || 'Client').trim(),
+        customerNumber: String(body.phone || body.customerNumber || '').trim(),
+        direction: String(body.direction || body.workDetails || body.adminInstruction || taskTitle).trim(),
+        adminInstruction: String(body.adminInstruction || body.direction || 'Complete on-site').trim(),
         time: String(body.time || body.dateTime || new Date().toLocaleString()).trim(),
-        location: String(body.location || body.address || '').trim(),
+        location: taskLocation,
         mapLink: String(body.mapLink || '').trim(),
         phone: String(body.phone || body.customerNumber || '').trim(),
+        status: String(body.status || 'Assigned').trim(),
+        assignedTo: assignedToUsername,
         assignedToUsername,
         assignedToName,
         assignedToPosition,
@@ -814,40 +833,50 @@ app.post('/api/live-push', async (req, res) => {
         broadcastAll: pushToEveryone,
         createdAt: Date.now()
     };
+}
 
+function getFilteredAlerts(rawStaffFilter) {
+    const usernameFilter = String(rawStaffFilter || '').trim().toLowerCase();
+    if (!usernameFilter) return liveAlerts;
+    return liveAlerts.filter((item) => {
+        if (item.pushToEveryone || item.broadcastAll) return true;
+        const target = String(item.assignedToUsername || item.assignedTo || '').trim().toLowerCase();
+        return !target || target === 'all' || target === usernameFilter;
+    });
+}
+
+async function handleCreateLiveTask(req, res) {
+    const alertItem = buildAlertRecord(req.body || {});
     liveAlerts.unshift(alertItem);
     if (liveAlerts.length > 100) {
         liveAlerts.pop();
     }
-
     await persistAlertsSnapshotToCloudinary();
-
     return res.status(200).json({
         success: true,
         ok: true,
-        item: alertItem
+        item: alertItem,
+        task: alertItem
     });
-});
+}
 
-app.get('/api/live-push', async (req, res) => {
+async function handleListLiveTasks(req, res) {
     if (liveAlerts.length === 0) {
         await restoreStateFromCloudinary();
     }
-    const usernameFilter = String(req.query.username || '').trim().toLowerCase();
-    const items = !usernameFilter
-        ? liveAlerts
-        : liveAlerts.filter((item) => {
-            if (item.pushToEveryone || item.broadcastAll) return true;
-            const target = String(item.assignedToUsername || '').trim().toLowerCase();
-            return !target || target === 'all' || target === usernameFilter;
-        });
-
+    const items = getFilteredAlerts(req.query.username || req.query.staff || '');
     return res.status(200).json({
         success: true,
         ok: true,
-        items
+        items,
+        tasks: items
     });
-});
+}
+
+app.post('/api/live-push', handleCreateLiveTask);
+app.get('/api/live-push', handleListLiveTasks);
+app.post('/api/tasks', handleCreateLiveTask);
+app.get('/api/tasks', handleListLiveTasks);
 
 // ==========================================
 // অর্ডার API
