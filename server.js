@@ -1,83 +1,100 @@
-require('dotenv').config();
+// server.js - AL-TOHA - Website + ADMIN + STAFF - 1 Server
 const express = require('express');
-const path = require('path');
-const cors = require('cors');
 const admin = require('firebase-admin');
-
-if (!admin.apps.length) {
-  const serviceAccount = process.env.FIREBASE_SERVICE_ACCOUNT_JSON
-    ? JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT_JSON)
-    : require(process.env.FIREBASE_SERVICE_ACCOUNT_PATH || './serviceAccountKey.json');
-
-  admin.initializeApp({
-    credential: admin.credential.cert(serviceAccount),
-  });
-}
-
-const db = admin.firestore();
-const ordersCol = db.collection('orders');
+const multer = require('multer');
+const path = require('path');
 
 const app = express();
-app.use(cors());
-app.use(express.json({ limit: '200kb' }));
-app.use(express.urlencoded({ extended: true }));
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(__dirname));
+app.use(express.json());
 
-app.get('/health', (_req, res) => {
-  res.json({ ok: true });
-});
-
-async function createOrder(req, res) {
-  try {
-    const body = req.body || {};
-
-    // Honeypot check (বট লুকানো ফিল্ড ভরলে ব্লক)
-    if (String(body.company_website || '').trim() !== '') {
-      return res.status(200).json({ ok: true, orderId: 'IGNORED' });
-    }
-
-    const name = String(body.name || '').trim();
-    const phone = String(body.phone || '').trim();
-    const address = String(body.address || '').trim();
-    const service = String(body.service || 'General Supply').trim();
-    const type = String(body.type || 'Standard').trim();
-
-    if (name.length < 2 || phone.length < 7 || address.length < 4) {
-      return res.status(400).json({
-        ok: false,
-        message: 'Name, phone, and address are required.',
-      });
-    }
-
-    const orderId = `ORD-${Date.now().toString().slice(-6)}-${Math.floor(10 + Math.random() * 89)}`;
-    const record = {
-      orderId,
-      name,
-      phone,
-      address,
-      service,
-      type,
-      status: 'Pending Confirmation',
-      createdAt: admin.firestore.FieldValue.serverTimestamp(),
-    };
-
-    await ordersCol.doc(orderId).set(record);
-
-    return res.status(201).json({
-      ok: true,
-      orderId,
-      message: 'Order submitted successfully.',
-    });
-  } catch (err) {
-    console.error('Order error:', err);
-    return res.status(500).json({ ok: false, message: 'Server error.' });
-  }
+// --- 1. Firebase কানেকশন - Key ঠিক করা ---
+let serviceAccount;
+if (process.env.FIREBASE_SERVICE_ACCOUNT) {
+  // Render এ - Environment থেকে নিবে
+  serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
+} else {
+  // কম্পিউটারে - ফাইল থেকে নিবে
+  serviceAccount = require('./serviceAccountKey.json');
 }
 
-app.post('/api/order', createOrder);
-app.post('/api/orders', createOrder);
+admin.initializeApp({
+  credential: admin.credential.cert(serviceAccount),
+  storageBucket: 'nova-7100c.appspot.com' // তোমার প্রজেক্টের Bucket - Firebase > Storage এ গিয়ে মিলিয়ে নিও
+});
+const db = admin.firestore();
+const bucket = admin.storage().bucket();
+
+// --- 2. হোম পেজ - তোমার index.html ---
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
+});
+
+// --- 3. ORDER নেওয়া - তোমার HTML এর fetch('/api/order') এইখানে আসে ---
+app.post('/api/order', async (req, res) => {
+  try {
+    const { orderId, service, type, name, phone, address, date } = req.body;
+    await db.collection('orders').doc(orderId).set({
+      orderId, service, type, name, phone, address, date,
+      status: 'Processing (Call Confirmation)',
+      createdAt: admin.firestore.FieldValue.serverTimestamp()
+    });
+    console.log('New Order:', orderId, service);
+    res.json({ success: true, orderId });
+  } catch (e) {
+    console.log('Order Error:', e.message);
+    res.status(500).json({ success: false, message: e.message });
+  }
+});
+
+// --- 4. সব ORDER দেখা - ADMIN APP এর জন্য ---
+app.get('/api/orders', async (req, res) => {
+  try {
+    const snap = await db.collection('orders').orderBy('createdAt', 'desc').limit(100).get();
+    const orders = snap.docs.map(d => d.data());
+    res.json({ success: true, orders });
+  } catch (e) {
+    res.json({ success: false, error: e.message });
+  }
+});
+
+// --- 5. ORDER Status চেঞ্জ - STAFF APP এর জন্য ---
+app.post('/api/order-status', async (req, res) => {
+  try {
+    const { orderId, status, technician } = req.body;
+    await db.collection('orders').doc(orderId).update({ status, technician });
+    res.json({ success: true });
+  } catch (e) {
+    res.json({ success: false, error: e.message });
+  }
+});
+
+// --- 6. ছবি আপলোড - Storage এ যাবে ---
+const upload = multer({ storage: multer.memoryStorage() });
+app.post('/api/upload', upload.single('image'), async (req, res) => {
+  try {
+    const fileName = `uploads/${Date.now()}-${req.file.originalname}`;
+    const file = bucket.file(fileName);
+    await file.save(req.file.buffer, { metadata: { contentType: req.file.mimetype } });
+    await file.makePublic();
+    const url = `https://storage.googleapis.com/${bucket.name}/${fileName}`;
+    await db.collection('files').add({ url, fileName, createdAt: admin.firestore.FieldValue.serverTimestamp() });
+    res.json({ success: true, url });
+  } catch (e) {
+    res.json({ success: false, error: e.message });
+  }
+});
+
+// --- 7. সব ছবি দেখা ---
+app.get('/api/files', async (req, res) => {
+  try {
+    const [files] = await bucket.getFiles({ prefix: 'uploads/' });
+    const urls = files.map(f => `https://storage.googleapis.com/${bucket.name}/${f.name}`);
+    res.json({ success: true, files: urls });
+  } catch (e) {
+    res.json({ success: false, error: e.message });
+  }
+});
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
-});
+app.listen(PORT, () => console.log(`AL-TOHA Server চলতেছে: http://localhost:${PORT}`));
