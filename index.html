@@ -41,7 +41,6 @@
     </script>
     
     <style>
-        /* Local Savage Roses Font Slot (Place Savage Roses font in /fonts/ if available) */
         @font-face {
             font-family: 'Savage Roses';
             src: url('./fonts/SavageRoses-Regular.woff2') format('woff2'),
@@ -52,365 +51,95 @@
             font-display: swap;
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
-
+        html { scroll-behavior: smooth; }
         body {
             background-color: #FFFFFF;
             color: #111827;
             overflow-x: hidden;
             scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
         }
+        * { -webkit-tap-highlight-color: transparent; }
 
-        /* 6-Group Dense Watermark Layer Behind the AL-TOHA Header Bar */
-        .header-watermark-box {
-            position: relative;
-            overflow: hidden;
-            isolation: isolate;
-        }
-
-        .header-watermark-box > :not(.header-wm-bg) {
-            position: relative;
-            z-index: 2;
-        }
-
-        .header-wm-bg {
-            position: absolute;
-            inset: 0;
-            z-index: 1;
-            pointer-events: none;
-            overflow: hidden;
-        }
-
+        /* 6-Group Dense Watermark Layer - Made Very Light Premium */
+        .header-watermark-box { position: relative; overflow: hidden; isolation: isolate; }
+        .header-watermark-box > :not(.header-wm-bg) { position: relative; z-index: 2; }
+        .header-wm-bg { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; opacity: 0.5; }
         .header-wm-grid {
-            position: absolute;
-            top: -120%;
-            left: -25%;
-            width: 150%;
-            height: 340%;
-            transform: rotate(-24deg);
-            display: grid;
+            position: absolute; top: -120%; left: -25%; width: 150%; height: 340%;
+            transform: rotate(-24deg); display: grid;
             grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
-            gap: 4px 5px;
-            align-items: center;
-            justify-items: center;
+            gap: 4px 5px; align-items: center; justify-items: center;
         }
+        .altoha-watermark-item { display: inline-flex; align-items: center; gap: 2.5px; user-select: none; white-space: nowrap; }
+        .altoha-watermark-logo { width: 11px; height: 11px; border-radius: 9999px; object-fit: cover; opacity: 0.06; filter: saturate(70%); flex-shrink: 0; }
+        .altoha-watermark-text-wrap { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; }
+        .altoha-wm-title { font-family: 'Montserrat', 'Oswald', 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', sans-serif; font-size: 6.4px; font-weight: 900; letter-spacing: -0.02em; color: rgba(11, 44, 122, 0.07); }
+        .altoha-wm-sub { font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', sans-serif; font-size: 4.3px; font-weight: 700; letter-spacing: 0.01em; color: rgba(249, 115, 22, 0.08); }
+        .altoha-wm-ar { font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 6px; font-weight: 700; color: rgba(11, 44, 122, 0.07); }
 
-        .altoha-watermark-item {
-            display: inline-flex;
-            align-items: center;
-            gap: 2.5px;
-            user-select: none;
-            white-space: nowrap;
-        }
-
-        .altoha-watermark-logo {
-            width: 11px;
-            height: 11px;
-            border-radius: 9999px;
-            object-fit: cover;
-            opacity: 0.16;
-            filter: saturate(70%);
-            flex-shrink: 0;
-        }
-
-        .altoha-watermark-text-wrap {
-            display: inline-flex;
-            flex-direction: column;
-            align-items: center;
-            line-height: 1;
-        }
-
-        .altoha-wm-title {
-            font-family: 'Montserrat', 'Oswald', 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', sans-serif;
-            font-size: 6.4px;
-            font-weight: 900;
-            letter-spacing: -0.02em;
-            color: rgba(11, 44, 122, 0.17);
-        }
-
-        .altoha-wm-sub {
-            font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', sans-serif;
-            font-size: 4.3px;
-            font-weight: 700;
-            letter-spacing: 0.01em;
-            color: rgba(249, 115, 22, 0.21);
-        }
-
-        .altoha-wm-ar {
-            font-family: 'IBM Plex Sans Arabic', sans-serif;
-            font-size: 6px;
-            font-weight: 700;
-            color: rgba(11, 44, 122, 0.17);
-        }
-
-        /* Mobile Fit: Shift Brand Slightly Left & Give Bigger Name Room Without Clipping */
+        /* Mobile Fit: Brand Moved Slightly Right */
         @media (max-width: 639px) {
-            .header-brand-cluster {
-                margin-left: -4px;
-                gap: 4px;
-            }
-            .typewriter-brand {
-                letter-spacing: -0.04em;
-                gap: 2.5px;
-            }
-            .typewriter-brand.is-arabic {
-                letter-spacing: 0;
-                font-family: 'IBM Plex Sans Arabic', sans-serif;
-                font-weight: 800;
-            }
+            .header-brand-cluster { margin-left: 8px; gap: 6px; }
+            .typewriter-brand { letter-spacing: -0.04em; gap: 2.5px; }
+            .typewriter-brand.is-arabic { letter-spacing: 0; font-family: 'IBM Plex Sans Arabic', sans-serif; font-weight: 800; }
         }
+        .typewriter-brand.is-arabic { letter-spacing: 0; font-family: 'IBM Plex Sans Arabic', sans-serif; font-weight: 800; }
 
-        .typewriter-brand.is-arabic {
-            letter-spacing: 0;
-            font-family: 'IBM Plex Sans Arabic', sans-serif;
-            font-weight: 800;
-        }
-
-        /* Desktop / Computer Layout Enhancements */
         @media (min-width: 1024px) {
-            .desktop-container {
-                max-width: 1120px !important;
-            }
-
-            .service-card img {
-                height: 220px;
-                object-fit: cover;
-            }
-
-            .fixed-bottom-bar-inner {
-                max-width: 1120px;
-                margin: 0 auto;
-            }
+            .desktop-container { max-width: 1120px !important; }
+            .service-card img { height: 220px; object-fit: cover; }
+            .fixed-bottom-bar-inner { max-width: 1120px; margin: 0 auto; }
         }
         
-        .service-card { transition: all 0.25s ease; border: 1px solid #E5E7EB; }
-        .service-card:hover { border-color: #CBD5E1; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05); }
+        .service-card { transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1); border: 1px solid #E5E7EB; }
+        .service-card:hover { border-color: #2563EB; box-shadow: 0 20px 40px rgba(11, 44, 122, 0.10); transform: translateY(-6px); }
+        .service-card img { transition: transform 0.6s ease; }
+        .service-card:hover img { transform: scale(1.04); }
 
-        /* Scroll Reveal Animation */
-        .scroll-reveal {
-            opacity: 0;
-            transform: translateY(22px);
-            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-            will-change: opacity, transform;
-        }
-        .scroll-reveal.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
+        .scroll-reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); will-change: opacity, transform; }
+        .scroll-reveal.is-visible { opacity: 1; transform: translateY(0); }
 
-        /* Straight Bold Brand Styling (Navy Blue + Orange, Not Slanted) */
         .typewriter-brand {
             font-family: 'Montserrat', 'Oswald', 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', sans-serif;
-            font-weight: 900;
-            font-style: normal;
-            letter-spacing: -0.035em;
-            text-transform: uppercase;
-            display: inline-flex;
-            align-items: center;
-            gap: 3px;
-            line-height: 1.05;
-            white-space: nowrap;
+            font-weight: 900; font-style: normal; letter-spacing: -0.035em; text-transform: uppercase;
+            display: inline-flex; align-items: center; gap: 3px; line-height: 1.05; white-space: nowrap;
         }
+        .brand-part-navy { color: #0B2C7A; -webkit-text-fill-color: #0B2C7A; font-style: normal; }
+        .brand-part-orange { color: #F97316; -webkit-text-fill-color: #F97316; font-style: normal; }
+        .brand-divider-line { width: 2px; height: 20px; background-color: #0B2C7A; border-radius: 2px; flex-shrink: 0; }
 
-        .brand-part-navy {
-            color: #0B2C7A;
-            -webkit-text-fill-color: #0B2C7A;
-            font-style: normal;
-        }
-
-        .brand-part-orange {
-            color: #F97316;
-            -webkit-text-fill-color: #F97316;
-            font-style: normal;
-        }
-
-        .brand-divider-line {
-            width: 2px;
-            height: 20px;
-            background-color: #0B2C7A;
-            border-radius: 2px;
-            flex-shrink: 0;
-        }
-
-        /* Advanced Order Modal Backdrop */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            z-index: 1000;
-            background: rgba(15, 23, 42, 0.58);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-            opacity: 0;
-            transition: opacity 0.25s ease;
-        }
+        .modal-overlay { display: none; position: fixed; inset: 0; z-index: 1000; background: rgba(15, 23, 42, 0.58); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); align-items: center; justify-content: center; padding: 16px; opacity: 0; transition: opacity 0.25s ease; }
         .modal-overlay.show { display: flex; opacity: 1; }
-        
-        .modal-content {
-            transform: translateY(20px) scale(0.97);
-            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .modal-overlay.show .modal-content {
-            transform: translateY(0) scale(1);
-        }
+        .modal-content { transform: translateY(20px) scale(0.97); transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+        .modal-overlay.show .modal-content { transform: translateY(0) scale(1); }
+        #confirmed-modal { z-index: 1100; }
 
-        /* Premium Confirmed Modal */
-        #confirmed-modal {
-            z-index: 1100;
-        }
+        .modern-field { background-color: #F8FAFC; border: 1px solid #E2E8F0; box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03); transition: all 0.2s ease; }
+        .modern-field:focus { background-color: #FFFFFF; border-color: #2563EB; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); outline: none; }
 
-        /* Clean & Refined Input Fields */
-        .modern-field {
-            background-color: #F8FAFC;
-            border: 1px solid #E2E8F0;
-            box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03);
-            transition: all 0.2s ease;
-        }
-        .modern-field:focus {
-            background-color: #FFFFFF;
-            border-color: #2563EB;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
-            outline: none;
-        }
+        .type-pill { transition: all 0.2s ease; border: 1px solid #E2E8F0; background-color: #F8FAFC; color: #475569; }
+        .type-pill.active { background-color: #EFF6FF; border-color: #2563EB; color: #1D4ED8; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1); }
+        .type-pill.emergency.active { background-color: #FFFBEB; border-color: #D97706; color: #B45309; box-shadow: 0 4px 12px rgba(217, 119, 6, 0.1); }
 
-        /* Service Type Selector Pills */
-        .type-pill {
-            transition: all 0.2s ease;
-            border: 1px solid #E2E8F0;
-            background-color: #F8FAFC;
-            color: #475569;
-        }
-        .type-pill.active {
-            background-color: #EFF6FF;
-            border-color: #2563EB;
-            color: #1D4ED8;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
-        }
-        .type-pill.emergency.active {
-            background-color: #FFFBEB;
-            border-color: #D97706;
-            color: #B45309;
-            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.1);
-        }
+        .about-heading-black { display: inline-flex; align-items: center; gap: 10px; font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: #111827; margin-bottom: 8px; }
+        .about-heading-black i { color: #111827; font-size: 18px; }
+        .black-tick-para { display: flex; align-items: flex-start; gap: 10px; }
+        .black-tick-icon { color: #111827; font-size: 14px; margin-top: 5px; flex-shrink: 0; }
+        .why-choose-heading { display: flex; align-items: center; gap: 8px; font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', sans-serif; font-size: 18px; font-weight: 800; letter-spacing: -0.015em; color: #111827; margin-bottom: 16px; }
+        .why-choose-heading .verified-green-icon { color: #16A34A; font-size: 17px; flex-shrink: 0; }
+        .plain-item-row { display: flex; align-items: flex-start; gap: 12px; padding: 6px 0; background: transparent; border: none; box-shadow: none; }
+        .plain-item-icon { color: #2563EB; font-size: 14px; margin-top: 3px; width: 18px; text-align: center; flex-shrink: 0; }
+        .plain-item-text { font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', sans-serif; font-size: 14px; font-weight: 500; line-height: 1.6; color: #1F2937; background: transparent; }
+        .email-info-row { display: flex; align-items: flex-start; gap: 12px; padding: 8px 0; margin-top: 4px; }
+        .email-info-black-icon { color: #111827; font-size: 14px; margin-top: 4px; width: 18px; text-align: center; flex-shrink: 0; }
 
-        /* Section Title with Black Icon */
-        .about-heading-black {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', sans-serif;
-            font-size: 22px;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            color: #111827;
-            margin-bottom: 8px;
-        }
-
-        .about-heading-black i {
-            color: #111827;
-            font-size: 18px;
-        }
-
-        /* Black Verified Tick Paragraph Row */
-        .black-tick-para {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-        }
-
-        .black-tick-icon {
-            color: #111827;
-            font-size: 14px;
-            margin-top: 5px;
-            flex-shrink: 0;
-        }
-
-        /* Smaller Why Choose Heading with Green Verified Icon BEFORE "Why" */
-        .why-choose-heading {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', sans-serif;
-            font-size: 18px;
-            font-weight: 800;
-            letter-spacing: -0.015em;
-            color: #111827;
-            margin-bottom: 16px;
-        }
-
-        .why-choose-heading .verified-green-icon {
-            color: #16A34A;
-            font-size: 17px;
-            flex-shrink: 0;
-        }
-
-        /* Savage Roses Stylish Tagline (Bold + Stroke, No Icon) */
-        .tagline-stylish-line {
-            padding-top: 6px;
-            font-family: 'Savage Roses', 'Playfair Display', 'Bodoni Moda', 'IBM Plex Sans Arabic', Georgia, serif;
-            font-style: italic;
-            font-size: 14.5px;
-            font-weight: 900;
-            line-height: 1.65;
-            letter-spacing: 0.01em;
-            color: #0F172A;
-            -webkit-text-stroke: 0.55px #0F172A;
-            paint-order: stroke fill;
-        }
-
-        /* Plain Icon + Text Lines (No Card Background) */
-        .plain-item-row {
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            padding: 6px 0;
-            background: transparent;
-            border: none;
-            box-shadow: none;
-        }
-
-        .plain-item-icon {
-            color: #2563EB;
-            font-size: 14px;
-            margin-top: 3px;
-            width: 18px;
-            text-align: center;
-            flex-shrink: 0;
-        }
-
-        .plain-item-text {
-            font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', sans-serif;
-            font-size: 14px;
-            font-weight: 500;
-            line-height: 1.6;
-            color: #1F2937;
-            background: transparent;
-        }
-
-        /* Email Info Line with Black Icon */
-        .email-info-row {
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            padding: 8px 0;
-            margin-top: 4px;
-        }
-
-        .email-info-black-icon {
-            color: #111827;
-            font-size: 14px;
-            margin-top: 4px;
-            width: 18px;
-            text-align: center;
-            flex-shrink: 0;
-        }
-
-        /* Hide Scrollbar */
+        /* Premium Smooth Upgrade */
+        button, a { transition: all 0.3s ease !important; }
+        button:active { transform: scale(0.97); }
+        header { backdrop-filter: blur(12px); background: rgba(255,255,255,0.92) !important; }
+        section { animation: fadeUp 0.8s ease both; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
         ::-webkit-scrollbar { display: none; }
     </style>
 </head>
@@ -419,7 +148,7 @@
     <!-- ================= HEADER ================= -->
     <header class="header-watermark-box fixed w-full z-50 top-0 bg-white border-b border-gray-200 shadow-sm">
         <div id="header-watermark-layer" class="header-wm-bg" aria-hidden="true"></div>
-        <div class="desktop-container max-w-7xl mx-auto pl-0.5 pr-1.5 sm:px-6 lg:px-8 h-20 flex justify-between items-center gap-1">
+        <div class="desktop-container max-w-7xl mx-auto pl-3 pr-1.5 sm:px-6 lg:px-8 h-20 flex justify-between items-center gap-1">
             <button onclick="toggleMenu()" class="w-6 h-6 sm:w-10 sm:h-10 flex items-center justify-center text-[#0B2C7A] hover:text-brand-blue transition shrink-0">
                 <i class="fa-solid fa-bars text-sm sm:text-2xl"></i>
             </button>
@@ -434,9 +163,7 @@
             </div>
 
             <div class="flex items-center gap-0.5 sm:gap-2.5 pr-0.5 sm:pr-0 shrink-0">
-                <button onclick="toggleLanguage()" class="text-[10px] sm:text-xs font-bold text-gray-700 hover:text-brand-blue px-1.5 sm:px-3.5 py-1 sm:py-1.5 bg-gray-50 rounded-lg border border-gray-200 transition whitespace-nowrap" id="lang-btn">
-                    عربي
-                </button>
+                <button onclick="toggleLanguage()" class="text-[10px] sm:text-xs font-bold text-gray-700 hover:text-brand-blue px-1.5 sm:px-3.5 py-1 sm:py-1.5 bg-gray-50 rounded-lg border border-gray-200 transition whitespace-nowrap" id="lang-btn">عربي</button>
                 <a href="tel:+966502370167" class="w-6 h-6 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-[#F97316] hover:bg-orange-50 transition shrink-0">
                     <i class="fa-solid fa-phone-volume text-xs sm:text-xl"></i>
                 </a>
@@ -455,7 +182,6 @@
                 <span class="brand-part-orange brand-secondary-text">SERVICE COMPANY</span>
             </div>
         </div>
-        
         <div class="flex-1 overflow-y-auto py-6 px-6">
             <div class="space-y-4">
                 <a href="#about" onclick="toggleMenu()" class="block text-lg font-medium text-gray-700 hover:text-brand-blue transition" data-en="Our Services Info" data-ar="معلومات خدماتنا">Our Services Info</a>
@@ -464,7 +190,6 @@
                 <button onclick="toggleMenu(); openHistoryModal()" class="block text-lg font-medium text-gray-700 hover:text-brand-blue transition text-left w-full" data-en="Order History" data-ar="سجل الطلبات">Order History</button>
                 <a href="#contact" onclick="toggleMenu()" class="block text-lg font-medium text-gray-700 hover:text-brand-blue transition" data-en="Contact" data-ar="اتصل بنا">Contact</a>
             </div>
-
             <div class="mt-10 pt-8 border-t border-gray-100">
                 <p class="text-xs font-bold text-brand-yellow uppercase tracking-widest mb-3" data-en="Newsletter" data-ar="النشرة الإخبارية">Newsletter</p>
                 <p class="text-sm text-gray-500 mb-4" data-en="Maintenance tips and seasonal offers, once a month." data-ar="نصائح الصيانة والعروض الموسمية، مرة واحدة في الشهر.">Maintenance tips and seasonal offers, once a month.</p>
@@ -482,9 +207,7 @@
             <div class="text-xs text-gray-400 mb-4 flex items-center gap-2 font-medium">
                 <span data-en="Home" data-ar="الرئيسية">Home</span> <i class="fa-solid fa-chevron-right text-[8px] rtl:rotate-180"></i> <span class="text-gray-700" data-en="Appointments" data-ar="المواعيد">Appointments</span>
             </div>
-
             <h1 class="font-heading font-bold text-xl sm:text-2xl lg:text-3xl text-brand-yellow mb-2.5" data-en="Book an appointment" data-ar="احجز موعدا">Book an appointment</h1>
-
             <p class="text-gray-500 text-sm md:text-base lg:text-[17px] max-w-2xl" data-en="Choose the service, property type and a time that suits you, and we'll call to confirm." data-ar="اختر الخدمة ونوع العقار والوقت الذي يناسبك، وسنتصل لتأكيد الحجز.">Choose the service, property type and a time that suits you, and we'll call to confirm.</p>
         </div>
     </section>
@@ -493,14 +216,10 @@
     <section id="services" class="py-12 lg:py-16 px-4 lg:px-8 bg-white scroll-reveal">
         <div class="desktop-container max-w-4xl mx-auto">
             <h2 class="font-heading font-bold text-2xl lg:text-3xl text-brand-dark mb-6 lg:mb-8" data-en="Which service do you need?" data-ar="ما هي الخدمة التي تحتاجها؟">Which service do you need?</h2>
-
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6">
-                <!-- AC Service -->
                 <div class="service-card bg-white rounded-xl overflow-hidden flex flex-col p-6 scroll-reveal">
                     <div class="flex items-center gap-4 mb-4">
-                        <div class="w-12 h-12 rounded-full bg-gray-50 flex items-center justify-center text-brand-blue">
-                            <i class="fa-solid fa-wind text-xl"></i>
-                        </div>
+                        <div class="w-12 h-12 rounded-full bg-gray-50 flex items-center justify-center text-brand-blue"><i class="fa-solid fa-wind text-xl"></i></div>
                         <h3 class="font-heading font-bold text-lg text-brand-dark" data-en="Air Conditioners" data-ar="المكيفات">Air Conditioners</h3>
                     </div>
                     <img src="https://files.catbox.moe/xsqpix.png" alt="Air Conditioner Service" class="w-full h-auto object-contain rounded-lg mb-4">
@@ -509,17 +228,11 @@
                         <span class="text-sm font-semibold text-gray-500" data-en="Starting from" data-ar="ابتداء من">Starting from</span>
                         <span class="text-brand-yellow font-bold text-lg">SAR 0</span>
                     </div>
-                    <button type="button" onclick="openOrderModal('AC Maintenance', 'صيانة المكيفات')" class="mt-4 w-full bg-slate-950 hover:bg-slate-800 text-white font-semibold py-2.5 rounded-xl text-sm transition active:scale-[0.99] cursor-pointer" data-en="Order Now" data-ar="اطلب الآن">
-                        Order Now
-                    </button>
+                    <button type="button" onclick="openOrderModal('AC Maintenance', 'صيانة المكيفات')" class="mt-4 w-full bg-slate-950 hover:bg-slate-800 text-white font-semibold py-2.5 rounded-xl text-sm transition active:scale-[0.99] cursor-pointer" data-en="Order Now" data-ar="اطلب الآن">Order Now</button>
                 </div>
-
-                <!-- Cleaning Service -->
                 <div class="service-card bg-white rounded-xl overflow-hidden flex flex-col p-6 scroll-reveal">
                     <div class="flex items-center gap-4 mb-4">
-                        <div class="w-12 h-12 rounded-full bg-gray-50 flex items-center justify-center text-brand-blue">
-                            <i class="fa-solid fa-broom text-xl"></i>
-                        </div>
+                        <div class="w-12 h-12 rounded-full bg-gray-50 flex items-center justify-center text-brand-blue"><i class="fa-solid fa-broom text-xl"></i></div>
                         <h3 class="font-heading font-bold text-lg text-brand-dark" data-en="Deep Cleaning" data-ar="تنظيف عميق">Deep Cleaning</h3>
                     </div>
                     <img src="https://files.catbox.moe/3n1a2l.jpg" alt="Deep Cleaning Service" class="w-full h-auto object-contain rounded-lg mb-4">
@@ -528,9 +241,7 @@
                         <span class="text-sm font-semibold text-gray-500" data-en="Starting from" data-ar="ابتداء من">Starting from</span>
                         <span class="text-brand-yellow font-bold text-lg">SAR 0</span>
                     </div>
-                    <button type="button" onclick="openOrderModal('Deep Cleaning', 'تنظيف عميق')" class="mt-4 w-full bg-slate-950 hover:bg-slate-800 text-white font-semibold py-2.5 rounded-xl text-sm transition active:scale-[0.99] cursor-pointer" data-en="Order Now" data-ar="اطلب الآن">
-                        Order Now
-                    </button>
+                    <button type="button" onclick="openOrderModal('Deep Cleaning', 'تنظيف عميق')" class="mt-4 w-full bg-slate-950 hover:bg-slate-800 text-white font-semibold py-2.5 rounded-xl text-sm transition active:scale-[0.99] cursor-pointer" data-en="Order Now" data-ar="اطلب الآن">Order Now</button>
                 </div>
             </div>
         </div>
@@ -539,100 +250,31 @@
     <!-- ================= OUR SERVICES INFO ================= -->
     <section id="about" class="py-12 lg:py-16 px-4 lg:px-8 bg-white border-t border-gray-200 font-about scroll-reveal">
         <div class="desktop-container max-w-4xl mx-auto">
-            <h2 class="about-heading-black">
-                <i class="fa-solid fa-circle-info"></i>
-                <span data-en="Our Services Info" data-ar="معلومات خدماتنا">Our Services Info</span>
-            </h2>
-            <p class="text-[15px] font-semibold tracking-[-0.01em] text-brand-blue mb-5" data-en="Al Toha Services – Your Trusted Partner for Complete Building Care." data-ar="Al Toha Services – شريكك الموثوق للعناية المتكاملة بالمباني.">
-                Al Toha Services – Your Trusted Partner for Complete Building Care.
-            </p>
-
+            <h2 class="about-heading-black"><i class="fa-solid fa-circle-info"></i><span data-en="Our Services Info" data-ar="معلومات خدماتنا">Our Services Info</span></h2>
+            <p class="text-[15px] font-semibold tracking-[-0.01em] text-brand-blue mb-5" data-en="Al Toha Services – Your Trusted Partner for Complete Building Care." data-ar="Al Toha Services – شريكك الموثوق للعناية المتكاملة بالمباني.">Al Toha Services – Your Trusted Partner for Complete Building Care.</p>
             <div class="space-y-4 text-[14.5px] sm:text-[15px] font-medium tracking-[-0.01em] leading-[1.72] text-slate-700">
-                <div class="black-tick-para">
-                    <i class="fa-solid fa-circle-check black-tick-icon"></i>
-                    <p data-en="Al Toha Services is a Saudi-based professional facility management, building maintenance and cleaning company dedicated to delivering reliable, efficient and high-quality solutions for residential, commercial and industrial properties." data-ar="Al Toha Services هي شركة سعودية متخصصة في إدارة المرافق وصيانة المباني والتنظيف، تكرّس جهودها لتقديم حلول موثوقة وفعالة وعالية الجودة للعقارات السكنية والتجارية والصناعية.">
-                        Al Toha Services is a Saudi-based professional facility management, building maintenance and cleaning company dedicated to delivering reliable, efficient and high-quality solutions for residential, commercial and industrial properties.
-                    </p>
-                </div>
-
-                <div class="black-tick-para">
-                    <i class="fa-solid fa-circle-check black-tick-icon"></i>
-                    <p data-en="Believe that a clean, safe and well-maintained environment is the foundation of comfortable living and successful business operations." data-ar="نؤمن بأن البيئة النظيفة والآمنة والمحافظة على صيانتها هي الأساس لحياة مريحة وعمليات تجارية ناجحة.">
-                        Believe that a clean, safe and well-maintained environment is the foundation of comfortable living and successful business operations.
-                    </p>
-                </div>
-
-                <div class="black-tick-para">
-                    <i class="fa-solid fa-circle-check black-tick-icon"></i>
-                    <p data-en="Our comprehensive services include building maintenance, electrical and plumbing works, air conditioning maintenance, painting, general repairs, deep cleaning and customized facility management solutions." data-ar="تشمل خدماتنا الشاملة صيانة المباني، وأعمال الكهرباء والسباكة، وصيانة التكييف، والدهانات، والإصلاحات العامة، والتنظيف العميق، وحلول إدارة المرافق المخصصة.">
-                        Our comprehensive services include building maintenance, electrical and plumbing works, air conditioning maintenance, painting, general repairs, deep cleaning and customized facility management solutions.
-                    </p>
-                </div>
-
-                <p data-en="Whether you need routine maintenance, emergency repairs or complete facility care, we are committed to providing dependable solutions that protect your property and give you peace of mind." data-ar="سواء كنت بحاجة إلى صيانة دورية أو إصلاحات طارئة أو عناية متكاملة بالمرافق، نلتزم بتقديم حلول موثوقة تحمي ممتلكاتك وتمنحك راحة البال.">
-                    Whether you need routine maintenance, emergency repairs or complete facility care, we are committed to providing dependable solutions that protect your property and give you peace of mind.
-                </p>
-
-                <div class="tagline-stylish-line">
-                    <span data-en="AL Toha Services – Quality Service, Lasting Trust, Better Living." data-ar="Al Toha Services – خدمة عالية الجودة، ثقة تدوم، حياة أفضل.">
-                        AL Toha Services – Quality Service, Lasting Trust, Better Living.
-                    </span>
-                </div>
+                <div class="black-tick-para"><i class="fa-solid fa-circle-check black-tick-icon"></i><p data-en="Al Toha Services is a Saudi-based professional facility management, building maintenance and cleaning company dedicated to delivering reliable, efficient and high-quality solutions for residential, commercial and industrial properties." data-ar="Al Toha Services هي شركة سعودية متخصصة في إدارة المرافق وصيانة المباني والتنظيف، تكرّس جهودها لتقديم حلول موثوقة وفعالة وعالية الجودة للعقارات السكنية والتجارية والصناعية.">Al Toha Services is a Saudi-based professional facility management, building maintenance and cleaning company dedicated to delivering reliable, efficient and high-quality solutions for residential, commercial and industrial properties.</p></div>
+                <div class="black-tick-para"><i class="fa-solid fa-circle-check black-tick-icon"></i><p data-en="Believe that a clean, safe and well-maintained environment is the foundation of comfortable living and successful business operations." data-ar="نؤمن بأن البيئة النظيفة والآمنة والمحافظة على صيانتها هي الأساس لحياة مريحة وعمليات تجارية ناجحة.">Believe that a clean, safe and well-maintained environment is the foundation of comfortable living and successful business operations.</p></div>
+                <div class="black-tick-para"><i class="fa-solid fa-circle-check black-tick-icon"></i><p data-en="Our comprehensive services include building maintenance, electrical and plumbing works, air conditioning maintenance, painting, general repairs, deep cleaning and customized facility management solutions." data-ar="تشمل خدماتنا الشاملة صيانة المباني، وأعمال الكهرباء والسباكة، وصيانة التكييف، والدهانات، والإصلاحات العامة، والتنظيف العميق، وحلول إدارة المرافق المخصصة.">Our comprehensive services include building maintenance, electrical and plumbing works, air conditioning maintenance, painting, general repairs, deep cleaning and customized facility management solutions.</p></div>
+                <p data-en="Whether you need routine maintenance, emergency repairs or complete facility care, we are committed to providing dependable solutions that protect your property and give you peace of mind." data-ar="سواء كنت بحاجة إلى صيانة دورية أو إصلاحات طارئة أو عناية متكاملة بالمرافق، نلتزم بتقديم حلول موثوقة تحمي ممتلكاتك وتمنحك راحة البال.">Whether you need routine maintenance, emergency repairs or complete facility care, we are committed to providing dependable solutions that protect your property and give you peace of mind.</p>
+                <!-- Tagline Removed As Requested -->
             </div>
         </div>
     </section>
 
-    <!-- ================= WHY CHOOSE US (PLAIN ICON + TEXT) ================= -->
+    <!-- ================= WHY CHOOSE US ================= -->
     <section id="why-choose-us" class="py-12 lg:py-16 px-4 lg:px-8 bg-white border-t border-gray-200 scroll-reveal">
         <div class="desktop-container max-w-4xl mx-auto">
-            <h2 class="why-choose-heading">
-                <i class="fa-solid fa-circle-check verified-green-icon"></i>
-                <span data-en="Why choose AL Toha Services?" data-ar="لماذا تختار AL Toha Services؟">Why choose AL Toha Services?</span>
-            </h2>
-
+            <h2 class="why-choose-heading"><i class="fa-solid fa-circle-check verified-green-icon"></i><span data-en="Why choose AL Toha Services?" data-ar="لماذا تختار AL Toha Services؟">Why choose AL Toha Services?</span></h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5">
-                <div class="plain-item-row">
-                    <i class="fa-solid fa-user-check plain-item-icon"></i>
-                    <span class="plain-item-text" data-en="Professional and skilled service teams." data-ar="فرق خدمة محترفة وماهرة.">Professional and skilled service teams.</span>
-                </div>
-
-                <div class="plain-item-row">
-                    <i class="fa-regular fa-clock plain-item-icon"></i>
-                    <span class="plain-item-text" data-en="Reliable and timely service delivery." data-ar="تقديم خدمة موثوقة وفي الوقت المحدد.">Reliable and timely service delivery.</span>
-                </div>
-
-                <div class="plain-item-row">
-                    <i class="fa-solid fa-receipt plain-item-icon"></i>
-                    <span class="plain-item-text" data-en="Competitive and transparent pricing." data-ar="أسعار تنافسية وشفافة.">Competitive and transparent pricing.</span>
-                </div>
-
-                <div class="plain-item-row">
-                    <i class="fa-solid fa-wand-magic-sparkles plain-item-icon"></i>
-                    <span class="plain-item-text" data-en="Customized maintenance solutions." data-ar="حلول صيانة مخصصة.">Customized maintenance solutions.</span>
-                </div>
-
-                <div class="plain-item-row">
-                    <i class="fa-regular fa-file-lines plain-item-icon"></i>
-                    <span class="plain-item-text" data-en="Annual maintenance contracts." data-ar="عقود صيانة سنوية.">Annual maintenance contracts.</span>
-                </div>
-
-                <div class="plain-item-row">
-                    <i class="fa-solid fa-bolt plain-item-icon"></i>
-                    <span class="plain-item-text" data-en="Emergency maintenance support." data-ar="دعم صيانة طارئة.">Emergency maintenance support.</span>
-                </div>
-
-                <div class="plain-item-row">
-                    <i class="fa-regular fa-circle-check plain-item-icon"></i>
-                    <span class="plain-item-text" data-en="Commitment to quality and customer satisfaction." data-ar="الالتزام بالجودة ورضا العملاء.">Commitment to quality and customer satisfaction.</span>
-                </div>
-
-                <div class="email-info-row">
-                    <i class="fa-solid fa-envelope email-info-black-icon"></i>
-                    <p class="plain-item-text" data-en="Email us for more information" data-ar="راسلنا عبر البريد الإلكتروني لمزيد من المعلومات">
-                        Email us for more information
-                        <a href="mailto:altohaservices@gmail.com" class="block font-semibold text-brand-blue hover:underline mt-0.5" dir="ltr">altohaservices@gmail.com</a>
-                    </p>
-                </div>
+                <div class="plain-item-row"><i class="fa-solid fa-user-check plain-item-icon"></i><span class="plain-item-text" data-en="Professional and skilled service teams." data-ar="فرق خدمة محترفة وماهرة.">Professional and skilled service teams.</span></div>
+                <div class="plain-item-row"><i class="fa-regular fa-clock plain-item-icon"></i><span class="plain-item-text" data-en="Reliable and timely service delivery." data-ar="تقديم خدمة موثوقة وفي الوقت المحدد.">Reliable and timely service delivery.</span></div>
+                <div class="plain-item-row"><i class="fa-solid fa-receipt plain-item-icon"></i><span class="plain-item-text" data-en="Competitive and transparent pricing." data-ar="أسعار تنافسية وشفافة.">Competitive and transparent pricing.</span></div>
+                <div class="plain-item-row"><i class="fa-solid fa-wand-magic-sparkles plain-item-icon"></i><span class="plain-item-text" data-en="Customized maintenance solutions." data-ar="حلول صيانة مخصصة.">Customized maintenance solutions.</span></div>
+                <div class="plain-item-row"><i class="fa-regular fa-file-lines plain-item-icon"></i><span class="plain-item-text" data-en="Annual maintenance contracts." data-ar="عقود صيانة سنوية.">Annual maintenance contracts.</span></div>
+                <div class="plain-item-row"><i class="fa-solid fa-bolt plain-item-icon"></i><span class="plain-item-text" data-en="Emergency maintenance support." data-ar="دعم صيانة طارئة.">Emergency maintenance support.</span></div>
+                <div class="plain-item-row"><i class="fa-regular fa-circle-check plain-item-icon"></i><span class="plain-item-text" data-en="Commitment to quality and customer satisfaction." data-ar="الالتزام بالجودة ورضا العملاء.">Commitment to quality and customer satisfaction.</span></div>
+                <div class="email-info-row"><i class="fa-solid fa-envelope email-info-black-icon"></i><p class="plain-item-text" data-en="Email us for more information" data-ar="راسلنا عبر البريد الإلكتروني لمزيد من المعلومات">Email us for more information<a href="mailto:altohaservices@gmail.com" class="block font-semibold text-brand-blue hover:underline mt-0.5" dir="ltr">altohaservices@gmail.com</a></p></div>
             </div>
         </div>
     </section>
@@ -640,7 +282,6 @@
     <!-- ================= CONTACT ================= -->
     <section id="contact" class="py-12 lg:py-16 px-4 lg:px-8 bg-white border-t border-gray-200 scroll-reveal">
         <div class="desktop-container max-w-4xl mx-auto">
-            <!-- Unified Number -->
             <div class="mb-6">
                 <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2" data-en="Unified Number" data-ar="الرقم الموحد">Unified Number</p>
                 <div class="flex items-center gap-3">
@@ -650,247 +291,98 @@
                 </div>
                 <p class="text-sm text-gray-500 mt-2 flex items-center gap-2"><i class="fa-solid fa-envelope"></i> info@altohaservices.com</p>
             </div>
-
-            <!-- Direct Booking Lines -->
             <div class="bg-gray-50 p-6 rounded-xl border border-gray-200 mb-8 scroll-reveal">
                 <h3 class="text-xs font-bold text-brand-yellow uppercase tracking-widest mb-4" data-en="Direct Booking Lines" data-ar="خطوط الحجز المباشر">Direct Booking Lines</h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <div class="flex justify-between items-center bg-white p-3 rounded-lg border border-gray-100 shadow-sm">
-                        <div class="flex items-center gap-3">
-                            <img src="https://flagcdn.com/w20/sa.png" alt="Saudi Flag" class="w-5 h-auto rounded-sm">
-                            <span class="font-bold text-brand-dark text-sm" dir="ltr">+966 11 500 1257</span>
-                        </div>
-                        <div class="flex gap-2">
-                            <a href="tel:+966115001257" class="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center text-gray-600 border border-gray-200 hover:bg-gray-100"><i class="fa-solid fa-phone text-xs"></i></a>
-                        </div>
-                    </div>
-                    <div class="flex justify-between items-center bg-white p-3 rounded-lg border border-gray-100 shadow-sm">
-                        <div class="flex items-center gap-3">
-                            <img src="https://flagcdn.com/w20/sa.png" alt="Saudi Flag" class="w-5 h-auto rounded-sm">
-                            <span class="font-bold text-brand-dark text-sm" dir="ltr">+966 11 500 1258</span>
-                        </div>
-                        <div class="flex gap-2">
-                            <a href="tel:+966115001258" class="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center text-gray-600 border border-gray-200 hover:bg-gray-100"><i class="fa-solid fa-phone text-xs"></i></a>
-                        </div>
-                    </div>
-                    <div class="flex justify-between items-center bg-white p-3 rounded-lg border border-gray-100 shadow-sm">
-                        <div class="flex items-center gap-3">
-                            <img src="https://flagcdn.com/w20/sa.png" alt="Saudi Flag" class="w-5 h-auto rounded-sm">
-                            <span class="font-bold text-brand-dark text-sm" dir="ltr">+966 59 983 9850</span>
-                        </div>
-                        <div class="flex gap-2">
-                            <a href="tel:+966599839850" class="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center text-gray-600 border border-gray-200 hover:bg-gray-100"><i class="fa-solid fa-phone text-xs"></i></a>
-                        </div>
-                    </div>
-                    <div class="flex justify-between items-center bg-white p-3 rounded-lg border border-gray-100 shadow-sm">
-                        <div class="flex items-center gap-3">
-                            <img src="https://flagcdn.com/w20/sa.png" alt="Saudi Flag" class="w-5 h-auto rounded-sm">
-                            <span class="font-bold text-brand-dark text-sm" dir="ltr">+966 59 839 6824</span>
-                        </div>
-                        <div class="flex gap-2">
-                            <a href="tel:+966598396824" class="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center text-gray-600 border border-gray-200 hover:bg-gray-100"><i class="fa-solid fa-phone text-xs"></i></a>
-                        </div>
-                    </div>
+                    <div class="flex justify-between items-center bg-white p-3 rounded-lg border border-gray-100 shadow-sm"><div class="flex items-center gap-3"><img src="https://flagcdn.com/w20/sa.png" alt="Saudi Flag" class="w-5 h-auto rounded-sm"><span class="font-bold text-brand-dark text-sm" dir="ltr">+966 11 500 1257</span></div><div class="flex gap-2"><a href="tel:+966115001257" class="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center text-gray-600 border border-gray-200 hover:bg-gray-100"><i class="fa-solid fa-phone text-xs"></i></a></div></div>
+                    <div class="flex justify-between items-center bg-white p-3 rounded-lg border border-gray-100 shadow-sm"><div class="flex items-center gap-3"><img src="https://flagcdn.com/w20/sa.png" alt="Saudi Flag" class="w-5 h-auto rounded-sm"><span class="font-bold text-brand-dark text-sm" dir="ltr">+966 11 500 1258</span></div><div class="flex gap-2"><a href="tel:+966115001258" class="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center text-gray-600 border border-gray-200 hover:bg-gray-100"><i class="fa-solid fa-phone text-xs"></i></a></div></div>
+                    <div class="flex justify-between items-center bg-white p-3 rounded-lg border border-gray-100 shadow-sm"><div class="flex items-center gap-3"><img src="https://flagcdn.com/w20/sa.png" alt="Saudi Flag" class="w-5 h-auto rounded-sm"><span class="font-bold text-brand-dark text-sm" dir="ltr">+966 59 983 9850</span></div><div class="flex gap-2"><a href="tel:+966599839850" class="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center text-gray-600 border border-gray-200 hover:bg-gray-100"><i class="fa-solid fa-phone text-xs"></i></a></div></div>
+                    <div class="flex justify-between items-center bg-white p-3 rounded-lg border border-gray-100 shadow-sm"><div class="flex items-center gap-3"><img src="https://flagcdn.com/w20/sa.png" alt="Saudi Flag" class="w-5 h-auto rounded-sm"><span class="font-bold text-brand-dark text-sm" dir="ltr">+966 59 839 6824</span></div><div class="flex gap-2"><a href="tel:+966598396824" class="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center text-gray-600 border border-gray-200 hover:bg-gray-100"><i class="fa-solid fa-phone text-xs"></i></a></div></div>
                 </div>
             </div>
-
-            <!-- Google Map Location -->
             <div class="mb-8 scroll-reveal">
                 <h3 class="text-xs font-bold text-brand-yellow uppercase tracking-widest mb-3" data-en="Our Location" data-ar="موقعنا">Our Location</h3>
                 <div class="h-64 lg:h-80 rounded-xl overflow-hidden border border-gray-200 shadow-sm relative mb-4">
                     <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14504.348887718146!2d46.7333333!3d24.6666667!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e2f0f0f0f0f0f0f%3A0x0!2zMjTCsDQwJzAwLjAiTiA0NsKwNDQnMDAuMCJF!5e0!3m2!1sen!2ssa!4v1620000000000!5m2!1sen!2ssa" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                 </div>
                 <div class="flex items-center gap-3 bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
-                    <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-brand-blue">
-                        <i class="fa-solid fa-location-dot text-lg"></i>
-                    </div>
-                    <div>
-                        <h4 class="text-sm font-bold text-brand-dark" data-en="An Naseem, Riyadh" data-ar="النسيم، الرياض">An Naseem, Riyadh</h4>
-                        <p class="text-xs text-gray-500" data-en="Saudi Arabia" data-ar="المملكة العربية السعودية">Saudi Arabia</p>
-                    </div>
+                    <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-brand-blue"><i class="fa-solid fa-location-dot text-lg"></i></div>
+                    <div><h4 class="text-sm font-bold text-brand-dark" data-en="An Naseem, Riyadh" data-ar="النسيم، الرياض">An Naseem, Riyadh</h4><p class="text-xs text-gray-500" data-en="Saudi Arabia" data-ar="المملكة العربية السعودية">Saudi Arabia</p></div>
                 </div>
             </div>
-
-            <!-- Social Icons -->
             <div class="mb-8 scroll-reveal">
                 <h3 class="text-xs font-bold text-brand-yellow uppercase tracking-widest mb-4 text-center" data-en="Follow Us" data-ar="تابعنا">Follow Us</h3>
                 <div class="flex justify-center gap-4">
-                    <a href="#" class="w-12 h-12 rounded-full bg-gray-50 flex items-center justify-center text-gray-600 border border-gray-200 hover:bg-blue-600 hover:text-white transition shadow-sm hover:shadow-lg">
-                        <i class="fa-brands fa-facebook-f text-xl"></i>
-                    </a>
-                    <a href="#" class="w-12 h-12 rounded-full bg-gray-50 flex items-center justify-center text-gray-600 border border-gray-200 hover:bg-pink-600 hover:text-white transition shadow-sm hover:shadow-lg">
-                        <i class="fa-brands fa-instagram text-xl"></i>
-                    </a>
-                    <a href="#" class="w-12 h-12 rounded-full bg-gray-50 flex items-center justify-center text-gray-600 border border-gray-200 hover:bg-black hover:text-white transition shadow-sm hover:shadow-lg">
-                        <i class="fa-brands fa-tiktok text-xl"></i>
-                    </a>
+                    <a href="#" class="w-12 h-12 rounded-full bg-gray-50 flex items-center justify-center text-gray-600 border border-gray-200 hover:bg-blue-600 hover:text-white transition shadow-sm hover:shadow-lg"><i class="fa-brands fa-facebook-f text-xl"></i></a>
+                    <a href="#" class="w-12 h-12 rounded-full bg-gray-50 flex items-center justify-center text-gray-600 border border-gray-200 hover:bg-pink-600 hover:text-white transition shadow-sm hover:shadow-lg"><i class="fa-brands fa-instagram text-xl"></i></a>
+                    <a href="#" class="w-12 h-12 rounded-full bg-gray-50 flex items-center justify-center text-gray-600 border border-gray-200 hover:bg-black hover:text-white transition shadow-sm hover:shadow-lg"><i class="fa-brands fa-tiktok text-xl"></i></a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ================= FIXED BOTTOM BAR ================= -->
     <div class="fixed bottom-0 left-0 w-full bg-brand-dark border-t border-gray-800 p-2 z-50">
         <div class="fixed-bottom-bar-inner flex justify-between items-center">
-            <a href="tel:+966502370167" class="flex-1 bg-brand-yellow text-brand-dark font-bold py-2.5 rounded-full flex items-center justify-center gap-2 shadow-lg text-sm">
-                <i class="fa-solid fa-phone"></i> +966 50 237 0167
-            </a>
-            <button onclick="openOrderModal('General Service', 'خدمة عامة')" class="flex-1 ml-2 border border-white/20 text-white font-bold py-2.5 rounded-full flex items-center justify-center gap-2 hover:bg-white/10 transition text-sm">
-                <i class="fa-regular fa-calendar-check"></i> Book Service
-            </button>
+            <a href="tel:+966502370167" class="flex-1 bg-brand-yellow text-brand-dark font-bold py-2.5 rounded-full flex items-center justify-center gap-2 shadow-lg text-sm"><i class="fa-solid fa-phone"></i> +966 50 237 0167</a>
+            <button onclick="openOrderModal('General Service', 'خدمة عامة')" class="flex-1 ml-2 border border-white/20 text-white font-bold py-2.5 rounded-full flex items-center justify-center gap-2 hover:bg-white/10 transition text-sm"><i class="fa-regular fa-calendar-check"></i> Book Service</button>
         </div>
     </div>
+    <a href="https://wa.me/966502370167" target="_blank" class="fixed bottom-20 right-4 w-12 h-12 bg-[#25D366] text-white rounded-full flex items-center justify-center text-2xl shadow-lg hover:scale-110 transition z-40"><i class="fa-brands fa-whatsapp"></i></a>
 
-    <!-- ================= FLOATING WHATSAPP ================= -->
-    <a href="https://wa.me/966502370167" target="_blank" class="fixed bottom-20 right-4 w-12 h-12 bg-[#25D366] text-white rounded-full flex items-center justify-center text-2xl shadow-lg hover:scale-110 transition z-40">
-        <i class="fa-brands fa-whatsapp"></i>
-    </a>
-
-    <!-- ================= ORDER MODAL (CLEAN REFINED PREMIUM) ================= -->
+    <!-- ORDER MODAL -->
     <div id="order-modal" class="modal-overlay">
         <div class="bg-white w-full max-w-sm rounded-3xl p-5 sm:p-6 relative modal-content border border-slate-200/90 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.28)]">
-            
-            <!-- Header -->
             <div class="flex items-start justify-between gap-3 pb-4 border-b border-slate-100">
                 <div class="flex items-center gap-3 min-w-0">
-                    <div class="w-10 h-10 rounded-2xl bg-slate-900 text-white flex items-center justify-center shrink-0">
-                        <i class="fa-solid fa-calendar-plus text-sm"></i>
-                    </div>
-                    <div class="min-w-0">
-                        <h3 class="font-heading font-bold text-lg text-slate-900 leading-tight" data-en="Book Appointment" data-ar="احجز موعدا">Book Appointment</h3>
-                        <p class="text-xs text-slate-400 mt-0.5 truncate" data-en="Fill details to schedule your visit" data-ar="أدخل البيانات لتحديد موعد الزيارة">Fill details to schedule your visit</p>
-                    </div>
+                    <div class="w-10 h-10 rounded-2xl bg-slate-900 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-calendar-plus text-sm"></i></div>
+                    <div class="min-w-0"><h3 class="font-heading font-bold text-lg text-slate-900 leading-tight" data-en="Book Appointment" data-ar="احجز موعدا">Book Appointment</h3><p class="text-xs text-slate-400 mt-0.5 truncate" data-en="Fill details to schedule your visit" data-ar="أدخل البيانات لتحديد موعد الزيارة">Fill details to schedule your visit</p></div>
                 </div>
-                <button type="button" onclick="closeOrderModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition shrink-0">
-                    <i class="fa-solid fa-xmark text-sm"></i>
-                </button>
+                <button type="button" onclick="closeOrderModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition shrink-0"><i class="fa-solid fa-xmark text-sm"></i></button>
             </div>
-
-            <!-- Selected Service Strip -->
-            <div class="mt-4 mb-3 bg-slate-50/90 border border-slate-200/75 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
-                <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider" data-en="Service" data-ar="الخدمة">Service</span>
-                <span id="modal-service-name" class="text-xs font-bold text-slate-800 bg-white px-3 py-1 rounded-xl border border-slate-200/80 shadow-2xs">-</span>
-            </div>
-
-            <!-- Call Confirmation Notice -->
-            <div class="mb-4 bg-slate-900 text-white rounded-2xl px-3.5 py-3 flex items-start gap-2.5">
-                <span class="w-6 h-6 rounded-lg bg-white/10 text-amber-300 flex items-center justify-center shrink-0 mt-0.5">
-                    <i class="fa-solid fa-phone-volume text-xs"></i>
-                </span>
-                <p class="text-[11.5px] leading-relaxed text-slate-200" data-en="After you submit, our team will call you to confirm the appointment." data-ar="بعد إرسال الطلب، سيتصل بك فريقنا لتأكيد الموعد.">
-                    After you submit, our team will call you to confirm the appointment.
-                </p>
-            </div>
-
-            <!-- Form -->
+            <div class="mt-4 mb-3 bg-slate-50/90 border border-slate-200/75 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2"><span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider" data-en="Service" data-ar="الخدمة">Service</span><span id="modal-service-name" class="text-xs font-bold text-slate-800 bg-white px-3 py-1 rounded-xl border border-slate-200/80 shadow-2xs">-</span></div>
+            <div class="mb-4 bg-slate-900 text-white rounded-2xl px-3.5 py-3 flex items-start gap-2.5"><span class="w-6 h-6 rounded-lg bg-white/10 text-amber-300 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-phone-volume text-xs"></i></span><p class="text-[11.5px] leading-relaxed text-slate-200" data-en="After you submit, our team will call you to confirm the appointment." data-ar="بعد إرسال الطلب، سيتصل بك فريقنا لتأكيد الموعد.">After you submit, our team will call you to confirm the appointment.</p></div>
             <form id="modal-form" onsubmit="processOrder(event)" class="space-y-3">
-                <div class="relative">
-                    <i class="fa-regular fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                    <input type="text" id="order-name" placeholder="Your Full Name" required class="modern-field w-full pl-9 pr-3.5 py-2.5 rounded-xl text-slate-900 text-sm placeholder:text-slate-400">
-                </div>
-
-                <div class="relative">
-                    <i class="fa-solid fa-phone absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                    <input type="tel" id="order-phone" placeholder="Contact Number" required class="modern-field w-full pl-9 pr-3.5 py-2.5 rounded-xl text-slate-900 text-sm placeholder:text-slate-400" dir="ltr">
-                </div>
-
-                <div class="relative">
-                    <i class="fa-solid fa-location-dot absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                    <input type="text" id="order-address" placeholder="Address (e.g. An Naseem, Riyadh)" required class="modern-field w-full pl-9 pr-3.5 py-2.5 rounded-xl text-slate-900 text-sm placeholder:text-slate-400">
-                </div>
-
-                <!-- Interactive Service Type Cards + Synced Hidden Input -->
-                <div class="pt-0.5">
-                    <input type="hidden" id="order-type" value="Standard">
-                    <div class="grid grid-cols-2 gap-2.5">
-                        <button type="button" id="pill-standard" onclick="selectServiceType('Standard')" class="type-pill active rounded-xl px-3 py-2.5 flex items-center justify-center gap-2 text-xs font-semibold cursor-pointer">
-                            <i class="fa-regular fa-calendar-check"></i>
-                            <span data-en="Standard" data-ar="عادي">Standard</span>
-                        </button>
-                        <button type="button" id="pill-emergency" onclick="selectServiceType('Emergency')" class="type-pill emergency rounded-xl px-3 py-2.5 flex items-center justify-center gap-2 text-xs font-semibold cursor-pointer">
-                            <i class="fa-solid fa-bolt"></i>
-                            <span data-en="Emergency" data-ar="طوارئ">Emergency</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Confirm Order CTA -->
-                <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3 rounded-xl active:scale-[0.99] transition flex items-center justify-center gap-2 text-sm shadow-md mt-2 cursor-pointer">
-                    <i class="fa-solid fa-circle-check text-emerald-400 text-sm"></i>
-                    <span data-en="Confirm Order" data-ar="تأكيد الطلب">Confirm Order</span>
-                </button>
+                <div class="relative"><i class="fa-regular fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i><input type="text" id="order-name" placeholder="Your Full Name" required class="modern-field w-full pl-9 pr-3.5 py-2.5 rounded-xl text-slate-900 text-sm placeholder:text-slate-400"></div>
+                <div class="relative"><i class="fa-solid fa-phone absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i><input type="tel" id="order-phone" placeholder="Contact Number" required class="modern-field w-full pl-9 pr-3.5 py-2.5 rounded-xl text-slate-900 text-sm placeholder:text-slate-400" dir="ltr"></div>
+                <div class="relative"><i class="fa-solid fa-location-dot absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i><input type="text" id="order-address" placeholder="Address (e.g. An Naseem, Riyadh)" required class="modern-field w-full pl-9 pr-3.5 py-2.5 rounded-xl text-slate-900 text-sm placeholder:text-slate-400"></div>
+                <div class="pt-0.5"><input type="hidden" id="order-type" value="Standard"><div class="grid grid-cols-2 gap-2.5"><button type="button" id="pill-standard" onclick="selectServiceType('Standard')" class="type-pill active rounded-xl px-3 py-2.5 flex items-center justify-center gap-2 text-xs font-semibold cursor-pointer"><i class="fa-regular fa-calendar-check"></i><span data-en="Standard" data-ar="عادي">Standard</span></button><button type="button" id="pill-emergency" onclick="selectServiceType('Emergency')" class="type-pill emergency rounded-xl px-3 py-2.5 flex items-center justify-center gap-2 text-xs font-semibold cursor-pointer"><i class="fa-solid fa-bolt"></i><span data-en="Emergency" data-ar="طوارئ">Emergency</span></button></div></div>
+                <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3 rounded-xl active:scale-[0.99] transition flex items-center justify-center gap-2 text-sm shadow-md mt-2 cursor-pointer"><i class="fa-solid fa-circle-check text-emerald-400 text-sm"></i><span data-en="Confirm Order" data-ar="تأكيد الطلب">Confirm Order</span></button>
             </form>
         </div>
     </div>
 
-    <!-- ================= PREMIUM ORDER CONFIRMED MODAL ================= -->
     <div id="confirmed-modal" class="modal-overlay" onclick="if(event.target === this) closeConfirmedModal()">
         <div class="bg-white w-full max-w-sm rounded-3xl p-6 relative modal-content border border-slate-200/90 shadow-[0_28px_70px_-15px_rgba(15,23,42,0.38)]">
-            <button type="button" onclick="closeConfirmedModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition cursor-pointer">
-                <i class="fa-solid fa-xmark text-sm"></i>
-            </button>
-
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-brand-blue text-[11px] font-bold tracking-wider uppercase mb-3">
-                <span class="w-4 h-4 rounded-full bg-brand-blue text-white inline-flex items-center justify-center text-[10px]">
-                    <i class="fa-solid fa-check"></i>
-                </span>
-                <span data-en="Booking Confirmed" data-ar="تم تأكيد الحجز">Booking Confirmed</span>
-            </div>
-
+            <button type="button" onclick="closeConfirmedModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition cursor-pointer"><i class="fa-solid fa-xmark text-sm"></i></button>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-brand-blue text-[11px] font-bold tracking-wider uppercase mb-3"><span class="w-4 h-4 rounded-full bg-brand-blue text-white inline-flex items-center justify-center text-[10px]"><i class="fa-solid fa-check"></i></span><span data-en="Booking Confirmed" data-ar="تم تأكيد الحجز">Booking Confirmed</span></div>
             <h3 class="font-heading font-bold text-xl text-slate-900 mb-1" data-en="Appointment Scheduled" data-ar="تم جدولة الموعد">Appointment Scheduled</h3>
-            <p class="text-xs text-slate-500 leading-relaxed mb-4" data-en="Thank you for choosing AL-TOHA SERVICE COMPANY. Our team in An Naseem, Riyadh will call you shortly to confirm." data-ar="شكراً لاختيارك شركة أل توها للخدمات. سيتصل بك فريقنا في النسيم، الرياض قريباً لتأكيد الموعد.">
-                Thank you for choosing AL-TOHA SERVICE COMPANY. Our team in An Naseem, Riyadh will call you shortly to confirm.
-            </p>
-
+            <p class="text-xs text-slate-500 leading-relaxed mb-4" data-en="Thank you for choosing AL-TOHA SERVICE COMPANY. Our team in An Naseem, Riyadh will call you shortly to confirm." data-ar="شكراً لاختيارك شركة أل توها للخدمات. سيتصل بك فريقنا في النسيم، الرياض قريباً لتأكيد الموعد.">Thank you for choosing AL-TOHA SERVICE COMPANY. Our team in An Naseem, Riyadh will call you shortly to confirm.</p>
             <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 space-y-2.5 text-xs mb-5">
-                <div class="flex items-center justify-between">
-                    <span class="text-slate-400 font-semibold" data-en="Order ID" data-ar="رقم الطلب">Order ID</span>
-                    <span id="confirmed-order-id" class="font-bold text-slate-900 font-mono">#ALTOHA-000000</span>
-                </div>
-                <div class="flex items-center justify-between">
-                    <span class="text-slate-400 font-semibold" data-en="Service" data-ar="الخدمة">Service</span>
-                    <span id="confirmed-service-name" class="font-bold text-slate-900">-</span>
-                </div>
-                <div class="flex items-center justify-between">
-                    <span class="text-slate-400 font-semibold" data-en="Type" data-ar="النوع">Type</span>
-                    <span id="confirmed-order-type" class="font-bold text-brand-blue">Standard</span>
-                </div>
-                <div class="flex items-center justify-between">
-                    <span class="text-slate-400 font-semibold" data-en="Status" data-ar="الحالة">Status</span>
-                    <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold text-[11px]" data-en="Call Confirmation" data-ar="بانتظار التأكيد هاتفياً">Call Confirmation</span>
-                </div>
+                <div class="flex items-center justify-between"><span class="text-slate-400 font-semibold" data-en="Order ID" data-ar="رقم الطلب">Order ID</span><span id="confirmed-order-id" class="font-bold text-slate-900 font-mono">#ALTOHA-000000</span></div>
+                <div class="flex items-center justify-between"><span class="text-slate-400 font-semibold" data-en="Service" data-ar="الخدمة">Service</span><span id="confirmed-service-name" class="font-bold text-slate-900">-</span></div>
+                <div class="flex items-center justify-between"><span class="text-slate-400 font-semibold" data-en="Type" data-ar="النوع">Type</span><span id="confirmed-order-type" class="font-bold text-brand-blue">Standard</span></div>
+                <div class="flex items-center justify-between"><span class="text-slate-400 font-semibold" data-en="Status" data-ar="الحالة">Status</span><span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold text-[11px]" data-en="Call Confirmation" data-ar="بانتظار التأكيد هاتفياً">Call Confirmation</span></div>
             </div>
-
             <div class="grid grid-cols-2 gap-2.5">
-                <button type="button" onclick="closeConfirmedModal(); openHistoryModal();" class="py-2.5 px-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 font-semibold text-xs transition cursor-pointer" data-en="Order History" data-ar="سجل الطلبات">
-                    Order History
-                </button>
-                <button type="button" onclick="closeConfirmedModal()" class="py-2.5 px-3 rounded-xl bg-brand-blue hover:bg-blue-700 text-white font-semibold text-xs shadow-md transition cursor-pointer" data-en="Done" data-ar="تم">
-                    Done
-                </button>
+                <button type="button" onclick="closeConfirmedModal(); openHistoryModal();" class="py-2.5 px-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 font-semibold text-xs transition cursor-pointer" data-en="Order History" data-ar="سجل الطلبات">Order History</button>
+                <button type="button" onclick="closeConfirmedModal()" class="py-2.5 px-3 rounded-xl bg-brand-blue hover:bg-blue-700 text-white font-semibold text-xs shadow-md transition cursor-pointer" data-en="Done" data-ar="تم">Done</button>
             </div>
         </div>
     </div>
 
-    <!-- ================= ORDER HISTORY MODAL ================= -->
     <div id="history-modal" class="modal-overlay">
         <div class="bg-white border border-gray-200 w-full max-w-md rounded-3xl p-6 relative shadow-2xl modal-content">
             <button onclick="closeHistoryModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center hover:bg-red-100 hover:text-red-500 transition text-gray-500"><i class="fa-solid fa-xmark"></i></button>
             <h3 class="font-heading font-bold text-xl text-brand-dark mb-4 border-b border-gray-100 pb-4">Order History</h3>
-            <div id="history-list" class="space-y-3 max-h-[60vh] overflow-y-auto pr-2">
-                <!-- Injected via JS -->
-            </div>
+            <div id="history-list" class="space-y-3 max-h-[60vh] overflow-y-auto pr-2"></div>
         </div>
     </div>
 
-    <!-- ================= JAVASCRIPT ================= -->
     <script>
-        // Render 6 Watermark Groups Behind the AL-TOHA Header Bar
         function renderHeaderWatermark() {
             const layer = document.getElementById('header-watermark-layer');
             if (!layer) return;
             const logoUrl = 'https://files.catbox.moe/r3h6d2.jpg';
-
             const watermarkGroups = [
                 `<span class="altoha-watermark-item"><img src="${logoUrl}" alt="" class="altoha-watermark-logo"><span class="altoha-watermark-text-wrap"><span class="altoha-wm-title">AL-TOHA</span><span class="altoha-wm-sub">Service Company</span></span></span>`,
                 `<span class="altoha-watermark-item"><img src="${logoUrl}" alt="" class="altoha-watermark-logo"><span class="altoha-watermark-text-wrap"><span class="altoha-wm-title">AL-TOHA</span><span class="altoha-wm-sub">Facility Care</span></span></span>`,
@@ -899,16 +391,12 @@
                 `<span class="altoha-watermark-item"><img src="${logoUrl}" alt="" class="altoha-watermark-logo"><span class="altoha-watermark-text-wrap"><span class="altoha-wm-title">AL-TOHA</span><span class="altoha-wm-sub">Maintenance</span></span></span>`,
                 `<span class="altoha-watermark-item"><img src="${logoUrl}" alt="" class="altoha-watermark-logo"><span class="altoha-watermark-text-wrap"><span class="altoha-wm-title">AL-TOHA</span><span class="altoha-wm-sub">Cleaning Co.</span></span></span>`
             ];
-
             let tilesHtml = '';
-            for (let i = 0; i < 216; i++) {
-                tilesHtml += watermarkGroups[i % watermarkGroups.length];
-            }
+            for (let i = 0; i < 60; i++) { tilesHtml += watermarkGroups[i % watermarkGroups.length]; }
             layer.innerHTML = `<div class="header-wm-grid">${tilesHtml}</div>`;
         }
         renderHeaderWatermark();
 
-        // Smooth anchor scrolling with fixed header offset
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 const targetId = this.getAttribute('href');
@@ -919,251 +407,103 @@
                     const headerOffset = 88;
                     const elementPosition = targetEl.getBoundingClientRect().top;
                     const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-
-                    window.scrollTo({
-                        top: offsetPosition,
-                        behavior: 'smooth'
-                    });
+                    window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
                 }
             });
         });
 
-        // Smooth Scroll Reveal Observer
         const revealObserver = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                    revealObserver.unobserve(entry.target);
-                }
+                if (entry.isIntersecting) { entry.target.classList.add('is-visible'); revealObserver.unobserve(entry.target); }
             });
-        }, {
-            threshold: 0.12,
-            rootMargin: '0px 0px -30px 0px'
-        });
+        }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+        document.querySelectorAll('.scroll-reveal').forEach((el) => { revealObserver.observe(el); });
 
-        document.querySelectorAll('.scroll-reveal').forEach((el) => {
-            revealObserver.observe(el);
-        });
-
-        // Language state & Brand Text Sync
         let currentLang = 'en';
-
         function syncBrandLabels() {
             const isArabic = currentLang === 'ar';
             const primaryLabel = isArabic ? 'شركة أل توها' : 'AL-TOHA';
             const secondaryLabel = isArabic ? 'للخدمات' : 'SERVICE COMPANY';
-
-            document.querySelectorAll('.brand-primary-text').forEach((el) => {
-                el.textContent = primaryLabel;
-            });
-            document.querySelectorAll('.brand-secondary-text').forEach((el) => {
-                el.textContent = secondaryLabel;
-            });
-            document.querySelectorAll('.typewriter-brand').forEach((el) => {
-                el.classList.toggle('is-arabic', isArabic);
-            });
+            document.querySelectorAll('.brand-primary-text').forEach((el) => { el.textContent = primaryLabel; });
+            document.querySelectorAll('.brand-secondary-text').forEach((el) => { el.textContent = secondaryLabel; });
+            document.querySelectorAll('.typewriter-brand').forEach((el) => { el.classList.toggle('is-arabic', isArabic); });
         }
-
-        // Menu Logic
         function toggleMenu() {
             const menu = document.getElementById('side-menu');
             const overlay = document.getElementById('menu-overlay');
-            
-            if (menu.classList.contains('left-0')) {
-                menu.classList.remove('left-0');
-                menu.classList.add('left-[-100%]');
-                overlay.classList.add('hidden');
-            } else {
-                menu.classList.remove('left-[-100%]');
-                menu.classList.add('left-0');
-                overlay.classList.remove('hidden');
-            }
+            if (menu.classList.contains('left-0')) { menu.classList.remove('left-0'); menu.classList.add('left-[-100%]'); overlay.classList.add('hidden'); }
+            else { menu.classList.remove('left-[-100%]'); menu.classList.add('left-0'); overlay.classList.remove('hidden'); }
         }
-
-        // Language Switch Logic
         function toggleLanguage() {
             currentLang = currentLang === 'en' ? 'ar' : 'en';
-            
             document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
-            document.body.className = currentLang === 'ar' 
-                ? 'font-arabic antialiased relative pb-20' 
-                : 'font-sans antialiased relative pb-20';
-
-            document.querySelectorAll('[data-en]').forEach(el => {
-                const textVal = el.getAttribute(`data-${currentLang}`);
-                if (textVal) {
-                    el.textContent = textVal;
-                }
-            });
-
+            document.body.className = currentLang === 'ar' ? 'font-arabic antialiased relative pb-20' : 'font-sans antialiased relative pb-20';
+            document.querySelectorAll('[data-en]').forEach(el => { const textVal = el.getAttribute(`data-${currentLang}`); if (textVal) { el.textContent = textVal; } });
             const langBtn = document.getElementById('lang-btn');
             langBtn.innerText = currentLang === 'en' ? 'عربي' : 'English';
-
             syncBrandLabels();
         }
-
         syncBrandLabels();
-
-        // Service Type Selector Logic
         function selectServiceType(type) {
             document.getElementById('order-type').value = type;
             const stdPill = document.getElementById('pill-standard');
             const emgPill = document.getElementById('pill-emergency');
-
-            if (type === 'Standard') {
-                stdPill.classList.add('active');
-                emgPill.classList.remove('active');
-            } else {
-                emgPill.classList.add('active');
-                stdPill.classList.remove('active');
-            }
+            if (type === 'Standard') { stdPill.classList.add('active'); emgPill.classList.remove('active'); }
+            else { emgPill.classList.add('active'); stdPill.classList.remove('active'); }
         }
-
-        // Order Process connected to Server.js (/api/order)
         let currentServiceEn = "";
         let currentServiceAr = "";
-
         function openOrderModal(serviceEn, serviceAr) {
-            currentServiceEn = serviceEn;
-            currentServiceAr = serviceAr;
-            selectServiceType('Standard');
-            
+            currentServiceEn = serviceEn; currentServiceAr = serviceAr; selectServiceType('Standard');
             document.getElementById('modal-service-name').textContent = currentLang === 'en' ? serviceEn : serviceAr;
             document.getElementById('order-modal').classList.add('show');
         }
-
-        function closeOrderModal() {
-            document.getElementById('order-modal').classList.remove('show');
-        }
-
+        function closeOrderModal() { document.getElementById('order-modal').classList.remove('show'); }
         function openConfirmedModal({ orderId, serviceText, type }) {
             document.getElementById('confirmed-order-id').textContent = `#${String(orderId).replace(/^#/, '')}`;
             document.getElementById('confirmed-service-name').textContent = serviceText;
             document.getElementById('confirmed-order-type').textContent = type;
             document.getElementById('confirmed-modal').classList.add('show');
         }
-
-        function closeConfirmedModal() {
-            document.getElementById('confirmed-modal').classList.remove('show');
-        }
-
+        function closeConfirmedModal() { document.getElementById('confirmed-modal').classList.remove('show'); }
         async function processOrder(e) {
             e.preventDefault();
             const submitBtn = e.target.querySelector('button[type="submit"]');
             const originalBtnHtml = submitBtn.innerHTML;
-
             const name = document.getElementById('order-name').value.trim();
             const phone = document.getElementById('order-phone').value.trim();
             const address = document.getElementById('order-address').value.trim();
             const type = document.getElementById('order-type').value;
             const date = new Date().toLocaleString();
             const orderId = "ALTOHA-" + Math.floor(100000 + Math.random() * 900000);
-
-            const orderPayload = {
-                orderId,
-                service: currentServiceEn,
-                type,
-                name,
-                phone,
-                address,
-                date
-            };
-
+            const orderPayload = { orderId, service: currentServiceEn, type, name, phone, address, date };
             submitBtn.disabled = true;
             submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-sm"></i> <span>Submitting...</span>`;
-
             try {
-                const res = await fetch('/api/order', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(orderPayload)
-                });
-
+                const res = await fetch('/api/order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(orderPayload) });
                 const result = await res.json();
-
                 if (res.ok && result.success) {
                     const finalOrderId = result.orderId || orderId;
-                    const historyItem = {
-                        orderId: finalOrderId,
-                        service: currentServiceEn,
-                        type,
-                        name,
-                        phone,
-                        address,
-                        date,
-                        status: "Processing (Call Confirmation)"
-                    };
-
+                    const historyItem = { orderId: finalOrderId, service: currentServiceEn, type, name, phone, address, date, status: "Processing (Call Confirmation)" };
                     let history = JSON.parse(localStorage.getItem('altoha_orders')) || [];
                     history.unshift(historyItem);
                     localStorage.setItem('altoha_orders', JSON.stringify(history));
-
-                    const displayService = currentLang === 'en'
-                        ? currentServiceEn
-                        : (currentServiceAr || currentServiceEn);
-
-                    closeOrderModal();
-                    e.target.reset();
-                    selectServiceType('Standard');
-
-                    openConfirmedModal({
-                        orderId: finalOrderId,
-                        serviceText: displayService,
-                        type
-                    });
-                } else {
-                    alert(result.message || (currentLang === 'en'
-                        ? "Could not submit order. Please try again."
-                        : "تعذر إرسال الطلب. يرجى المحاولة مرة أخرى."));
-                }
-            } catch (err) {
-                alert(currentLang === 'en'
-                    ? "Server connection error. Please try again or call us."
-                    : "خطأ في الاتصال بالخادم. يرجى المحاولة مرة أخرى أو الاتصال بنا.");
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = originalBtnHtml;
-            }
+                    const displayService = currentLang === 'en' ? currentServiceEn : (currentServiceAr || currentServiceEn);
+                    closeOrderModal(); e.target.reset(); selectServiceType('Standard');
+                    openConfirmedModal({ orderId: finalOrderId, serviceText: displayService, type });
+                } else { alert(result.message || (currentLang === 'en' ? "Could not submit order. Please try again." : "تعذر إرسال الطلب. يرجى المحاولة مرة أخرى.")); }
+            } catch (err) { alert(currentLang === 'en' ? "Server connection error. Please try again or call us." : "خطأ في الاتصال بالخادم. يرجى المحاولة مرة أخرى أو الاتصال بنا."); }
+            finally { submitBtn.disabled = false; submitBtn.innerHTML = originalBtnHtml; }
         }
-
-        // Order History
         function openHistoryModal() {
             const list = document.getElementById('history-list');
             let history = JSON.parse(localStorage.getItem('altoha_orders')) || [];
-
-            if (history.length === 0) {
-                list.innerHTML = `<div class="text-center text-gray-400 py-8">
-                    <i class="fa-solid fa-box-open text-4xl mb-3 opacity-50"></i>
-                    <p class="text-sm font-medium">No orders found.</p>
-                </div>`;
-            } else {
-                list.innerHTML = history.map((order) => `
-                    <div class="bg-gray-50 border border-gray-100 rounded-xl p-4 mb-3">
-                        <div class="flex justify-between items-start mb-2">
-                            <span class="text-brand-dark font-bold text-sm">${order.service}</span>
-                            <span class="text-[10px] bg-blue-100 text-blue-700 px-2.5 py-1 rounded-full font-bold">${order.status}</span>
-                        </div>
-                        <p class="text-xs text-gray-500 mb-1 flex items-center gap-1"><i class="fa-solid fa-calendar"></i> ${order.date}</p>
-                        <p class="text-xs text-gray-500 mb-1 flex items-center gap-1"><i class="fa-solid fa-location-dot"></i> ${order.address}</p>
-                        <div class="mt-3 pt-3 border-t border-gray-200 flex justify-between items-center">
-                            <span class="text-xs text-gray-500 font-bold">Type</span>
-                            <span class="text-brand-blue font-bold text-sm">${order.type}</span>
-                        </div>
-                    </div>
-                `).join('');
-            }
+            if (history.length === 0) { list.innerHTML = `<div class="text-center text-gray-400 py-8"><i class="fa-solid fa-box-open text-4xl mb-3 opacity-50"></i><p class="text-sm font-medium">No orders found.</p></div>`; }
+            else { list.innerHTML = history.map((order) => `<div class="bg-gray-50 border border-gray-100 rounded-xl p-4 mb-3"><div class="flex justify-between items-start mb-2"><span class="text-brand-dark font-bold text-sm">${order.service}</span><span class="text-[10px] bg-blue-100 text-blue-700 px-2.5 py-1 rounded-full font-bold">${order.status}</span></div><p class="text-xs text-gray-500 mb-1 flex items-center gap-1"><i class="fa-solid fa-calendar"></i> ${order.date}</p><p class="text-xs text-gray-500 mb-1 flex items-center gap-1"><i class="fa-solid fa-location-dot"></i> ${order.address}</p><div class="mt-3 pt-3 border-t border-gray-200 flex justify-between items-center"><span class="text-xs text-gray-500 font-bold">Type</span><span class="text-brand-blue font-bold text-sm">${order.type}</span></div></div>`).join(''); }
             document.getElementById('history-modal').classList.add('show');
         }
-
-        function closeHistoryModal() {
-            document.getElementById('history-modal').classList.remove('show');
-        }
-
-        window.onclick = function(event) {
-            if (event.target.classList.contains('modal-overlay')) {
-                event.target.classList.remove('show');
-            }
-        }
+        function closeHistoryModal() { document.getElementById('history-modal').classList.remove('show'); }
+        window.onclick = function(event) { if (event.target.classList.contains('modal-overlay')) { event.target.classList.remove('show'); } }
     </script>
 </body>
 </html>
