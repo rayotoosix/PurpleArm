@@ -15,7 +15,6 @@ tailwind.config={theme:{extend:{colors:{brand:{bg:'#FFFFFF',surface:'#F3F4F6',bl
 html{scroll-behavior:smooth}
 body{background:#fff;color:#111827;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 *{ -webkit-tap-highlight-color:transparent }
-/* === আগের Watermark 100% === */
 .header-watermark-box{position:relative;overflow:hidden;isolation:isolate}
 .header-watermark-box>:not(.header-wm-bg){position:relative;z-index:2}
 .header-wm-bg{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
@@ -32,7 +31,6 @@ body{background:#fff;color:#111827;overflow-x:hidden;-webkit-font-smoothing:anti
 .typewriter-brand{font-family:'Montserrat','Oswald','Plus Jakarta Sans',sans-serif;font-weight:900;letter-spacing:-.035em;text-transform:uppercase;display:inline-flex;align-items:center;gap:3px;line-height:1.05;white-space:nowrap}
 .brand-part-navy{color:#0B2C7A}.brand-part-orange{color:#F97316}
 .brand-divider-line{width:2px;height:20px;background:#0B2C7A;border-radius:2px;flex-shrink:0}
-/* === HERO - PREMIUM LIGHT, সস্তা নীল বাদ === */
 .hero-pro{background:linear-gradient(180deg,#FFFFFF 0%,#F8FAFF 60%,#EFF6FF 100%);position:relative;overflow:hidden}
 .hero-pro::after{content:'';position:absolute;right:-80px;top:-80px;width:300px;height:300px;background:radial-gradient(circle,rgba(249,115,22,.10) 0%,transparent 70%);pointer-events:none}
 .hero-pro::before{content:'';position:absolute;left:-60px;bottom:-80px;width:280px;height:280px;background:radial-gradient(circle,rgba(37,99,235,.08) 0%,transparent 70%);pointer-events:none}
@@ -72,7 +70,6 @@ section{animation:fadeUp .8s ease both}
 </head>
 <body class="font-sans antialiased relative pb-20">
 
-<!-- HEADER WITH WATERMARK - Top Bar নাই -->
 <header class="header-watermark-box sticky w-full z-50 top-0 bg-white border-b border-gray-200 shadow-sm">
 <div id="header-watermark-layer" class="header-wm-bg" aria-hidden="true"></div>
 <div class="desktop-container max-w-7xl mx-auto pl-3 pr-1.5 sm:px-6 lg:px-8 h-[72px] flex justify-between items-center gap-1">
@@ -90,7 +87,6 @@ section{animation:fadeUp .8s ease both}
 </div>
 </header>
 
-<!-- SIDE MENU -->
 <div id="menu-overlay" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-[999] hidden" onclick="toggleMenu()"></div>
 <div id="side-menu" class="fixed top-0 left-[-100%] w-[300px] h-full bg-white z-[1000] transition-all duration-300 shadow-2xl flex flex-col">
 <div class="p-5 border-b border-gray-100 flex items-center gap-2">
@@ -115,7 +111,6 @@ section{animation:fadeUp .8s ease both}
 </div>
 </div>
 
-<!-- HERO - PREMIUM LIGHT -->
 <section id="home" class="hero-pro pt-10 lg:pt-14 pb-16 lg:pb-16 px-4 lg:px-8 text-slate-900 relative">
 <div class="desktop-container max-w-4xl mx-auto relative z-10">
 <div class="inline-flex items-center gap-2 bg-white border border-slate-100 shadow-sm px-3 py-1.5 rounded-full text-[11px] font-bold tracking-wide"><i class="fa-solid fa-star text-amber-500"></i><span class="text-slate-700" data-en="4.9 Rating • 500+ Happy Customers in Riyadh" data-ar="تقييم 4.9 • أكثر من 500 عميل سعيد في الرياض">4.9 Rating • 500+ Happy Customers in Riyadh</span></div>
@@ -133,7 +128,6 @@ section{animation:fadeUp .8s ease both}
 </div>
 </section>
 
-<!-- TRUST STRIP -->
 <div class="bg-white border-b border-gray-100 px-4 py-3">
 <div class="desktop-container max-w-4xl mx-auto flex flex-wrap justify-between gap-2 text-[11px] sm:text-xs font-semibold text-slate-600">
 <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-emerald-500"></i> Licensed & Insured</span>
@@ -143,7 +137,6 @@ section{animation:fadeUp .8s ease both}
 </div>
 </div>
 
-<!-- SERVICES -->
 <section id="services" class="py-12 lg:py-16 px-4 lg:px-8 bg-[#F8FAFF] scroll-reveal">
 <div class="desktop-container max-w-4xl mx-auto">
 <div class="flex items-end justify-between gap-3 mb-6">
@@ -173,7 +166,6 @@ section{animation:fadeUp .8s ease both}
 </div>
 </section>
 
-<!-- ABOUT -->
 <section id="about" class="py-12 lg:py-16 px-4 lg:px-8 bg-white border-t border-gray-100 scroll-reveal">
 <div class="desktop-container max-w-4xl mx-auto">
 <h2 class="about-heading-black"><i class="fa-solid fa-circle-info"></i><span data-en="Our Services Info" data-ar="معلومات خدماتنا">Our Services Info</span></h2>
@@ -187,7 +179,6 @@ section{animation:fadeUp .8s ease both}
 </div>
 </section>
 
-<!-- WHY CHOOSE -->
 <section id="why-choose-us" class="py-12 lg:py-16 px-4 lg:px-8 bg-[#F8FAFF] border-t border-gray-100 scroll-reveal">
 <div class="desktop-container max-w-4xl mx-auto">
 <h2 class="flex items-center gap-2 font-heading font-bold text-[20px] mb-6"><i class="fa-solid fa-circle-check text-emerald-500"></i><span data-en="Why choose AL Toha Services?" data-ar="لماذا تختار AL Toha Services؟">Why choose AL Toha Services?</span></h2>
@@ -203,7 +194,6 @@ section{animation:fadeUp .8s ease both}
 </div>
 </section>
 
-<!-- CONTACT -->
 <section id="contact" class="py-12 px-4 lg:px-8 bg-white border-t border-gray-100 scroll-reveal">
 <div class="desktop-container max-w-4xl mx-auto">
 <div class="bg-white border border-slate-200 rounded-[22px] p-5 sm:p-6 flex flex-col sm:flex-row justify-between gap-4 shadow-sm">
@@ -213,10 +203,14 @@ section{animation:fadeUp .8s ease both}
 <div class="bg-gray-50 p-5 rounded-2xl border border-gray-200 mt-5">
 <h3 class="text-xs font-bold text-brand-yellow uppercase tracking-widest mb-4">Direct Booking Lines</h3>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-<div class="flex justify-between items-center bg-white p-3 rounded-xl border"><div class="flex items-center gap-3"><img src="https://flagcdn.com/w20/sa.png" class="w-5 rounded-sm"><span class="font-bold text-sm" dir="ltr">+966 11 500 1257</span></div><a href="tel:+966115001257" class="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center border"><i class="fa-solid fa-phone text-xs"></i></a></div>
-<div class="flex justify-between items-center bg-white p-3 rounded-xl border"><div class="flex items-center gap-3"><img src="https://flagcdn.com/w20/sa.png" class="w-5 rounded-sm"><span class="font-bold text-sm" dir="ltr">+966 11 500 1258</span></div><a href="tel:+966115001258" class="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center border"><i class="fa-solid fa-phone text-xs"></i></a></div>
-<div class="flex justify-between items-center bg-white p-3 rounded-xl border"><div class="flex items-center gap-3"><img src="https://flagcdn.com/w20/sa.png" class="w-5 rounded-sm"><span class="font-bold text-sm" dir="ltr">+966 59 983 9850</span></div><a href="tel:+966599839850" class="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center border"><i class="fa-solid fa-phone text-xs"></i></a></div>
-<div class="flex justify-between items-center bg-white p-3 rounded-xl border"><div class="flex items-center gap-3"><img src="https://flagcdn.com/w20/sa.png" class="w-5 rounded-sm"><span class="font-bold text-sm" dir="ltr">+966 59 839 6824</span></div><a href="tel:+966598396824" class="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center border"><i class="fa-solid fa-phone text-xs"></i></a></div>
+<!-- 1 -->
+<div class="flex justify-between items-center bg-white p-3 rounded-xl border"><div class="flex items-center gap-3"><img src="https://flagcdn.com/w20/sa.png" class="w-5 rounded-sm"><span class="font-bold text-sm" dir="ltr">+966 50 945 9722</span></div><a href="tel:+966509459722" class="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center border"><i class="fa-solid fa-phone text-xs"></i></a></div>
+<!-- 2 -->
+<div class="flex justify-between items-center bg-white p-3 rounded-xl border"><div class="flex items-center gap-3"><img src="https://flagcdn.com/w20/sa.png" class="w-5 rounded-sm"><span class="font-bold text-sm" dir="ltr">+966 50 237 0167</span></div><a href="tel:+966502370167" class="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center border"><i class="fa-solid fa-phone text-xs"></i></a></div>
+<!-- 3 -->
+<div class="flex justify-between items-center bg-white p-3 rounded-xl border"><div class="flex items-center gap-3"><img src="https://flagcdn.com/w20/sa.png" class="w-5 rounded-sm"><span class="font-bold text-sm" dir="ltr">+966 55 152 9747</span></div><a href="tel:+966551529747" class="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center border"><i class="fa-solid fa-phone text-xs"></i></a></div>
+<!-- 4 - BLANK -->
+<div class="flex justify-between items-center bg-white p-3 rounded-xl border border-dashed"><div class="flex items-center gap-3"><img src="https://flagcdn.com/w20/sa.png" class="w-5 rounded-sm opacity-40"><span class="font-bold text-sm text-slate-300" dir="ltr">— — — — — —</span></div><span class="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center border text-slate-300"><i class="fa-solid fa-phone text-xs"></i></span></div>
 </div>
 </div>
 <div class="mt-5">
@@ -227,7 +221,6 @@ section{animation:fadeUp .8s ease both}
 </div>
 </section>
 
-<!-- FOOTER - Light Professional -->
 <footer class="bg-white border-t border-gray-100 px-4 py-8">
 <div class="desktop-container max-w-4xl mx-auto text-center">
 <img src="https://files.catbox.moe/r3h6d2.jpg" class="w-14 h-14 rounded-full mx-auto border-2 border-orange-400 object-cover shadow-sm">
@@ -237,7 +230,6 @@ section{animation:fadeUp .8s ease both}
 </div>
 </footer>
 
-<!-- BOTTOM BAR - WHITE PREMIUM -->
 <div class="fixed bottom-0 left-0 w-full bg-white/95 backdrop-blur-md border-t border-gray-100 shadow-[0_-8px_30px_rgba(11,44,122,0.08)] p-2.5 z-50">
 <div class="fixed-bottom-bar-inner flex justify-between items-center gap-2">
 <a href="tel:+966502370167" class="flex-1 bg-[#0B2C7A] text-white font-bold py-3 rounded-full flex items-center justify-center gap-2 shadow-lg text-sm"><i class="fa-solid fa-phone"></i> +966 50 237 0167</a>
@@ -246,7 +238,6 @@ section{animation:fadeUp .8s ease both}
 </div>
 <a href="https://wa.me/966502370167" target="_blank" class="fixed bottom-24 right-4 w-12 h-12 bg-[#25D366] text-white rounded-full flex items-center justify-center text-2xl shadow-lg hover:scale-110 transition z-40"><i class="fa-brands fa-whatsapp"></i></a>
 
-<!-- MODALS -->
 <div id="order-modal" class="modal-overlay"><div class="bg-white w-full max-w-sm rounded-3xl p-5 sm:p-6 relative modal-content border shadow-2xl">
 <div class="flex items-start justify-between gap-3 pb-4 border-b"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-2xl bg-slate-900 text-white flex items-center justify-center"><i class="fa-solid fa-calendar-plus text-sm"></i></div><div><h3 class="font-heading font-bold text-lg leading-tight" data-en="Book Appointment" data-ar="احجز موعدا">Book Appointment</h3><p class="text-xs text-slate-400">Fill details to schedule your visit</p></div></div><button onclick="closeOrderModal()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center"><i class="fa-solid fa-xmark text-sm"></i></button></div>
 <div class="mt-4 mb-3 bg-slate-50 border rounded-2xl px-3.5 py-2.5 flex justify-between"><span class="text-[11px] font-semibold text-slate-400 uppercase">Service</span><span id="modal-service-name" class="text-xs font-bold bg-white px-3 py-1 rounded-xl border">-</span></div>
