@@ -1,4 +1,4 @@
-// server.js - AL-TOHA - Website + ADMIN + STAFF - 1 Server
+// server.js - AL-TOHA - Website + ADMIN + STAFF - 1 Server (Real-time Enabled)
 const express = require('express');
 const admin = require('firebase-admin');
 const multer = require('multer');
@@ -8,37 +8,115 @@ const app = express();
 app.use(express.static(__dirname));
 app.use(express.json());
 
-// --- 1. Firebase কানেকশন - Key ঠিক করা ---
+// --- CORS (Flutter Web / Android / Render থেকে কানেক্ট করার জন্য) ---
+app.use((req, res, next) => {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  if (req.method === 'OPTIONS') return res.sendStatus(204);
+  next();
+});
+
+// --- 1. Firebase কানেকশন ---
 let serviceAccount;
 if (process.env.FIREBASE_SERVICE_ACCOUNT) {
-  // Render এ - Environment থেকে নিবে
   serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
 } else {
-  // কম্পিউটারে - ফাইল থেকে নিবে
   serviceAccount = require('./serviceAccountKey.json');
 }
 
 admin.initializeApp({
   credential: admin.credential.cert(serviceAccount),
-  storageBucket: 'nova-7100c.appspot.com' // তোমার প্রজেক্টের Bucket - Firebase > Storage এ গিয়ে মিলিয়ে নিও
+  storageBucket: 'nova-7100c.appspot.com'
 });
+
 const db = admin.firestore();
 const bucket = admin.storage().bucket();
 
-// --- 2. হোম পেজ - তোমার index.html ---
+// --- Real-time SSE ক্লায়েন্ট লিস্ট (Admin + Staff সবার লাইভ কানেকশন) ---
+const sseClients = new Set();
+
+function broadcast(event, payload) {
+  const msg = `event: ${event}\ndata: ${JSON.stringify(payload)}\n\n`;
+  for (const client of sseClients) {
+    // নির্দিষ্ট স্টাফের জন্য ফিল্টার থাকলে শুধু তাকে পাঠাবে, Admin সবাইকে পাবে
+    if (client.role === 'staff' && event === 'order_assigned') {
+      if (payload.assignedStaffId && client.staffId !== payload.assignedStaffId) continue;
+    }
+    client.res.write(msg);
+  }
+}
+
+// Firestore লাইভ লিসেনার -> অর্ডার বদলালেই Admin ও Staff অ্যাপে পুশ হবে
+db.collection('orders').onSnapshot((snapshot) => {
+  snapshot.docChanges().forEach((change) => {
+    const data = change.doc.data();
+    if (change.type === 'added') {
+      broadcast('order_added', data);
+    } else if (change.type === 'modified') {
+      broadcast('order_updated', data);
+      if (data.assignedStaffId) {
+        broadcast('order_assigned', data);
+      }
+    }
+  });
+}, (err) => {
+  console.log('Firestore Snapshot Error:', err.message);
+});
+
+// --- 2. হোম পেজ - index.html ---
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 
-// --- 3. ORDER নেওয়া - তোমার HTML এর fetch('/api/order') এইখানে আসে ---
+// --- 2.1 Real-time Stream Endpoint (Admin App & Staff App এখানে কানেক্ট থাকবে) ---
+// Admin:  GET /api/stream?role=admin
+// Staff:  GET /api/stream?role=staff&staffId=STF-101
+app.get('/api/stream', (req, res) => {
+  res.setHeader('Content-Type', 'text/event-stream');
+  res.setHeader('Cache-Control', 'no-cache');
+  res.setHeader('Connection', 'keep-alive');
+  res.flushHeaders();
+
+  const client = {
+    res,
+    role: req.query.role || 'admin',
+    staffId: req.query.staffId || null,
+  };
+  sseClients.add(client);
+  res.write(`event: connected\ndata: ${JSON.stringify({ ok: true, role: client.role })}\n\n`);
+
+  const keepAlive = setInterval(() => res.write(': ping\n\n'), 25000);
+  req.on('close', () => {
+    clearInterval(keepAlive);
+    sseClients.delete(client);
+  });
+});
+
+// --- 3. ORDER নেওয়া - ওয়েবসাইট থেকে ---
 app.post('/api/order', async (req, res) => {
   try {
-    const { orderId, service, type, name, phone, address, date } = req.body;
-    await db.collection('orders').doc(orderId).set({
-      orderId, service, type, name, phone, address, date,
-      status: 'Processing (Call Confirmation)',
-      createdAt: admin.firestore.FieldValue.serverTimestamp()
-    });
+    const { orderId, service, type, name, phone, address, date, amountSar, lat, lng } = req.body;
+    const docData = {
+      orderId,
+      service: service || '',
+      type: type || 'helper',
+      name: name || '',
+      phone: phone || '',
+      address: address || '',
+      date: date || new Date().toISOString(),
+      amountSar: Number(amountSar) || 0,
+      lat: Number(lat) || 24.7136,
+      lng: Number(lng) || 46.6753,
+      status: 'Pending',
+      assignedStaffId: null,
+      assignedStaffName: null,
+      assignedStaffRole: null,
+      proofPhotoUrl: null,
+      createdAt: admin.firestore.FieldValue.serverTimestamp(),
+      updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+    };
+    await db.collection('orders').doc(orderId).set(docData);
     console.log('New Order:', orderId, service);
     res.json({ success: true, orderId });
   } catch (e) {
@@ -47,25 +125,119 @@ app.post('/api/order', async (req, res) => {
   }
 });
 
-// --- 4. সব ORDER দেখা - ADMIN APP এর জন্য ---
+// --- 4. সব ORDER দেখা - ADMIN APP ---
 app.get('/api/orders', async (req, res) => {
   try {
     const snap = await db.collection('orders').orderBy('createdAt', 'desc').limit(100).get();
     const orders = snap.docs.map(d => d.data());
     res.json({ success: true, orders });
   } catch (e) {
-    res.json({ success: false, error: e.message });
+    res.status(500).json({ success: false, error: e.message });
   }
 });
 
-// --- 5. ORDER Status চেঞ্জ - STAFF APP এর জন্য ---
-app.post('/api/order-status', async (req, res) => {
+// --- 4.1 ORDER অ্যাসাইন করা - ADMIN APP -> রিয়েলটাইমে STAFF APP-এ যাবে ---
+app.post('/api/assign', async (req, res) => {
   try {
-    const { orderId, status, technician } = req.body;
-    await db.collection('orders').doc(orderId).update({ status, technician });
+    const { orderId, staffId, staffName, staffRole } = req.body;
+    if (!orderId || !staffId) {
+      return res.status(400).json({ success: false, error: 'orderId & staffId required' });
+    }
+    const updateData = {
+      status: 'Assigned',
+      assignedStaffId: staffId,
+      assignedStaffName: staffName || '',
+      assignedStaffRole: staffRole || '',
+      technician: staffName || '',
+      updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+    };
+    await db.collection('orders').doc(orderId).update(updateData);
+    console.log(`Assigned ${orderId} -> ${staffName} (${staffId})`);
     res.json({ success: true });
   } catch (e) {
-    res.json({ success: false, error: e.message });
+    res.status(500).json({ success: false, error: e.message });
+  }
+});
+
+// --- 4.2 নির্দিষ্ট স্টাফের অ্যাসাইন করা অর্ডার দেখা - STAFF APP ---
+app.get('/api/staff/:staffId/orders', async (req, res) => {
+  try {
+    const snap = await db
+      .collection('orders')
+      .where('assignedStaffId', '==', req.params.staffId)
+      .get();
+    const orders = snap.docs.map(d => d.data());
+    res.json({ success: true, orders });
+  } catch (e) {
+    res.status(500).json({ success: false, error: e.message });
+  }
+});
+
+// --- 5. ORDER Status চেঞ্জ - STAFF APP / ADMIN APP ---
+app.post('/api/order-status', async (req, res) => {
+  try {
+    const { orderId, status, technician, proofPhotoUrl } = req.body;
+    const updateData = {
+      status,
+      updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+    };
+    if (technician !== undefined) updateData.technician = technician;
+    if (proofPhotoUrl !== undefined) updateData.proofPhotoUrl = proofPhotoUrl;
+
+    await db.collection('orders').doc(orderId).update(updateData);
+    res.json({ success: true });
+  } catch (e) {
+    res.status(500).json({ success: false, error: e.message });
+  }
+});
+
+// --- 5.1 STAFF ACCOUNTS CRUD - ADMIN APP এর জন্য ---
+app.get('/api/staff', async (req, res) => {
+  try {
+    const snap = await db.collection('staff_accounts').get();
+    const staff = snap.docs.map(d => d.data());
+    res.json({ success: true, staff });
+  } catch (e) {
+    res.status(500).json({ success: false, error: e.message });
+  }
+});
+
+app.post('/api/staff', async (req, res) => {
+  try {
+    const staffData = req.body;
+    if (!staffData.id) return res.status(400).json({ success: false, error: 'id required' });
+    await db.collection('staff_accounts').doc(staffData.id).set({
+      ...staffData,
+      updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+    });
+    broadcast('staff_updated', staffData);
+    res.json({ success: true, staff: staffData });
+  } catch (e) {
+    res.status(500).json({ success: false, error: e.message });
+  }
+});
+
+app.put('/api/staff/:id', async (req, res) => {
+  try {
+    const staffData = { ...req.body, id: req.params.id };
+    await db.collection('staff_accounts').doc(req.params.id).set({
+      ...staffData,
+      updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+    }, { merge: true });
+    broadcast('staff_updated', staffData);
+    res.json({ success: true, staff: staffData });
+  } catch (e) {
+    res.status(500).json({ success: false, error: e.message });
+  }
+});
+
+app.delete('/api/staff/:id', async (req, res) => {
+  try {
+    await db.collection('staff_accounts').doc(req.params.id).delete();
+    broadcast('staff_deleted', { id: req.params.id });
+    res.json({ success: true });
+  } catch (e) {
+    res.status(500).json({ success: false, error: e.message });
   }
 });
 
@@ -73,15 +245,16 @@ app.post('/api/order-status', async (req, res) => {
 const upload = multer({ storage: multer.memoryStorage() });
 app.post('/api/upload', upload.single('image'), async (req, res) => {
   try {
-    const fileName = `uploads/${Date.now()}-${req.file.originalname}`;
+    const folder = req.body.folder || 'uploads'; // uploads | staff_avatars | staff_docs | order_proofs
+    const fileName = `${folder}/${Date.now()}-${req.file.originalname}`;
     const file = bucket.file(fileName);
     await file.save(req.file.buffer, { metadata: { contentType: req.file.mimetype } });
     await file.makePublic();
     const url = `https://storage.googleapis.com/${bucket.name}/${fileName}`;
     await db.collection('files').add({ url, fileName, createdAt: admin.firestore.FieldValue.serverTimestamp() });
-    res.json({ success: true, url });
+    res.json({ success: true, url, fileName });
   } catch (e) {
-    res.json({ success: false, error: e.message });
+    res.status(500).json({ success: false, error: e.message });
   }
 });
 
@@ -92,7 +265,7 @@ app.get('/api/files', async (req, res) => {
     const urls = files.map(f => `https://storage.googleapis.com/${bucket.name}/${f.name}`);
     res.json({ success: true, files: urls });
   } catch (e) {
-    res.json({ success: false, error: e.message });
+    res.status(500).json({ success: false, error: e.message });
   }
 });
 
