@@ -1,0 +1,2391 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>AL-TOHA SERVICE COMPANY | AC, Cleaning & Maintenance - Riyadh</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Montserrat:wght@700;800;900&family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        ink: {
+          DEFAULT: '#09090B',
+          soft: '#18181B',
+          muted: '#27272A'
+        },
+        zincx: {
+          surface: '#FAFAFA',
+          soft: '#F4F4F5',
+          line: '#E4E4E7',
+          text: '#52525B',
+          subtle: '#71717A'
+        }
+      },
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        heading: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+        brandHeader: ['"Montserrat"', '"Oswald"', 'sans-serif'],
+        arabic: ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'monospace']
+      }
+    }
+  }
+}
+</script>
+<style>
+  :root {
+    --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    --svc-auto-ms: 2200ms;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    background: #FFFFFF;
+    color: #09090B;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  * { -webkit-tap-highlight-color: transparent; }
+
+  html[dir="rtl"] body,
+  html[dir="rtl"] .font-heading,
+  html[dir="rtl"] .font-sans {
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+  }
+
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  .sa-flag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 14px;
+    border-radius: 3px;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(9, 9, 11, 0.14);
+    flex-shrink: 0;
+    vertical-align: middle;
+  }
+  .sa-flag-lg {
+    width: 26px;
+    height: 18px;
+    border-radius: 4px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+  }
+
+  .header-watermark-box {
+    position: relative;
+    overflow: hidden;
+    background-color: #FFFFFF;
+    transition: box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .header-watermark-box.is-scrolled {
+    box-shadow: 0 6px 24px rgba(9, 9, 11, 0.08);
+    border-color: #D4D4D8;
+  }
+  .header-wm-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-repeat: repeat;
+    background-size: 260px 130px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='130' viewBox='0 0 260 130'%3E%3Cg transform='rotate(-22 130 65)' font-family='Montserrat, Arial, sans-serif'%3E%3Ctext x='10' y='28' font-size='10' font-weight='900' fill='%230B2C7A' fill-opacity='0.11'%3EAL-TOHA%3C/text%3E%3Ctext x='10' y='37' font-size='6.5' font-weight='700' fill='%23F97316' fill-opacity='0.16'%3EService Company%3C/text%3E%3Ctext x='115' y='28' font-size='10' font-weight='900' fill='%230B2C7A' fill-opacity='0.10'%3E%D8%A3%D9%84 %D8%AA%D9%88%D9%87%D8%A7%3C/text%3E%3Ctext x='115' y='37' font-size='6.5' font-weight='700' fill='%23F97316' fill-opacity='0.15'%3E%D9%84%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%3C/text%3E%3Ctext x='55' y='78' font-size='10' font-weight='900' fill='%230B2C7A' fill-opacity='0.11'%3EAL-TOHA%3C/text%3E%3Ctext x='55' y='87' font-size='6.5' font-weight='700' fill='%23F97316' fill-opacity='0.16'%3EFacility Care%3C/text%3E%3Ctext x='165' y='78' font-size='10' font-weight='900' fill='%230B2C7A' fill-opacity='0.10'%3EMAINTENANCE%3C/text%3E%3Ctext x='165' y='87' font-size='6.5' font-weight='700' fill='%23F97316' fill-opacity='0.15'%3ECleaning Co.%3C/text%3E%3Ctext x='0' y='122' font-size='10' font-weight='900' fill='%230B2C7A' fill-opacity='0.10'%3ESERVICE%3C/text%3E%3Ctext x='0' y='131' font-size='6.5' font-weight='700' fill='%23F97316' fill-opacity='0.15'%3ECompany%3C/text%3E%3Ctext x='125' y='122' font-size='10' font-weight='900' fill='%230B2C7A' fill-opacity='0.11'%3EAL-TOHA%3C/text%3E%3Ctext x='125' y='131' font-size='6.5' font-weight='700' fill='%23F97316' fill-opacity='0.16'%3ERiyadh%3C/text%3E%3C/g%3E%3C/svg%3E");
+  }
+  .header-watermark-box > :not(.header-wm-bg):not(.scroll-progress) {
+    position: relative;
+    z-index: 2;
+  }
+
+  .typewriter-brand {
+    font-family: 'Montserrat', 'Oswald', 'Plus Jakarta Sans', sans-serif;
+    font-weight: 900;
+    letter-spacing: -.035em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    line-height: 1.05;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .typewriter-brand.is-arabic {
+    letter-spacing: 0;
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    font-weight: 800;
+  }
+  .brand-part-navy { color: #0B2C7A; }
+  .brand-part-orange { color: #F97316; }
+  .brand-divider-line {
+    width: 2px;
+    height: 18px;
+    background: #0B2C7A;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .barq-lang-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 10px;
+    border-radius: 9999px;
+    background: #FFFFFF;
+    border: 1px solid #E4E4E7;
+    color: #09090B;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+  }
+  .barq-lang-btn:hover {
+    border-color: #09090B;
+    background: #FAFAFA;
+  }
+  .barq-lang-btn:active { transform: scale(0.97); }
+
+  .scroll-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #09090B;
+    transform-origin: left center;
+    transform: scaleX(0);
+    z-index: 3;
+    pointer-events: none;
+    will-change: transform;
+  }
+  html[dir="rtl"] .scroll-progress { transform-origin: right center; }
+
+  .perf-section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 620px;
+  }
+
+  .hero-monochrome {
+    background-color: #09090B;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+    pointer-events: none;
+  }
+  .hero-ambient {
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    top: -190px;
+    right: -120px;
+    pointer-events: none;
+  }
+
+  .status-dot {
+    position: relative;
+    display: inline-flex;
+    width: 7px;
+    height: 7px;
+  }
+  .status-dot::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: #10B981;
+    animation: pingSlow 2.2s ease-out infinite;
+  }
+  .status-dot::after {
+    content: '';
+    position: relative;
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    background: #10B981;
+  }
+  @keyframes pingSlow {
+    0% { transform: scale(1); opacity: 0.85; }
+    100% { transform: scale(2.3); opacity: 0; }
+  }
+
+  .btn-sheen {
+    transition: transform 0.2s var(--ease-spring), background-color 0.2s ease, opacity 0.2s ease;
+  }
+  .btn-sheen:hover { transform: translateY(-1px); }
+  .btn-sheen:active { transform: scale(0.97); }
+
+  .hero-enter {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+    animation: heroIn 0.55s var(--ease-spring) forwards;
+  }
+  .hero-delay-1 { animation-delay: 0.05s; }
+  .hero-delay-2 { animation-delay: 0.12s; }
+  .hero-delay-3 { animation-delay: 0.18s; }
+  .hero-delay-4 { animation-delay: 0.24s; }
+  @keyframes heroIn {
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+    transition: opacity 0.45s var(--ease-smooth), transform 0.45s var(--ease-smooth);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .segmented-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    background: #F4F4F5;
+    border: 1px solid #E4E4E7;
+    padding: 4px;
+    border-radius: 9999px;
+  }
+  .segmented-thumb {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 4px;
+    background: #09090B;
+    border-radius: 9999px;
+    transition: transform 0.3s var(--ease-spring), width 0.3s var(--ease-spring);
+    z-index: 0;
+  }
+  .segmented-btn {
+    position: relative;
+    z-index: 1;
+    transition: color 0.2s ease;
+  }
+  .segmented-btn.active { color: #FFFFFF; }
+
+  .marquee-wrap { overflow: hidden; user-select: none; }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marqueeLtr 34s linear infinite;
+  }
+  html[dir="rtl"] .marquee-track { animation-name: marqueeRtl; }
+  .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+  @keyframes marqueeLtr {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+  @keyframes marqueeRtl {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(50%, 0, 0); }
+  }
+
+  .svc-card {
+    background: #FFFFFF;
+    border: 1px solid #E4E4E7;
+    border-radius: 22px;
+    overflow: hidden;
+    transition: transform 0.28s var(--ease-spring), scale 0.42s var(--ease-smooth), opacity 0.42s var(--ease-smooth), box-shadow 0.28s ease, border-color 0.2s ease;
+  }
+  .svc-card:hover {
+    transform: translate3d(0, -4px, 0);
+    border-color: #09090B;
+    box-shadow: 0 18px 40px rgba(9, 9, 11, 0.08);
+  }
+  .svc-media {
+    background: #0B1220;
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    border-bottom: 1px solid #F4F4F5;
+  }
+  @media (max-width: 639px) {
+    .svc-media { height: 185px; }
+  }
+  .svc-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    transition: transform 0.45s var(--ease-smooth);
+  }
+  .svc-card:hover .svc-media img {
+    transform: scale(1.03);
+  }
+  .svc-card.is-filtered-out { display: none; }
+
+  #svc-carousel-viewport {
+    overflow: hidden;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  #svc-carousel-track {
+    display: flex;
+    align-items: stretch;
+    gap: 24px;
+    transition: transform 0.48s var(--ease-smooth);
+    will-change: transform;
+  }
+  #svc-carousel-track.is-instant,
+  #svc-carousel-track.is-instant .svc-card {
+    transition: none !important;
+  }
+  #svc-carousel-track:not(.is-filtered) .svc-card.svc-is-off {
+    opacity: 0.72;
+    scale: 0.965;
+  }
+  #svc-carousel-track.is-filtered {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    transform: none !important;
+    transition: none !important;
+  }
+  @media (min-width: 768px) {
+    #svc-carousel-track.is-filtered { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    #svc-carousel-track.is-filtered { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .svc-card-pop { animation: svcPop 0.36s var(--ease-spring) both; }
+  @keyframes svcPop {
+    from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.985); }
+    to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  }
+
+  .svc-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .svc-dots.hidden { display: none; }
+  .svc-dot {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background: #E4E4E7;
+    overflow: hidden;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    transition: width 0.32s var(--ease-spring), background-color 0.2s ease;
+  }
+  .svc-dot:hover { background: #D4D4D8; }
+  .svc-dot.active { width: 28px; background: #E4E4E7; }
+  .svc-dot-fill {
+    position: absolute;
+    inset: 0;
+    background: #09090B;
+    border-radius: 9999px;
+    transform-origin: left center;
+    transform: scaleX(0);
+  }
+  html[dir="rtl"] .svc-dot-fill { transform-origin: right center; }
+  .svc-dot.active .svc-dot-fill {
+    animation: svcDotProgress var(--svc-auto-ms, 2200ms) linear forwards;
+  }
+  .svc-dots.is-paused .svc-dot.active .svc-dot-fill {
+    animation-play-state: paused;
+  }
+  @keyframes svcDotProgress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  .qd-tile {
+    background: #F4F4F5;
+    border: 1.5px solid transparent;
+    color: #18181B;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .qd-tile:hover { border-color: #D4D4D8; background: #ECECEE; }
+  .qd-tile.active {
+    background: #09090B;
+    border-color: #09090B;
+    color: #FFFFFF;
+  }
+
+  input[type="range"].bw-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    border-radius: 9999px;
+    background: #E4E4E7;
+    outline: none;
+  }
+  input[type="range"].bw-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 9999px;
+    background: #09090B;
+    border: 3px solid #FFFFFF;
+    box-shadow: 0 2px 8px rgba(9, 9, 11, 0.25);
+    cursor: pointer;
+  }
+  input[type="range"].bw-slider::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 9999px;
+    background: #09090B;
+    border: 3px solid #FFFFFF;
+    box-shadow: 0 2px 8px rgba(9, 9, 11, 0.25);
+    cursor: pointer;
+  }
+
+  .faq-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s var(--ease-smooth);
+  }
+  .faq-panel > div { overflow: hidden; }
+  .faq-item.open .faq-panel { grid-template-rows: 1fr; }
+  .faq-item .faq-plus { transition: transform 0.25s var(--ease-spring); }
+  .faq-item.open .faq-plus { transform: rotate(45deg); }
+
+  .zone-pill {
+    border: 1px solid #E4E4E7;
+    background: #FFFFFF;
+    color: #27272A;
+    transition: all 0.2s ease;
+  }
+  .zone-pill:hover { border-color: #09090B; }
+  .zone-pill.active {
+    background: #09090B;
+    border-color: #09090B;
+    color: #FFFFFF;
+  }
+
+  #side-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: min(320px, 86vw);
+    height: 100%;
+    transform: translate3d(-105%, 0, 0);
+    transition: transform 0.32s var(--ease-spring);
+    z-index: 1000;
+  }
+  html[dir="rtl"] #side-menu {
+    left: auto;
+    right: 0;
+    transform: translate3d(105%, 0, 0);
+  }
+  #side-menu.open { transform: translate3d(0, 0, 0) !important; }
+
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1050;
+    background: rgba(9, 9, 11, 0.65);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease;
+  }
+  @media (min-width: 640px) {
+    .modal-overlay { align-items: center; padding: 18px; }
+  }
+  .modal-overlay.show { opacity: 1; pointer-events: auto; }
+  .modal-content {
+    transform: translate3d(0, 22px, 0);
+    transition: transform 0.28s var(--ease-spring);
+    border-radius: 26px 26px 0 0;
+    max-height: 92vh;
+    overflow-y: auto;
+  }
+  @media (min-width: 640px) {
+    .modal-content { border-radius: 22px; }
+  }
+  .modal-overlay.show .modal-content { transform: translate3d(0, 0, 0); }
+  #confirmed-modal { z-index: 1120; }
+
+  .bw-field {
+    background: #FAFAFA;
+    border: 1.5px solid #E4E4E7;
+    color: #09090B;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+  .bw-field:focus {
+    background: #FFFFFF;
+    border-color: #09090B;
+    outline: none;
+  }
+
+  .ticket-cut {
+    position: relative;
+    border-top: 1.5px dashed #D4D4D8;
+  }
+  .ticket-cut::before,
+  .ticket-cut::after {
+    content: '';
+    position: absolute;
+    top: -10px;
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    background: #F4F4F5;
+    border: 1px solid #E4E4E7;
+  }
+  .ticket-cut::before { left: -25px; }
+  .ticket-cut::after { right: -25px; }
+
+  #toast {
+    position: fixed;
+    top: 84px;
+    left: 50%;
+    transform: translate3d(-50%, -12px, 0);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1200;
+    transition: opacity 0.2s ease, transform 0.25s var(--ease-spring);
+  }
+  #toast.show { opacity: 1; transform: translate3d(-50%, 0, 0); }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .spinner {
+    width: 15px;
+    height: 15px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #FFFFFF;
+    border-radius: 9999px;
+    animation: spin 0.7s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+    .reveal, .hero-enter { opacity: 1 !important; transform: none !important; }
+  }
+</style>
+</head>
+<body class="font-sans antialiased pb-24 lg:pb-0">
+
+<div id="toast" class="bg-ink text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-2xl border border-white/15 flex items-center gap-2 whitespace-nowrap">
+  <span id="toast-icon" class="inline-flex"></span>
+  <span id="toast-msg">Copied</span>
+</div>
+
+<!-- HEADER -->
+<header id="main-header" class="header-watermark-box sticky w-full z-50 top-0 border-b border-zincx-line">
+  <div class="header-wm-bg" aria-hidden="true"></div>
+  <div class="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 h-[68px] flex justify-between items-center gap-1.5 sm:gap-2">
+    <div class="flex items-center gap-1.5 sm:gap-3 min-w-0 flex-1 overflow-hidden">
+      <button onclick="toggleMenu()" aria-label="Open menu" class="w-9 h-9 flex items-center justify-center rounded-xl bg-white border border-zinc-200 text-ink hover:bg-ink hover:text-white transition shrink-0 shadow-sm">
+        <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="15" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+
+      <a href="#home" class="header-brand-cluster flex items-center gap-1.5 sm:gap-2.5 min-w-0 overflow-hidden">
+        <img src="https://files.catbox.moe/r3h6d2.jpg" alt="AL-TOHA Logo" class="h-8 sm:h-10 w-8 sm:w-10 object-cover rounded-full border-2 border-orange-400 shrink-0">
+        <span class="brand-divider-line"></span>
+        <span class="text-[10.5px] sm:text-[18px] lg:text-[19px] typewriter-brand min-w-0">
+          <span class="brand-part-navy brand-primary-text">AL-TOHA</span>
+          <span class="brand-part-orange brand-secondary-text">SERVICE COMPANY</span>
+        </span>
+      </a>
+    </div>
+
+    <nav class="hidden lg:flex items-center gap-1 bg-white border border-zinc-200 px-1.5 py-1 rounded-full shadow-sm shrink-0">
+      <a href="#services" class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-zinc-700 hover:text-ink hover:bg-zinc-100 transition" data-en="Services" data-ar="الخدمات">Services</a>
+      <a href="#estimator" class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-zinc-700 hover:text-ink hover:bg-zinc-100 transition" data-en="Estimator" data-ar="تقدير العمل">Estimator</a>
+      <a href="#prices" class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-zinc-700 hover:text-ink hover:bg-zinc-100 transition" data-en="Plans" data-ar="الباقات">Plans</a>
+      <a href="#coverage" class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-zinc-700 hover:text-ink hover:bg-zinc-100 transition" data-en="Coverage" data-ar="التغطية">Coverage</a>
+      <a href="#faq" class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-zinc-700 hover:text-ink hover:bg-zinc-100 transition" data-en="FAQ" data-ar="الأسئلة">FAQ</a>
+      <a href="#contact" class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-zinc-700 hover:text-ink hover:bg-zinc-100 transition" data-en="Contact" data-ar="تواصل">Contact</a>
+    </nav>
+
+    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <button onclick="openHistoryModal()" aria-label="Order History" class="hidden sm:flex w-9 h-9 rounded-full bg-white border border-zinc-200 items-center justify-center text-ink hover:bg-ink hover:text-white transition relative shadow-sm">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+        <span id="header-history-badge" class="hidden absolute -top-1 -end-1 min-w-[16px] h-[16px] px-1 rounded-full bg-ink text-white text-[9px] font-mono font-bold flex items-center justify-center ring-2 ring-white">0</span>
+      </button>
+
+      <button onclick="toggleLanguage()" id="lang-btn" class="barq-lang-btn shadow-sm" aria-label="Switch language">
+        <span id="lang-btn-text">العربية</span>
+        <span class="sa-flag" aria-hidden="true">
+          <svg viewBox="0 0 36 24" class="w-full h-full"><rect width="36" height="24" fill="#006C35"/><path d="M9 10h18M11 7.5h14M10 12.5h16" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/><path d="M10 17h15.5M23.5 15.8l2 1.2-2 1.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </button>
+
+      <button onclick="openOrderModal('General Service','خدمة عامة')" class="hidden sm:inline-flex btn-sheen bg-ink text-white text-xs font-semibold px-4 py-2 rounded-full items-center gap-1.5">
+        <span data-en="Book Now" data-ar="احجز الآن">Book Now</span>
+        <svg class="w-3.5 h-3.5 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="scroll-progress" class="scroll-progress"></div>
+</header>
+
+<!-- Slide Drawer -->
+<div id="menu-overlay" class="fixed inset-0 bg-ink/55 z-[999] opacity-0 pointer-events-none transition-opacity duration-200" onclick="toggleMenu()"></div>
+<aside id="side-menu" class="bg-white shadow-2xl flex flex-col border-e border-zinc-200">
+  <div class="p-5 bg-ink text-white flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <img src="https://files.catbox.moe/r3h6d2.jpg" alt="AL-TOHA" class="h-10 w-10 object-cover rounded-full border border-white/30 shrink-0">
+      <div class="min-w-0">
+        <p class="font-heading font-extrabold text-sm tracking-tight truncate" data-en="AL-TOHA SERVICES" data-ar="شركة أل توها">AL-TOHA SERVICES</p>
+        <p class="text-[10px] text-zinc-400 flex items-center gap-1.5 mt-0.5"><span class="status-dot"></span><span data-en="Riyadh Dispatch Active" data-ar="الإرسال نشط • الرياض">Riyadh Dispatch Active</span></p>
+      </div>
+    </div>
+    <button onclick="toggleMenu()" aria-label="Close menu" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </div>
+
+  <div class="flex-1 overflow-y-auto py-5 px-4">
+    <p class="px-3 text-[10px] font-bold uppercase tracking-[0.14em] text-zinc-400 mb-2" data-en="Menu" data-ar="القائمة">Menu</p>
+    <div class="space-y-0.5">
+      <a href="#services" onclick="toggleMenu()" class="flex items-center gap-3 px-3 py-3 rounded-xl text-[14px] font-semibold text-zinc-800 hover:bg-zinc-100 transition">
+        <svg class="w-4 h-4 text-zinc-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        <span data-en="Our Services" data-ar="خدماتنا">Our Services</span>
+      </a>
+      <a href="#estimator" onclick="toggleMenu()" class="flex items-center gap-3 px-3 py-3 rounded-xl text-[14px] font-semibold text-zinc-800 hover:bg-zinc-100 transition">
+        <svg class="w-4 h-4 text-zinc-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+        <span data-en="Scope Estimator" data-ar="تقدير العمل">Scope Estimator</span>
+      </a>
+      <a href="#prices" onclick="toggleMenu()" class="flex items-center gap-3 px-3 py-3 rounded-xl text-[14px] font-semibold text-zinc-800 hover:bg-zinc-100 transition">
+        <svg class="w-4 h-4 text-zinc-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+        <span data-en="Plans & Contracts" data-ar="الباقات والعقود">Plans & Contracts</span>
+      </a>
+      <a href="#coverage" onclick="toggleMenu()" class="flex items-center gap-3 px-3 py-3 rounded-xl text-[14px] font-semibold text-zinc-800 hover:bg-zinc-100 transition">
+        <svg class="w-4 h-4 text-zinc-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span data-en="Riyadh Coverage" data-ar="مناطق التغطية">Riyadh Coverage</span>
+      </a>
+      <a href="#faq" onclick="toggleMenu()" class="flex items-center gap-3 px-3 py-3 rounded-xl text-[14px] font-semibold text-zinc-800 hover:bg-zinc-100 transition">
+        <svg class="w-4 h-4 text-zinc-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+        <span data-en="FAQ" data-ar="الأسئلة الشائعة">FAQ</span>
+      </a>
+      <button onclick="toggleMenu();openHistoryModal()" class="flex items-center justify-between px-3 py-3 rounded-xl text-[14px] font-semibold text-zinc-800 hover:bg-zinc-100 transition w-full text-start">
+        <span class="flex items-center gap-3">
+          <svg class="w-4 h-4 text-zinc-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+          <span data-en="Order History" data-ar="سجل الطلبات">Order History</span>
+        </span>
+        <span id="drawer-history-badge" class="font-mono text-[11px] font-bold bg-zinc-100 text-zinc-700 px-2 py-0.5 rounded-full">0</span>
+      </button>
+      <a href="#contact" onclick="toggleMenu()" class="flex items-center gap-3 px-3 py-3 rounded-xl text-[14px] font-semibold text-zinc-800 hover:bg-zinc-100 transition">
+        <svg class="w-4 h-4 text-zinc-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span data-en="Contact" data-ar="اتصل بنا">Contact</span>
+      </a>
+    </div>
+
+    <div class="mt-6 rounded-2xl p-4 bg-ink text-white border border-zinc-800">
+      <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-zinc-400" data-en="24/7 Emergency" data-ar="طوارئ على مدار الساعة">24/7 Emergency</p>
+      <p class="text-sm font-bold mt-1" data-en="Priority Riyadh Team" data-ar="فريق الرياض السريع">Priority Riyadh Team</p>
+      <a href="tel:+966502370167" class="mt-3 flex items-center justify-center gap-2 bg-white text-ink font-mono font-bold text-xs py-2.5 rounded-xl hover:bg-zinc-200 transition" dir="ltr">
+        <span class="sa-flag" aria-hidden="true">
+          <svg viewBox="0 0 36 24" class="w-full h-full"><rect width="36" height="24" fill="#006C35"/><path d="M9 10h18M11 7.5h14M10 12.5h16" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/><path d="M10 17h15.5M23.5 15.8l2 1.2-2 1.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span>+966 50 237 0167</span>
+      </a>
+    </div>
+  </div>
+</aside>
+
+<!-- HERO -->
+<section id="home" class="hero-monochrome pt-10 pb-14 lg:pt-20 lg:pb-22 px-4 sm:px-6 lg:px-8 text-white">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-ambient"></div>
+
+  <div class="max-w-7xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+    <div class="lg:col-span-7">
+      <div class="hero-enter inline-flex items-center gap-2.5 bg-white/[0.08] border border-white/15 px-3.5 py-1.5 rounded-full text-[11px] font-semibold tracking-wide text-zinc-200">
+        <span class="status-dot"></span>
+        <span data-en="An Naseem, Riyadh • 24/7 Dispatch" data-ar="النسيم، الرياض • إرسال 24/7">An Naseem, Riyadh • 24/7 Dispatch</span>
+      </div>
+
+      <h1 class="hero-enter hero-delay-1 font-heading font-extrabold text-[34px] leading-[1.06] sm:text-[50px] lg:text-[62px] tracking-[-0.03em] mt-5">
+        <span data-en="Modern Facility" data-ar="خدمات صيانة">Modern Facility</span><br>
+        <span data-en="& Home Care." data-ar="ومرافق احترافية.">& Home Care.</span><br>
+        <span class="text-zinc-400" data-en="Built for Riyadh." data-ar="بمعايير الرياض.">Built for Riyadh.</span>
+      </h1>
+
+      <p class="hero-enter hero-delay-2 text-zinc-400 text-[14.5px] sm:text-[16.5px] max-w-xl mt-4 leading-relaxed" data-en="AC, deep cleaning, plumbing, electrical, pest control & annual contracts. Fair, affordable rates based on the work required." data-ar="تكييف، تنظيف عميق، سباكة، كهرباء، مكافحة حشرات وعقود سنوية. أسعار مناسبة وعادلة حسب طبيعة وحجم العمل المطلوب.">
+        AC, deep cleaning, plumbing, electrical, pest control & annual contracts. Fair, affordable rates based on the work required.
+      </p>
+
+      <div class="hero-enter hero-delay-3 flex flex-wrap items-center gap-3 mt-7">
+        <button onclick="openOrderModal('General Service','خدمة عامة')" class="btn-sheen bg-white text-ink font-bold px-6 py-3.5 rounded-full text-sm flex items-center gap-2">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+          <span data-en="Book Appointment" data-ar="احجز موعداً">Book Appointment</span>
+          <svg class="w-4 h-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+        <a href="https://wa.me/966502370167" target="_blank" class="btn-sheen bg-white/[0.08] hover:bg-white/[0.15] border border-white/20 text-white font-semibold px-6 py-3.5 rounded-full text-sm flex items-center gap-2">
+          <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.07c-.24.68-1.42 1.31-1.95 1.39-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07s.76-2.18 1.03-2.48c.27-.3.59-.37.79-.37s.4 0 .57.01c.18.01.43-.07.67.51.24.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.38 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.49.22.57.34.07.13.07.72-.17 1.4z"/></svg>
+          <span>WhatsApp</span>
+        </a>
+      </div>
+
+      <div class="hero-enter hero-delay-4 grid grid-cols-2 sm:grid-cols-4 gap-5 mt-10 pt-7 border-t border-white/10 max-w-2xl">
+        <div>
+          <p class="font-mono font-bold text-2xl sm:text-3xl text-white tabular-nums"><span data-count="500">500</span>+</p>
+          <p class="text-[11px] font-medium text-zinc-400 mt-0.5" data-en="Jobs Done" data-ar="عمل منجز">Jobs Done</p>
+        </div>
+        <div>
+          <p class="font-mono font-bold text-2xl sm:text-3xl text-white tabular-nums"><span data-count="4.9" data-decimal="1">4.9</span></p>
+          <p class="text-[11px] font-medium text-zinc-400 mt-0.5" data-en="Client Rating" data-ar="تقييم العملاء">Client Rating</p>
+        </div>
+        <div>
+          <p class="font-mono font-bold text-2xl sm:text-3xl text-white tabular-nums"><span data-count="60">60</span>m</p>
+          <p class="text-[11px] font-medium text-zinc-400 mt-0.5" data-en="Fast Response" data-ar="استجابة سريعة">Fast Response</p>
+        </div>
+        <div>
+          <p class="font-mono font-bold text-2xl sm:text-3xl text-white tabular-nums">24/7</p>
+          <p class="text-[11px] font-medium text-zinc-400 mt-0.5" data-en="Support" data-ar="دعم الطوارئ">Support</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Dispatch Card -->
+    <div class="lg:col-span-5 hero-enter hero-delay-2">
+      <div class="bg-white text-ink rounded-[24px] p-5 sm:p-6 shadow-2xl border border-zinc-200">
+        <div class="flex items-start justify-between gap-2 pb-4 border-b border-zinc-200">
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-zinc-400" data-en="Quick Booking" data-ar="حجز سريع">Quick Booking</p>
+            <h2 class="font-heading font-extrabold text-xl tracking-tight text-ink mt-0.5" data-en="Dispatch a Team" data-ar="اطلب فريقاً الآن">Dispatch a Team</h2>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-zinc-100 border border-zinc-200 text-[10px] font-bold text-zinc-700 uppercase tracking-wider" data-en="Affordable Rates" data-ar="أسعار مناسبة">Affordable Rates</span>
+        </div>
+
+        <div class="mt-4">
+          <p class="text-[11px] font-semibold text-zinc-500 mb-2" data-en="1. Select Service" data-ar="1. اختر الخدمة">1. Select Service</p>
+          <div class="grid grid-cols-2 gap-2" id="quick-service-grid">
+            <button type="button" onclick="selectQuickService(this,'Air Conditioner','المكيفات والتبريد')" class="qd-tile active rounded-xl px-3 py-2.5 text-xs font-bold flex items-center gap-2 text-start">
+              <svg class="w-3.5 h-3.5 shrink-0 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M2 12h20m-4.9-7.1L12 10 6.9 4.9M6.9 19.1 12 14l5.1 5.1"/></svg>
+              <span data-en="Air Conditioner" data-ar="المكيفات">Air Conditioner</span>
+            </button>
+            <button type="button" onclick="selectQuickService(this,'Deep Cleaning','تنظيف عميق')" class="qd-tile rounded-xl px-3 py-2.5 text-xs font-bold flex items-center gap-2 text-start">
+              <svg class="w-3.5 h-3.5 shrink-0 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+              <span data-en="Deep Cleaning" data-ar="تنظيف عميق">Deep Cleaning</span>
+            </button>
+            <button type="button" onclick="selectQuickService(this,'Plumber','سباك')" class="qd-tile rounded-xl px-3 py-2.5 text-xs font-bold flex items-center gap-2 text-start">
+              <svg class="w-3.5 h-3.5 shrink-0 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+              <span data-en="Plumber" data-ar="سباك">Plumber</span>
+            </button>
+            <button type="button" onclick="selectQuickService(this,'Electrician','كهربائي')" class="qd-tile rounded-xl px-3 py-2.5 text-xs font-bold flex items-center gap-2 text-start">
+              <svg class="w-3.5 h-3.5 shrink-0 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <span data-en="Electrician" data-ar="كهربائي">Electrician</span>
+            </button>
+            <button type="button" onclick="selectQuickService(this,'Pest Control Service','مكافحة الحشرات')" class="qd-tile rounded-xl px-3 py-2.5 text-xs font-bold flex items-center gap-2 text-start">
+              <svg class="w-3.5 h-3.5 shrink-0 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span data-en="Pest Control Service" data-ar="مكافحة الحشرات">Pest Control Service</span>
+            </button>
+            <button type="button" onclick="selectQuickService(this,'Annual AMC Contract','عقد صيانة سنوي')" class="qd-tile rounded-xl px-3 py-2.5 text-xs font-bold flex items-center gap-2 text-start">
+              <svg class="w-3.5 h-3.5 shrink-0 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/></svg>
+              <span data-en="Building AMC" data-ar="عقود مباني">Building AMC</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <label for="quick-zone" class="text-[11px] font-semibold text-zinc-500 flex items-center gap-1.5 mb-2">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span data-en="2. Riyadh District (All Areas)" data-ar="2. الحي في الرياض (جميع المناطق)">2. Riyadh District (All Areas)</span>
+          </label>
+          <select id="quick-zone" class="bw-field w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold cursor-pointer">
+            <!-- Populated dynamically with all Riyadh areas -->
+          </select>
+        </div>
+
+        <div class="mt-4">
+          <p class="text-[11px] font-semibold text-zinc-500 mb-2" data-en="3. Urgency" data-ar="3. الأولوية">3. Urgency</p>
+          <div class="segmented-wrap w-full grid grid-cols-2" id="quick-prio-seg">
+            <div class="segmented-thumb" id="quick-prio-thumb"></div>
+            <button type="button" onclick="setQuickPriority('Standard', this)" class="segmented-btn active py-2 rounded-full text-xs font-bold" data-en="Standard" data-ar="عادي">Standard</button>
+            <button type="button" onclick="setQuickPriority('Emergency', this)" class="segmented-btn py-2 rounded-full text-xs font-bold" data-en="Emergency" data-ar="طوارئ">Emergency</button>
+          </div>
+        </div>
+
+        <button type="button" onclick="launchQuickDispatch()" class="btn-sheen w-full mt-5 bg-ink text-white py-3.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2">
+          <span data-en="Continue to Booking" data-ar="متابعة لتأكيد الحجز">Continue to Booking</span>
+          <svg class="w-4 h-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+        <p class="text-[11px] text-zinc-500 text-center mt-2.5 leading-snug" data-en="Pricing depends on the work required — fair & affordable." data-ar="تُحدد التكلفة حسب حجم العمل — أسعار عادلة ومناسبة.">Pricing depends on the work required — fair & affordable.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="bg-zincx-surface border-b border-zincx-line py-3 marquee-wrap">
+  <div class="marquee-track text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-600">
+    <div class="flex items-center gap-10 pe-10">
+      <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-ink"></span><span data-en="Air Conditioner" data-ar="المكيفات">Air Conditioner</span></span>
+      <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-ink"></span><span data-en="Deep Cleaning" data-ar="تنظيف عميق">Deep Cleaning</span></span>
+      <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-ink"></span><span data-en="Plumber" data-ar="سباك">Plumber</span></span>
+      <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-ink"></span><span data-en="Electrician" data-ar="كهربائي">Electrician</span></span>
+      <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-ink"></span><span data-en="Pest Control Service" data-ar="مكافحة الحشرات">Pest Control Service</span></span>
+    </div>
+    <div class="flex items-center gap-10 pe-10" aria-hidden="true">
+      <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-ink"></span><span data-en="Air Conditioner" data-ar="المكيفات">Air Conditioner</span></span>
+      <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-ink"></span><span data-en="Deep Cleaning" data-ar="تنظيف عميق">Deep Cleaning</span></span>
+      <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-ink"></span><span data-en="Plumber" data-ar="سباك">Plumber</span></span>
+      <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-ink"></span><span data-en="Electrician" data-ar="كهربائي">Electrician</span></span>
+      <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-ink"></span><span data-en="Pest Control Service" data-ar="مكافحة الحشرات">Pest Control Service</span></span>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES SHOWCASE -->
+<section id="services" class="py-14 lg:py-22 px-4 sm:px-6 lg:px-8 bg-white">
+  <div class="max-w-7xl mx-auto">
+    <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-400" data-en="Our Services" data-ar="خدماتنا">Our Services</p>
+        <h2 class="font-heading font-extrabold text-[26px] sm:text-[36px] tracking-[-0.03em] text-ink leading-[1.1] mt-1.5" data-en="Choose a Service" data-ar="اختر الخدمة المطلوبة">Choose a Service</h2>
+        <p class="text-xs sm:text-sm text-zinc-500 mt-1.5" data-en="Charges depend on the work required — always fair & affordable." data-ar="تُحدد الرسوم حسب طبيعة وحجم العمل وبأسعار مناسبة.">Charges depend on the work required — always fair & affordable.</p>
+      </div>
+
+      <div class="overflow-x-auto no-scrollbar">
+        <div class="segmented-wrap whitespace-nowrap" id="svc-filter-seg">
+          <div class="segmented-thumb" id="svc-filter-thumb"></div>
+          <button type="button" onclick="filterServices('all', this)" class="segmented-btn active px-4 py-2 text-xs font-bold" data-en="All" data-ar="الكل">All</button>
+          <button type="button" onclick="filterServices('ac', this)" class="segmented-btn px-4 py-2 text-xs font-bold" data-en="AC" data-ar="مكيفات">AC</button>
+          <button type="button" onclick="filterServices('cleaning', this)" class="segmented-btn px-4 py-2 text-xs font-bold" data-en="Cleaning" data-ar="تنظيف">Cleaning</button>
+          <button type="button" onclick="filterServices('plumber', this)" class="segmented-btn px-4 py-2 text-xs font-bold" data-en="Plumber" data-ar="سباك">Plumber</button>
+          <button type="button" onclick="filterServices('electrician', this)" class="segmented-btn px-4 py-2 text-xs font-bold" data-en="Electrician" data-ar="كهربائي">Electrician</button>
+          <button type="button" onclick="filterServices('pest', this)" class="segmented-btn px-4 py-2 text-xs font-bold" data-en="Pest Control" data-ar="مكافحة حشرات">Pest Control</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="svc-carousel-wrap" class="reveal relative">
+      <div id="svc-carousel-viewport" class="py-3 -my-3">
+        <div id="svc-carousel-track">
+          <!-- 1. Air Conditioner -->
+          <article class="svc-card flex flex-col" data-category="ac">
+            <div class="svc-media"><img src="https://files.catbox.moe/gvbfw9.jpg" alt="Air Conditioner Service" loading="eager" decoding="async"></div>
+            <div class="p-5 flex-1 flex flex-col">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="bg-zinc-100 border border-zinc-200 text-ink text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" data-en="Most Booked" data-ar="الأكثر طلباً">Most Booked</span>
+                <span class="text-zinc-400 text-[11px] font-semibold">AC</span>
+              </div>
+              <h3 class="font-heading font-extrabold text-xl text-ink tracking-tight" data-en="Air Conditioner" data-ar="المكيفات والتبريد">Air Conditioner</h3>
+              <p class="text-xs text-zinc-500 mt-1.5 leading-relaxed" data-en="Installation, repair, gas refill & deep coil washing for all AC systems." data-ar="تركيب وإصلاح وتعبئة غاز وغسيل عميق لجميع أنواع المكيفات.">Installation, repair, gas refill & deep coil washing for all AC systems.</p>
+              <div class="flex flex-wrap gap-1.5 mt-4 mb-5">
+                <span class="text-[11px] font-semibold bg-zincx-soft text-zinc-700 px-2.5 py-1 rounded-full" data-en="Gas Refill" data-ar="تعبئة غاز">Gas Refill</span>
+                <span class="text-[11px] font-semibold bg-zincx-soft text-zinc-700 px-2.5 py-1 rounded-full" data-en="Deep Clean" data-ar="تنظيف عميق">Deep Clean</span>
+                <span class="text-[11px] font-semibold bg-zincx-soft text-zinc-700 px-2.5 py-1 rounded-full" data-en="Installation" data-ar="تركيب">Installation</span>
+              </div>
+              <div class="mt-auto pt-4 border-t border-zinc-200 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="font-heading font-bold text-xs text-ink leading-tight" data-en="Based on work" data-ar="حسب حجم العمل">Based on work</p>
+                  <p class="text-[10px] font-semibold text-zinc-500 mt-0.5" data-en="Affordable pricing" data-ar="أسعار مناسبة">Affordable pricing</p>
+                </div>
+                <button onclick="openOrderModal('Air Conditioner','صيانة المكيفات')" class="btn-sheen bg-ink text-white font-semibold px-4 py-2 rounded-full text-xs flex items-center gap-1.5 shrink-0">
+                  <span data-en="Order Now" data-ar="اطلب الآن">Order Now</span>
+                  <svg class="w-3.5 h-3.5 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Deep Cleaning -->
+          <article class="svc-card flex flex-col" data-category="cleaning">
+            <div class="svc-media"><img src="https://files.catbox.moe/8ywyzr.jpg" alt="Deep Cleaning Service" loading="eager" decoding="async"></div>
+            <div class="p-5 flex-1 flex flex-col">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="bg-zinc-100 border border-zinc-200 text-ink text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" data-en="Premium Care" data-ar="عناية فائقة">Premium Care</span>
+                <span class="text-zinc-400 text-[11px] font-semibold">Cleaning</span>
+              </div>
+              <h3 class="font-heading font-extrabold text-xl text-ink tracking-tight" data-en="Deep Cleaning" data-ar="التنظيف العميق">Deep Cleaning</h3>
+              <p class="text-xs text-zinc-500 mt-1.5 leading-relaxed" data-en="Full villa, apartment, sofa & carpet sanitization with eco-safe products." data-ar="تعقيم وتنظيف شامل للفلل والشقق والكنب والسجاد بمواد آمنة.">Full villa, apartment, sofa & carpet sanitization with eco-safe products.</p>
+              <div class="flex flex-wrap gap-1.5 mt-4 mb-5">
+                <span class="text-[11px] font-semibold bg-zincx-soft text-zinc-700 px-2.5 py-1 rounded-full" data-en="Villa & Apt" data-ar="فيلا وشقة">Villa & Apt</span>
+                <span class="text-[11px] font-semibold bg-zincx-soft text-zinc-700 px-2.5 py-1 rounded-full" data-en="Sofa & Carpet" data-ar="كنب وسجاد">Sofa & Carpet</span>
+                <span class="text-[11px] font-semibold bg-zincx-soft text-zinc-700 px-2.5 py-1 rounded-full" data-en="Eco Safe" data-ar="مواد آمنة">Eco Safe</span>
+              </div>
+              <div class="mt-auto pt-4 border-t border-zinc-200 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="font-heading font-bold text-xs text-ink leading-tight" data-en="Based on work" data-ar="حسب حجم العمل">Based on work</p>
+                  <p class="text-[10px] font-semibold text-zinc-500 mt-0.5" data-en="Affordable pricing" data-ar="أسعار مناسبة">Affordable pricing</p>
+                </div>
+                <button onclick="openOrderModal('Deep Cleaning','تنظيف عميق')" class="btn-sheen bg-ink text-white font-semibold px-4 py-2 rounded-full text-xs flex items-center gap-1.5 shrink-0">
+                  <span data-en="Order Now" data-ar="اطلب الآن">Order Now</span>
+                  <svg class="w-3.5 h-3.5 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Plumber -->
+          <article class="svc-card flex flex-col" data-category="plumber">
+            <div class="svc-media"><img src="https://files.catbox.moe/0t6p9g.jpg" alt="Plumber Service" loading="eager" decoding="async"></div>
+            <div class="p-5 flex-1 flex flex-col">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="bg-zinc-100 border border-zinc-200 text-ink text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" data-en="24/7 Urgent" data-ar="طوارئ 24/7">24/7 Urgent</span>
+                <span class="text-zinc-400 text-[11px] font-semibold">Plumbing</span>
+              </div>
+              <h3 class="font-heading font-extrabold text-xl text-ink tracking-tight" data-en="Plumber" data-ar="خدمات السباكة">Plumber</h3>
+              <p class="text-xs text-zinc-500 mt-1.5 leading-relaxed" data-en="Leak detection, pipe repair, water heaters, pumps & bathroom fittings." data-ar="كشف تسربات، إصلاح أنابيب، سخانات مياه، مضخات وتركيبات الحمامات.">Leak detection, pipe repair, water heaters, pumps & bathroom fittings.</p>
+              <div class="flex flex-wrap gap-1.5 mt-4 mb-5">
+                <span class="text-[11px] font-semibold bg-zincx-soft text-zinc-700 px-2.5 py-1 rounded-full" data-en="Leak Repair" data-ar="إصلاح تسربات">Leak Repair</span>
+                <span class="text-[11px] font-semibold bg-zincx-soft text-zinc-700 px-2.5 py-1 rounded-full" data-en="Water Heaters" data-ar="السخانات">Water Heaters</span>
+                <span class="text-[11px] font-semibold bg-zincx-soft text-zinc-700 px-2.5 py-1 rounded-full" data-en="Pipe Fitting" data-ar="تمديد أنابيب">Pipe Fitting</span>
+              </div>
+              <div class="mt-auto pt-4 border-t border-zinc-200 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="font-heading font-bold text-xs text-ink leading-tight" data-en="Based on work" data-ar="حسب حجم العمل">Based on work</p>
+                  <p class="text-[10px] font-semibold text-zinc-500 mt-0.5" data-en="Affordable pricing" data-ar="أسعار مناسبة">Affordable pricing</p>
+                </div>
+                <button onclick="openOrderModal('Plumber','خدمات السباكة')" class="btn-sheen bg-ink text-white font-semibold px-4 py-2 rounded-full text-xs flex items-center gap-1.5 shrink-0">
+                  <span data-en="Order Now" data-ar="اطلب الآن">Order Now</span>
+                  <svg class="w-3.5 h-3.5 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Electrician -->
+          <article class="svc-card flex flex-col" data-category="electrician">
+            <div class="svc-media"><img src="https://files.catbox.moe/4q2kzp.jpg" alt="Electrician Service" loading="eager" decoding="async"></div>
+            <div class="p-5 flex-1 flex flex-col">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="bg-zinc-100 border border-zinc-200 text-ink text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" data-en="Certified Tech" data-ar="فني معتمد">Certified Tech</span>
+                <span class="text-zinc-400 text-[11px] font-semibold">Electrical</span>
+              </div>
+              <h3 class="font-heading font-extrabold text-xl text-ink tracking-tight" data-en="Electrician" data-ar="خدمات الكهرباء">Electrician</h3>
+              <p class="text-xs text-zinc-500 mt-1.5 leading-relaxed" data-en="Short-circuit fixes, DB panels, wiring, switches & modern lighting installs." data-ar="إصلاح الأعطال والالتماس، لوحات التوزيع، التمديدات والإنارة الحديثة.">Short-circuit fixes, DB panels, wiring, switches & modern lighting installs.</p>
+              <div class="flex flex-wrap gap-1.5 mt-4 mb-5">
+                <span class="text-[11px] font-semibold bg-zincx-soft text-zinc-700 px-2.5 py-1 rounded-full" data-en="Wiring & DB" data-ar="التمديدات واللوحات">Wiring & DB</span>
+                <span class="text-[11px] font-semibold bg-zincx-soft text-zinc-700 px-2.5 py-1 rounded-full" data-en="Lighting" data-ar="الإنارة">Lighting</span>
+                <span class="text-[11px] font-semibold bg-zincx-soft text-zinc-700 px-2.5 py-1 rounded-full" data-en="Fault Fixes" data-ar="إصلاح أعطال">Fault Fixes</span>
+              </div>
+              <div class="mt-auto pt-4 border-t border-zinc-200 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="font-heading font-bold text-xs text-ink leading-tight" data-en="Based on work" data-ar="حسب حجم العمل">Based on work</p>
+                  <p class="text-[10px] font-semibold text-zinc-500 mt-0.5" data-en="Affordable pricing" data-ar="أسعار مناسبة">Affordable pricing</p>
+                </div>
+                <button onclick="openOrderModal('Electrician','خدمات الكهرباء')" class="btn-sheen bg-ink text-white font-semibold px-4 py-2 rounded-full text-xs flex items-center gap-1.5 shrink-0">
+                  <span data-en="Order Now" data-ar="اطلب الآن">Order Now</span>
+                  <svg class="w-3.5 h-3.5 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. Pest Control Service -->
+          <article class="svc-card flex flex-col" data-category="pest">
+            <div class="svc-media"><img src="https://files.catbox.moe/k97duj.jpg" alt="Pest Control Service" loading="eager" decoding="async"></div>
+            <div class="p-5 flex-1 flex flex-col">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="bg-zinc-100 border border-zinc-200 text-ink text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" data-en="Safe Treatment" data-ar="معالجة آمنة">Safe Treatment</span>
+                <span class="text-zinc-400 text-[11px] font-semibold">Pest Control</span>
+              </div>
+              <h3 class="font-heading font-extrabold text-xl text-ink tracking-tight" data-en="Pest Control Service" data-ar="خدمة مكافحة الحشرات">Pest Control Service</h3>
+              <p class="text-xs text-zinc-500 mt-1.5 leading-relaxed" data-en="Odorless spraying, cockroach, ant, bedbug & rodent eradication for homes and offices." data-ar="رش بدون رائحة ومكافحة الصراصير والنمل وبق الفراش والقوارض للمنازل والمكاتب.">Odorless spraying, cockroach, ant, bedbug & rodent eradication for homes and offices.</p>
+              <div class="flex flex-wrap gap-1.5 mt-4 mb-5">
+                <span class="text-[11px] font-semibold bg-zincx-soft text-zinc-700 px-2.5 py-1 rounded-full" data-en="Odorless Spray" data-ar="رش بدون رائحة">Odorless Spray</span>
+                <span class="text-[11px] font-semibold bg-zincx-soft text-zinc-700 px-2.5 py-1 rounded-full" data-en="Bedbugs & Ants" data-ar="بق ونمل">Bedbugs & Ants</span>
+                <span class="text-[11px] font-semibold bg-zincx-soft text-zinc-700 px-2.5 py-1 rounded-full" data-en="Rodent Control" data-ar="مكافحة قوارض">Rodent Control</span>
+              </div>
+              <div class="mt-auto pt-4 border-t border-zinc-200 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="font-heading font-bold text-xs text-ink leading-tight" data-en="Based on work" data-ar="حسب حجم العمل">Based on work</p>
+                  <p class="text-[10px] font-semibold text-zinc-500 mt-0.5" data-en="Affordable pricing" data-ar="أسعار مناسبة">Affordable pricing</p>
+                </div>
+                <button onclick="openOrderModal('Pest Control Service','خدمة مكافحة الحشرات')" class="btn-sheen bg-ink text-white font-semibold px-4 py-2 rounded-full text-xs flex items-center gap-1.5 shrink-0">
+                  <span data-en="Order Now" data-ar="اطلب الآن">Order Now</span>
+                  <svg class="w-3.5 h-3.5 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. Annual AMC Contract -->
+          <article class="svc-card p-6 flex flex-col justify-between bg-ink text-white border-ink" data-category="all">
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-white">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M16 10h.01"/><path d="M8 10h.01"/></svg>
+                </div>
+                <span class="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-zinc-300 border border-white/20 px-2.5 py-1 rounded-full">B2B / AMC</span>
+              </div>
+              <h3 class="font-heading font-extrabold text-xl sm:text-2xl tracking-tight text-white mt-6" data-en="Annual Facility Care" data-ar="عقود الصيانة السنوية">Annual Facility Care</h3>
+              <p class="text-sm text-zinc-400 mt-2 leading-relaxed" data-en="Scheduled preventive maintenance for AC, cleaning, plumbing, electrical & pest control across villas, offices & commercial complexes." data-ar="صيانة وقائية مجدولة تشمل التكييف والتنظيف والسباكة والكهرباء ومكافحة الحشرات للفلل والمكاتب والمجمعات.">Scheduled preventive maintenance for AC, cleaning, plumbing, electrical & pest control across villas, offices & commercial complexes.</p>
+              <div class="flex flex-wrap gap-1.5 mt-5">
+                <span class="text-[11px] font-semibold bg-white/10 text-zinc-200 px-2.5 py-1 rounded-full" data-en="Yearly AMC" data-ar="عقد سنوي">Yearly AMC</span>
+                <span class="text-[11px] font-semibold bg-white/10 text-zinc-200 px-2.5 py-1 rounded-full" data-en="Priority SLA" data-ar="أولوية طوارئ">Priority SLA</span>
+              </div>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/15 flex items-center justify-between gap-3">
+              <span class="text-xs font-semibold text-zinc-400" data-en="Affordable custom plans" data-ar="عقود مخصصة بأسعار مناسبة">Affordable custom plans</span>
+              <button onclick="openOrderModal('Annual AMC Contract','عقد صيانة سنوي شامل')" class="btn-sheen bg-white text-ink font-semibold px-4 py-2 rounded-full text-xs flex items-center gap-1.5 shrink-0">
+                <span data-en="Book Survey" data-ar="اطلب معاينة">Book Survey</span>
+                <svg class="w-3.5 h-3.5 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div id="svc-carousel-dots" class="svc-dots mt-6" aria-label="Service slides"></div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERACTIVE SCOPE ESTIMATOR -->
+<section id="estimator" class="perf-section py-14 lg:py-22 px-4 sm:px-6 lg:px-8 bg-zincx-soft border-y border-zincx-line">
+  <div class="max-w-7xl mx-auto">
+    <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+      <div class="lg:col-span-7 bg-white border border-zinc-200 rounded-[24px] p-5 sm:p-8 shadow-sm">
+        <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-400" data-en="Interactive Planner" data-ar="مخطط الخدمة التفاعلي">Interactive Planner</p>
+        <h2 class="font-heading font-extrabold text-[24px] sm:text-[32px] tracking-[-0.03em] text-ink mt-1" data-en="Estimate Crew & Time" data-ar="قدّر عدد الفريق ومدة التنفيذ">Estimate Crew & Time</h2>
+
+        <div class="mt-5">
+          <p class="text-xs font-bold text-ink mb-2" data-en="Service Type" data-ar="نوع الخدمة">Service Type</p>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2" id="est-service-btns">
+            <button type="button" onclick="setEstService('ac', this)" class="qd-tile active rounded-xl py-2.5 px-2 text-xs font-bold" data-en="AC" data-ar="مكيفات">AC</button>
+            <button type="button" onclick="setEstService('cleaning', this)" class="qd-tile rounded-xl py-2.5 px-2 text-xs font-bold" data-en="Clean" data-ar="تنظيف">Clean</button>
+            <button type="button" onclick="setEstService('plumber', this)" class="qd-tile rounded-xl py-2.5 px-2 text-xs font-bold" data-en="Plumber" data-ar="سباك">Plumber</button>
+            <button type="button" onclick="setEstService('electrician', this)" class="qd-tile rounded-xl py-2.5 px-2 text-xs font-bold" data-en="Electric" data-ar="كهربائي">Electric</button>
+            <button type="button" onclick="setEstService('pest', this)" class="qd-tile rounded-xl py-2.5 px-2 text-xs font-bold col-span-2 sm:col-span-1" data-en="Pest Control" data-ar="مكافحة حشرات">Pest Control</button>
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <div class="flex items-center justify-between mb-3">
+            <label for="est-slider" class="text-xs font-bold text-ink" id="est-slider-label">Number of AC Units</label>
+            <span class="font-mono font-bold text-sm bg-ink text-white px-3 py-1 rounded-full tabular-nums" id="est-count-badge">3</span>
+          </div>
+          <input id="est-slider" type="range" min="1" max="12" value="3" class="bw-slider" oninput="updateEstimator()">
+        </div>
+
+        <div class="mt-6">
+          <p class="text-xs font-bold text-ink mb-2" data-en="Work Intensity" data-ar="مستوى العمل">Work Intensity</p>
+          <div class="grid grid-cols-3 gap-2" id="est-tier-btns">
+            <button type="button" onclick="setEstTier('standard', this)" class="qd-tile active rounded-xl py-2.5 px-2 text-xs font-bold" data-en="Standard" data-ar="أساسي">Standard</button>
+            <button type="button" onclick="setEstTier('deep', this)" class="qd-tile rounded-xl py-2.5 px-2 text-xs font-bold" data-en="Deep / Full" data-ar="شامل / عميق">Deep / Full</button>
+            <button type="button" onclick="setEstTier('urgent', this)" class="qd-tile rounded-xl py-2.5 px-2 text-xs font-bold" data-en="Emergency" data-ar="طوارئ">Emergency</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 bg-ink text-white rounded-[24px] p-5 sm:p-8 shadow-xl border border-zinc-800">
+        <div class="flex items-center justify-between pb-4 border-b border-white/10">
+          <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-zinc-400" data-en="Dispatch Plan" data-ar="مواصفات الإرسال">Dispatch Plan</span>
+          <span class="font-mono text-[10px] font-semibold bg-white/10 text-zinc-200 px-2.5 py-1 rounded-full" id="est-code">AC • 3×</span>
+        </div>
+
+        <h3 class="font-heading font-extrabold text-xl mt-4" id="est-title">Air Conditioner — 3 Units</h3>
+
+        <div class="grid grid-cols-2 gap-3 mt-4">
+          <div class="bg-white/[0.06] border border-white/10 rounded-2xl p-3.5">
+            <p class="text-[10px] uppercase tracking-wider font-semibold text-zinc-400 flex items-center gap-1">
+              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              <span data-en="Crew" data-ar="الفريق">Crew</span>
+            </p>
+            <p class="font-mono font-bold text-xl text-white mt-0.5 tabular-nums" id="est-crew">1 Tech</p>
+          </div>
+          <div class="bg-white/[0.06] border border-white/10 rounded-2xl p-3.5">
+            <p class="text-[10px] uppercase tracking-wider font-semibold text-zinc-400 flex items-center gap-1">
+              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span data-en="Est. Time" data-ar="المدة">Est. Time</span>
+            </p>
+            <p class="font-mono font-bold text-xl text-white mt-0.5 tabular-nums" id="est-time">90–120m</p>
+          </div>
+        </div>
+
+        <ul class="space-y-2 mt-4 text-xs sm:text-[13px] text-zinc-300" id="est-includes"></ul>
+
+        <button type="button" onclick="bookEstimatedScope()" class="btn-sheen w-full mt-5 bg-white text-ink font-bold py-3.5 rounded-full text-sm flex items-center justify-center gap-2">
+          <span data-en="Book This Scope" data-ar="احجز بهذه المواصفات">Book This Scope</span>
+          <svg class="w-4 h-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+        <p class="text-[11px] text-zinc-400 text-center mt-3" data-en="Final amount depends on job scope — always affordable." data-ar="المبلغ النهائي يعتمد على حجم العمل وبأسعار مناسبة.">Final amount depends on job scope — always affordable.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS & AMC CONTRACTS -->
+<section id="prices" class="perf-section py-14 lg:py-22 px-4 sm:px-6 lg:px-8 bg-white border-b border-zincx-line">
+  <div class="max-w-7xl mx-auto">
+    <div class="reveal text-center max-w-2xl mx-auto mb-10">
+      <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-400" data-en="Service Plans" data-ar="باقات الخدمة">Service Plans</p>
+      <h2 class="font-heading font-extrabold text-[26px] sm:text-[36px] tracking-[-0.03em] text-ink mt-1.5" data-en="Simple Plans, Zero Surprises" data-ar="باقات مرنة بدون مفاجآت">Simple Plans, Zero Surprises</h2>
+      <p class="text-xs sm:text-sm text-zinc-500 mt-2" data-en="Pricing depends on the actual job required — fair, transparent, and affordable." data-ar="تُحدد التكلفة حسب العمل الفعلي المطلوب — أسعار واضحة ومناسبة.">Pricing depends on the actual job required — fair, transparent, and affordable.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="reveal bg-white border border-zinc-200 rounded-[22px] p-6 flex flex-col">
+        <p class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-zinc-400" data-en="On-Demand" data-ar="حسب الطلب">On-Demand</p>
+        <h3 class="font-heading font-extrabold text-xl text-ink mt-1.5" data-en="Single Callout" data-ar="زيارة واحدة">Single Callout</h3>
+        <p class="text-xs text-zinc-500 mt-1 pb-4 border-b border-zinc-200" data-en="Scope-based & affordable pricing" data-ar="حسب حجم العمل وبأسعار مناسبة">Scope-based & affordable pricing</p>
+        <ul class="space-y-2.5 text-xs sm:text-sm text-zinc-600 my-5 flex-1">
+          <li class="flex items-start gap-2"><svg class="w-4 h-4 text-ink shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-en="AC repair, wash & gas refill" data-ar="إصلاح وغسيل وتعبئة غاز المكيفات">AC repair, wash & gas refill</span></li>
+          <li class="flex items-start gap-2"><svg class="w-4 h-4 text-ink shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-en="Plumber, electrician & pest control" data-ar="أعمال السباكة والكهرباء ومكافحة الحشرات">Plumber, electrician & pest control</span></li>
+          <li class="flex items-start gap-2"><svg class="w-4 h-4 text-ink shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-en="No advance payment required" data-ar="لا يتطلب دفعاً مسبقاً">No advance payment required</span></li>
+        </ul>
+        <button onclick="openOrderModal('On-Demand Single Callout','زيارة صيانة واحدة')" class="btn-sheen w-full py-3 rounded-full border border-zinc-300 hover:bg-ink hover:text-white text-ink font-bold text-xs sm:text-sm transition" data-en="Book Callout" data-ar="احجز زيارة">Book Callout</button>
+      </div>
+
+      <div class="reveal bg-ink text-white border border-ink rounded-[22px] p-6 flex flex-col shadow-xl relative">
+        <span class="absolute -top-3 start-6 bg-white text-ink text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full border border-zinc-200" data-en="Recommended" data-ar="موصى به">Recommended</span>
+        <p class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-zinc-400 mt-1" data-en="Annual Contract" data-ar="عقد سنوي">Annual Contract</p>
+        <h3 class="font-heading font-extrabold text-xl mt-1.5" data-en="Full Building AMC" data-ar="عقد الصيانة السنوي">Full Building AMC</h3>
+        <p class="text-xs text-zinc-400 mt-1 pb-4 border-b border-white/15" data-en="Villas, offices & commercial buildings" data-ar="للفلل والمكاتب والمجمعات">Villas, offices & commercial buildings</p>
+        <ul class="space-y-2.5 text-xs sm:text-sm text-zinc-300 my-5 flex-1">
+          <li class="flex items-start gap-2"><svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-en="Scheduled preventive AC & MEP visits" data-ar="زيارات وقائية مجدولة للتكييف والمرافق">Scheduled preventive AC & MEP visits</span></li>
+          <li class="flex items-start gap-2"><svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-en="Priority 24/7 emergency SLA" data-ar="أولوية قصوى للطوارئ 24/7">Priority 24/7 emergency SLA</span></li>
+          <li class="flex items-start gap-2"><svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-en="Dedicated operations coordinator" data-ar="منسق عمليات مخصص للحساب">Dedicated operations coordinator</span></li>
+        </ul>
+        <button onclick="openOrderModal('Annual AMC Contract','عقد صيانة سنوي شامل')" class="btn-sheen w-full py-3 rounded-full bg-white text-ink font-bold text-xs sm:text-sm" data-en="Request AMC Proposal" data-ar="اطلب عرض العقد">Request AMC Proposal</button>
+      </div>
+
+      <div class="reveal bg-white border border-zinc-200 rounded-[22px] p-6 flex flex-col">
+        <p class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-zinc-400" data-en="Deep Care" data-ar="عناية عميقة">Deep Care</p>
+        <h3 class="font-heading font-extrabold text-xl text-ink mt-1.5" data-en="Villa Refresh Pack" data-ar="باقة تجديد الفيلا">Villa Refresh Pack</h3>
+        <p class="text-xs text-zinc-500 mt-1 pb-4 border-b border-zinc-200" data-en="Custom bundle for your property" data-ar="باقة مخصصة لعقارك">Custom bundle for your property</p>
+        <ul class="space-y-2.5 text-xs sm:text-sm text-zinc-600 my-5 flex-1">
+          <li class="flex items-start gap-2"><svg class="w-4 h-4 text-ink shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-en="Full villa / apartment sanitization" data-ar="تنظيف وتعقيم شامل للفيلا أو الشقة">Full villa / apartment sanitization</span></li>
+          <li class="flex items-start gap-2"><svg class="w-4 h-4 text-ink shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-en="Sofa, majlis & carpet wash" data-ar="غسيل الكنب والمجالس والسجاد">Sofa, majlis & carpet wash</span></li>
+          <li class="flex items-start gap-2"><svg class="w-4 h-4 text-ink shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span data-en="Optional pest control & AC wash" data-ar="إمكانية إضافة مكافحة الحشرات وغسيل المكيفات">Optional pest control & AC wash</span></li>
+        </ul>
+        <button onclick="openOrderModal('Villa Refresh Pack','باقة تجديد الفيلا')" class="btn-sheen w-full py-3 rounded-full border border-zinc-300 hover:bg-ink hover:text-white text-ink font-bold text-xs sm:text-sm transition" data-en="Request Pricing" data-ar="اطلب التسعير">Request Pricing</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RIYADH COVERAGE (ALL AREAS) -->
+<section id="coverage" class="perf-section py-14 lg:py-22 px-4 sm:px-6 lg:px-8 bg-white">
+  <div class="max-w-7xl mx-auto">
+    <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-6 items-start border border-zinc-200 rounded-[24px] p-5 sm:p-9">
+      <div class="lg:col-span-7">
+        <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-400" data-en="Service Area" data-ar="مناطق التغطية">Service Area</p>
+        <h2 class="font-heading font-extrabold text-[24px] sm:text-[32px] tracking-[-0.03em] text-ink mt-1" data-en="Riyadh District Coverage" data-ar="تغطية أحياء الرياض">Riyadh District Coverage</h2>
+        <p class="text-xs text-zinc-500 mt-1" data-en="All major and small districts across East, Central, North, West & South Riyadh." data-ar="جميع الأحياء الرئيسية والفرعية في شرق ووسط وشمال وغرب وجنوب الرياض.">All major and small districts across East, Central, North, West & South Riyadh.</p>
+        <div class="flex flex-wrap gap-2 mt-5 max-h-[300px] overflow-y-auto pr-1" id="district-selector"></div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="rounded-2xl bg-ink text-white p-5 sm:p-6 border border-zinc-800 sticky top-24">
+          <div class="flex items-center justify-between pb-3 border-b border-white/10">
+            <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-zinc-400" data-en="Active Zone" data-ar="المنطقة المختارة">Active Zone</span>
+            <span class="inline-flex items-center gap-1.5 text-[10px] font-bold text-white bg-white/10 px-2.5 py-1 rounded-full">
+              <span class="status-dot"></span>
+              <span id="cov-badge">HQ Hub</span>
+            </span>
+          </div>
+          <h3 id="cov-zone-name" class="font-heading font-extrabold text-2xl mt-3">An Naseem</h3>
+          <div class="grid grid-cols-2 gap-3 mt-4">
+            <div class="bg-white/[0.06] border border-white/10 rounded-xl p-3">
+              <p class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400" data-en="Est. ETA" data-ar="الوصول">Est. ETA</p>
+              <p id="cov-eta" class="font-mono font-bold text-lg text-white mt-0.5 tabular-nums">20–35m</p>
+            </div>
+            <div class="bg-white/[0.06] border border-white/10 rounded-xl p-3">
+              <p class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400" data-en="Availability" data-ar="التوفر">Availability</p>
+              <p class="font-mono font-bold text-lg text-white mt-0.5">24/7</p>
+            </div>
+          </div>
+          <button onclick="bookSelectedDistrict()" class="btn-sheen w-full mt-4 bg-white text-ink font-bold py-3 rounded-full text-xs sm:text-sm" data-en="Book in This District" data-ar="احجز في هذا الحي">Book in This District</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="perf-section py-14 lg:py-22 px-4 sm:px-6 lg:px-8 bg-zincx-soft border-t border-zincx-line">
+  <div class="max-w-4xl mx-auto">
+    <div class="reveal text-center mb-8">
+      <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-400" data-en="Support" data-ar="الأسئلة">Support</p>
+      <h2 class="font-heading font-extrabold text-[26px] sm:text-[34px] tracking-[-0.03em] text-ink mt-1" data-en="Frequently Asked Questions" data-ar="الأسئلة الشائعة">Frequently Asked Questions</h2>
+    </div>
+    <div class="reveal bg-white border border-zinc-200 rounded-[22px] px-5 sm:px-8 divide-y divide-zinc-200" id="faq-list"></div>
+  </div>
+</section>
+
+<!-- CONTACT & MAP -->
+<section id="contact" class="perf-section py-14 lg:py-22 px-4 sm:px-6 lg:px-8 bg-white border-t border-zincx-line">
+  <div class="max-w-7xl mx-auto space-y-6">
+    <div class="reveal bg-ink text-white rounded-[24px] p-6 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-5">
+      <div>
+        <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-zinc-400 flex items-center gap-2">
+          <span class="status-dot"></span>
+          <span data-en="Unified Number" data-ar="الرقم الموحد">Unified Number</span>
+        </p>
+        <div class="flex flex-wrap items-center gap-3 mt-2">
+          <span class="sa-flag sa-flag-lg" title="Saudi Arabia">
+            <svg viewBox="0 0 36 24" class="w-full h-full"><rect width="36" height="24" fill="#006C35"/><path d="M9 10h18M11 7.5h14M10 12.5h16" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/><path d="M10 17h15.5M23.5 15.8l2 1.2-2 1.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <a href="tel:+966502370167" class="font-mono font-bold text-2xl sm:text-4xl tracking-tight tabular-nums" dir="ltr">+966 50 237 0167</a>
+          <button onclick="copyText('+966502370167','Number copied','تم نسخ الرقم')" aria-label="Copy" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          </button>
+        </div>
+        <a href="mailto:info@altohaservices.com" class="inline-flex items-center gap-2 text-xs sm:text-sm text-zinc-300 hover:text-white mt-2 transition" dir="ltr">
+          <svg class="w-4 h-4 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span>info@altohaservices.com</span>
+        </a>
+      </div>
+      <div class="flex flex-wrap gap-2.5">
+        <a href="tel:+966502370167" class="btn-sheen bg-white text-ink font-bold px-6 py-3 rounded-full text-xs sm:text-sm flex items-center gap-2">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span data-en="Call Dispatch" data-ar="اتصل الآن">Call Dispatch</span>
+        </a>
+        <a href="https://wa.me/966502370167" target="_blank" class="btn-sheen bg-white/10 border border-white/20 text-white font-bold px-6 py-3 rounded-full text-xs sm:text-sm flex items-center gap-2">
+          <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.07c-.24.68-1.42 1.31-1.95 1.39-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07s.76-2.18 1.03-2.48c.27-.3.59-.37.79-.37s.4 0 .57.01c.18.01.43-.07.67.51.24.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.38 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.49.22.57.34.07.13.07.72-.17 1.4z"/></svg>
+          <span>WhatsApp</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="reveal lg:col-span-6 border border-zinc-200 rounded-[22px] p-5 sm:p-6">
+        <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-400 mb-4 flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-zinc-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span data-en="Direct Lines" data-ar="خطوط الحجز المباشر">Direct Lines</span>
+        </p>
+
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2 bg-zincx-surface border border-zinc-200 p-3 rounded-xl">
+            <span class="flex items-center gap-2 font-mono font-bold text-xs text-ink" dir="ltr">
+              <span class="sa-flag" title="Saudi Arabia">
+                <svg viewBox="0 0 36 24" class="w-full h-full"><rect width="36" height="24" fill="#006C35"/><path d="M9 10h18M11 7.5h14M10 12.5h16" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/><path d="M10 17h15.5M23.5 15.8l2 1.2-2 1.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span>+966 50 945 9722</span>
+            </span>
+            <a href="tel:+966509459722" class="text-[11px] font-bold px-3.5 py-1.5 rounded-full bg-ink text-white hover:opacity-90 transition flex items-center gap-1.5 shrink-0">
+              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span data-en="Call" data-ar="اتصال">Call</span>
+            </a>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 bg-zincx-surface border border-zinc-200 p-3 rounded-xl">
+            <span class="flex items-center gap-2 font-mono font-bold text-xs text-ink" dir="ltr">
+              <span class="sa-flag" title="Saudi Arabia">
+                <svg viewBox="0 0 36 24" class="w-full h-full"><rect width="36" height="24" fill="#006C35"/><path d="M9 10h18M11 7.5h14M10 12.5h16" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/><path d="M10 17h15.5M23.5 15.8l2 1.2-2 1.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span>+966 50 237 0167</span>
+            </span>
+            <a href="tel:+966502370167" class="text-[11px] font-bold px-3.5 py-1.5 rounded-full bg-ink text-white hover:opacity-90 transition flex items-center gap-1.5 shrink-0">
+              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span data-en="Call" data-ar="اتصال">Call</span>
+            </a>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 bg-zincx-surface border border-zinc-200 p-3 rounded-xl">
+            <span class="flex items-center gap-2 font-mono font-bold text-xs text-ink" dir="ltr">
+              <span class="sa-flag" title="Saudi Arabia">
+                <svg viewBox="0 0 36 24" class="w-full h-full"><rect width="36" height="24" fill="#006C35"/><path d="M9 10h18M11 7.5h14M10 12.5h16" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/><path d="M10 17h15.5M23.5 15.8l2 1.2-2 1.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span>+966 55 152 9747</span>
+            </span>
+            <a href="tel:+966551529747" class="text-[11px] font-bold px-3.5 py-1.5 rounded-full bg-ink text-white hover:opacity-90 transition flex items-center gap-1.5 shrink-0">
+              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span data-en="Call" data-ar="اتصال">Call</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="border-t border-zinc-200 mt-5 pt-5 space-y-3.5">
+          <div>
+            <p class="text-xs font-medium text-zinc-500 mb-2" data-en="For business inquiry" data-ar="للاستفسارات التجارية">For business inquiry</p>
+            <a href="mailto:info@altohaservices.com" class="flex items-center justify-between gap-2 bg-zincx-surface hover:bg-zinc-100 border border-zinc-200 hover:border-ink p-3 rounded-xl transition">
+              <span class="flex items-center gap-2.5 font-heading font-bold text-sm text-ink truncate min-w-0" dir="ltr">
+                <span class="w-7 h-7 rounded-lg bg-ink text-white flex items-center justify-center shrink-0">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </span>
+                <span class="truncate">info@altohaservices.com</span>
+              </span>
+              <svg class="w-4 h-4 text-zinc-400 shrink-0 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+
+          <div>
+            <p class="text-xs font-medium text-zinc-500 mb-2" data-en="For Support" data-ar="للدعم الفني">For Support</p>
+            <a href="mailto:altohaservices@gmail.com" class="flex items-center justify-between gap-2 bg-zincx-surface hover:bg-zinc-100 border border-zinc-200 hover:border-ink p-3 rounded-xl transition">
+              <span class="flex items-center gap-2.5 font-heading font-bold text-sm text-ink truncate min-w-0" dir="ltr">
+                <span class="w-7 h-7 rounded-lg bg-ink text-white flex items-center justify-center shrink-0">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </span>
+                <span class="truncate">altohaservices@gmail.com</span>
+              </span>
+              <svg class="w-4 h-4 text-zinc-400 shrink-0 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="border-t border-zinc-200 mt-5 pt-5">
+          <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-400 mb-3" data-en="Follow Us" data-ar="تابعنا">Follow Us</p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="bg-zincx-surface hover:bg-ink hover:text-white hover:border-ink border border-zinc-200 text-ink rounded-xl px-3 py-2.5 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+              <span>Instagram</span>
+            </a>
+            <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="bg-zincx-surface hover:bg-ink hover:text-white hover:border-ink border border-zinc-200 text-ink rounded-xl px-3 py-2.5 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+              <span>TikTok</span>
+            </a>
+            <a href="https://www.snapchat.com/" target="_blank" rel="noopener noreferrer" aria-label="Snapchat" class="bg-zincx-surface hover:bg-ink hover:text-white hover:border-ink border border-zinc-200 text-ink rounded-xl px-3 py-2.5 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c-2.6 0-4.9 1.7-5.5 4.3-.2.8-.2 2.1-.1 3-.4.2-1.1.3-1.4.2-.5-.2-.9-.1-1.1.2-.2.4 0 .9.5 1.1.6.3 1.4.5 1.8.8-.3.9-1.2 2.3-2.5 2.9-.5.2-.7.6-.5 1 .2.4.7.5 1.4.7.2.1.4.4.5.7.1.3.4.5.8.4.5-.1 1-.2 1.5 0 .7.2 1.3.9 2.3 1.3.8.3 1.6.4 2.3.4s1.5-.1 2.3-.4c1-.4 1.6-1.1 2.3-1.3.5-.2 1-.1 1.5 0 .4.1.7-.1.8-.4.1-.3.3-.6.5-.7.7-.2 1.2-.3 1.4-.7.2-.4 0-.8-.5-1-1.3-.6-2.2-2-2.5-2.9.4-.3 1.2-.5 1.8-.8.5-.2.7-.7.5-1.1-.2-.3-.6-.4-1.1-.2-.3.1-1 0-1.4-.2.1-.9.1-2.2-.1-3-.6-2.6-2.9-4.3-5.5-4.3z"/></svg>
+              <span>Snapchat</span>
+            </a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="bg-zincx-surface hover:bg-ink hover:text-white hover:border-ink border border-zinc-200 text-ink rounded-xl px-3 py-2.5 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              <span>Facebook</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal lg:col-span-6 relative rounded-[22px] overflow-hidden border border-zinc-200 bg-zinc-100 min-h-[280px] lg:min-h-full">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14504.348887718146!2d46.7333333!3d24.6666667!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e2f0f0f0f0f0f0f%3A0x0!2zMjTCsDQwJzAwLjAiTiA0NsKwNDQnMDAuMCJF!5e0!3m2!1sen!2ssa!4v1620000000000!5m2!1sen!2ssa" class="absolute inset-0 w-full h-full" style="border:0" loading="lazy" title="AL-TOHA Location Map"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-ink text-white px-4 sm:px-6 lg:px-8 py-10 border-t border-zinc-800">
+  <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-5 text-center md:text-start">
+    <div class="flex flex-col md:flex-row items-center gap-3">
+      <img src="https://files.catbox.moe/r3h6d2.jpg" alt="AL-TOHA" class="w-11 h-11 rounded-full border border-white/25 object-cover">
+      <div>
+        <p class="font-heading font-extrabold text-sm tracking-tight" data-en="AL-TOHA SERVICE COMPANY" data-ar="شركة أل توها للخدمات">AL-TOHA SERVICE COMPANY</p>
+        <p class="text-xs text-zinc-400" data-en="An Naseem, Riyadh • 24/7 Service" data-ar="النسيم، الرياض • خدمة 24/7">An Naseem, Riyadh • 24/7 Service</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <a href="mailto:info@altohaservices.com" aria-label="Business Inquiry Email" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white hover:text-ink text-zinc-200 flex items-center justify-center transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      </a>
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white hover:text-ink text-zinc-200 flex items-center justify-center transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+      </a>
+      <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white hover:text-ink text-zinc-200 flex items-center justify-center transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+      </a>
+      <a href="https://www.snapchat.com/" target="_blank" rel="noopener noreferrer" aria-label="Snapchat" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white hover:text-ink text-zinc-200 flex items-center justify-center transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c-2.6 0-4.9 1.7-5.5 4.3-.2.8-.2 2.1-.1 3-.4.2-1.1.3-1.4.2-.5-.2-.9-.1-1.1.2-.2.4 0 .9.5 1.1.6.3 1.4.5 1.8.8-.3.9-1.2 2.3-2.5 2.9-.5.2-.7.6-.5 1 .2.4.7.5 1.4.7.2.1.4.4.5.7.1.3.4.5.8.4.5-.1 1-.2 1.5 0 .7.2 1.3.9 2.3 1.3.8.3 1.6.4 2.3.4s1.5-.1 2.3-.4c1-.4 1.6-1.1 2.3-1.3.5-.2 1-.1 1.5 0 .4.1.7-.1.8-.4.1-.3.3-.6.5-.7.7-.2 1.2-.3 1.4-.7.2-.4 0-.8-.5-1-1.3-.6-2.2-2-2.5-2.9.4-.3 1.2-.5 1.8-.8.5-.2.7-.7.5-1.1-.2-.3-.6-.4-1.1-.2-.3.1-1 0-1.4-.2.1-.9.1-2.2-.1-3-.6-2.6-2.9-4.3-5.5-4.3z"/></svg>
+      </a>
+      <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white hover:text-ink text-zinc-200 flex items-center justify-center transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      </a>
+    </div>
+
+    <p class="text-[11px] text-zinc-500" data-en="© 2026 AL-TOHA Service Company, Riyadh." data-ar="© 2026 شركة أل توها للخدمات، الرياض.">© 2026 AL-TOHA Service Company, Riyadh.</p>
+  </div>
+</footer>
+
+<!-- MOBILE STICKY BOTTOM DOCK -->
+<div class="lg:hidden fixed bottom-0 start-0 w-full p-2.5 z-50 bg-white border-t border-zinc-200 shadow-[0_-4px_20px_rgba(9,9,11,0.06)]">
+  <div class="flex items-center gap-2 max-w-lg mx-auto">
+    <a href="tel:+966502370167" aria-label="Call" class="w-12 h-12 rounded-2xl bg-zinc-100 border border-zinc-200 text-ink flex items-center justify-center shrink-0">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    </a>
+    <a href="https://wa.me/966502370167" target="_blank" aria-label="WhatsApp" class="w-12 h-12 rounded-2xl bg-zinc-100 border border-zinc-200 text-ink flex items-center justify-center shrink-0">
+      <svg class="w-5 h-5 text-emerald-600" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.07c-.24.68-1.42 1.31-1.95 1.39-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07s.76-2.18 1.03-2.48c.27-.3.59-.37.79-.37s.4 0 .57.01c.18.01.43-.07.67.51.24.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.38 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.49.22.57.34.07.13.07.72-.17 1.4z"/></svg>
+    </a>
+    <button onclick="openOrderModal('General Service','خدمة عامة')" class="btn-sheen flex-1 h-12 rounded-2xl bg-ink text-white font-bold text-sm flex items-center justify-center gap-2">
+      <span data-en="Book Service" data-ar="احجز خدمة">Book Service</span>
+      <svg class="w-4 h-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- BOOKING MODAL -->
+<div id="order-modal" class="modal-overlay">
+  <div class="bg-white w-full max-w-md p-5 sm:p-6 relative modal-content border border-zinc-200 shadow-2xl">
+    <div class="w-10 h-1 bg-zinc-200 rounded-full mx-auto mb-3 sm:hidden"></div>
+    <div class="flex items-start justify-between gap-3 pb-4 border-b border-zinc-200">
+      <div>
+        <h3 class="font-heading font-extrabold text-xl text-ink" data-en="Book Appointment" data-ar="احجز موعداً">Book Appointment</h3>
+        <p class="text-xs text-zinc-500 mt-0.5" data-en="Affordable, job-based amount confirmed before work starts" data-ar="يتم تأكيد التكلفة المناسبة حسب حجم العمل قبل البدء">Affordable, job-based amount confirmed before work starts</p>
+      </div>
+      <button onclick="closeOrderModal()" aria-label="Close" class="w-8 h-8 rounded-full bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center">
+        <svg class="w-4 h-4 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="mt-4 mb-3 bg-zincx-soft border border-zinc-200 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+      <span class="text-[10px] font-bold text-zinc-400 uppercase tracking-wider shrink-0" data-en="Service" data-ar="الخدمة">Service</span>
+      <span id="modal-service-name" class="text-xs font-bold text-ink text-end truncate">-</span>
+    </div>
+
+    <form onsubmit="processOrder(event)" class="space-y-3 mt-4">
+      <div class="relative">
+        <svg class="w-4 h-4 text-zinc-400 absolute top-1/2 -translate-y-1/2 start-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <input id="order-name" required placeholder="Your Full Name" data-placeholder-en="Your Full Name" data-placeholder-ar="اسمك الكامل" class="bw-field w-full ps-10 pe-3.5 py-3 rounded-xl text-sm font-medium">
+      </div>
+      <div class="relative">
+        <span class="sa-flag absolute top-1/2 -translate-y-1/2 start-3.5 pointer-events-none" title="Saudi Arabia">
+          <svg viewBox="0 0 36 24" class="w-full h-full"><rect width="36" height="24" fill="#006C35"/><path d="M9 10h18M11 7.5h14M10 12.5h16" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/><path d="M10 17h15.5M23.5 15.8l2 1.2-2 1.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <input id="order-phone" required type="tel" placeholder="+966 5X XXX XXXX" data-placeholder-en="+966 5X XXX XXXX" data-placeholder-ar="رقم التواصل (05XXXXXXXX)" class="bw-field w-full ps-11 pe-3.5 py-3 rounded-xl text-sm font-mono font-semibold" dir="ltr">
+      </div>
+
+      <!-- Riyadh Area Selection + Street Input -->
+      <div class="space-y-2">
+        <div class="relative">
+          <svg class="w-4 h-4 text-zinc-400 absolute top-1/2 -translate-y-1/2 start-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <select id="order-district-select" onchange="onModalDistrictSelect()" class="bw-field w-full ps-10 pe-3.5 py-2.5 rounded-xl text-xs font-semibold cursor-pointer">
+            <!-- Populated dynamically with all Riyadh areas -->
+          </select>
+        </div>
+        <div class="relative">
+          <input id="order-address" required placeholder="District / Street / Building, Riyadh" data-placeholder-en="District / Street / Building, Riyadh" data-placeholder-ar="الحي / الشارع / المبنى، الرياض" class="bw-field w-full px-3.5 py-3 rounded-xl text-sm font-medium">
+        </div>
+      </div>
+
+      <!-- Priority Toggle -->
+      <input type="hidden" id="order-type" value="Standard">
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button type="button" id="pill-standard" onclick="selectServiceType('Standard')" class="qd-tile active rounded-xl px-3 py-2.5 text-xs font-bold" data-en="Standard" data-ar="عادي">Standard</button>
+        <button type="button" id="pill-emergency" onclick="selectServiceType('Emergency')" class="qd-tile rounded-xl px-3 py-2.5 text-xs font-bold" data-en="Emergency (ASAP)" data-ar="طوارئ (فوري)">Emergency (ASAP)</button>
+      </div>
+
+      <!-- Preferred Date & Time Slot -->
+      <div class="bg-zincx-soft border border-zinc-200 rounded-2xl p-3 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-bold text-ink flex items-center gap-1.5" data-en="Preferred Date & Time" data-ar="التاريخ والوقت المفضل">Preferred Date & Time</span>
+          <span id="slot-summary-badge" class="font-mono text-[10px] font-semibold text-zinc-500">-</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-1.5">
+          <button type="button" id="date-chip-0" onclick="pickDateOffset(0)" class="qd-tile active rounded-lg py-1.5 px-2 text-[11px] font-bold" data-en="Today" data-ar="اليوم">Today</button>
+          <button type="button" id="date-chip-1" onclick="pickDateOffset(1)" class="qd-tile rounded-lg py-1.5 px-2 text-[11px] font-bold" data-en="Tomorrow" data-ar="غداً">Tomorrow</button>
+          <button type="button" id="date-chip-2" onclick="pickDateOffset(2)" class="qd-tile rounded-lg py-1.5 px-2 text-[11px] font-bold" data-en="In 2 Days" data-ar="بعد يومين">In 2 Days</button>
+        </div>
+
+        <input id="order-date" type="date" required onchange="onManualDateChange()" class="bw-field w-full px-3 py-2 rounded-xl text-xs font-mono font-semibold">
+
+        <!-- Standard Time Slots -->
+        <div id="standard-time-wrap" class="space-y-1.5">
+          <p class="text-[11px] font-bold text-zinc-600" data-en="Select Standard Time" data-ar="اختر الوقت القياسي">Select Standard Time</p>
+          <div class="grid grid-cols-2 gap-1.5" id="time-slot-grid">
+            <button type="button" data-slot="5 - 7 AM" onclick="selectTimeSlot(this)" class="qd-tile active rounded-lg py-2 px-2 text-[11px] font-bold">5 - 7 AM</button>
+            <button type="button" data-slot="8 - 10 AM" onclick="selectTimeSlot(this)" class="qd-tile rounded-lg py-2 px-2 text-[11px] font-bold">8 - 10 AM</button>
+            <button type="button" data-slot="11 - 1 PM" onclick="selectTimeSlot(this)" class="qd-tile rounded-lg py-2 px-2 text-[11px] font-bold">11 - 1 PM</button>
+            <button type="button" data-slot="2 - 4 PM" onclick="selectTimeSlot(this)" class="qd-tile rounded-lg py-2 px-2 text-[11px] font-bold">2 - 4 PM</button>
+          </div>
+        </div>
+
+        <!-- Emergency ASAP Box -->
+        <div id="emergency-asap-wrap" class="hidden rounded-xl bg-ink text-white p-3 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="status-dot"></span>
+            <span class="text-xs font-bold" data-en="Emergency Time: ASAP" data-ar="وقت الطوارئ: فوري (ASAP)">Emergency Time: ASAP</span>
+          </div>
+          <span class="font-mono text-[10px] bg-white/15 px-2 py-0.5 rounded-full">ASAP</span>
+        </div>
+
+        <input type="hidden" id="order-time" value="5 - 7 AM">
+      </div>
+
+      <button type="submit" class="btn-sheen w-full bg-ink text-white font-bold py-3.5 rounded-full text-sm mt-2" data-en="Confirm Order" data-ar="تأكيد الطلب">Confirm Order</button>
+    </form>
+  </div>
+</div>
+
+<!-- CONFIRMED TICKET MODAL -->
+<div id="confirmed-modal" class="modal-overlay">
+  <div class="bg-zincx-soft w-full max-w-sm p-5 sm:p-6 relative modal-content border border-zinc-200 shadow-2xl">
+    <button onclick="closeConfirmedModal()" aria-label="Close" class="absolute top-4 end-4 w-8 h-8 rounded-full bg-white border border-zinc-200 flex items-center justify-center">
+      <svg class="w-4 h-4 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+    <div class="text-center pt-1 pb-4">
+      <div class="w-12 h-12 rounded-2xl bg-ink text-white mx-auto flex items-center justify-center">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h3 class="font-heading font-extrabold text-xl text-ink mt-3" data-en="Booking Confirmed" data-ar="تم تأكيد الحجز">Booking Confirmed</h3>
+    </div>
+
+    <div class="bg-white border border-zinc-200 rounded-2xl p-4">
+      <div class="flex items-center justify-between pb-3">
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-wider text-zinc-400" data-en="Order ID" data-ar="رقم الطلب">Order ID</p>
+          <p id="confirmed-order-id" class="font-mono font-bold text-base text-ink tabular-nums" dir="ltr">#ALTOHA-000000</p>
+        </div>
+        <button onclick="copyText(document.getElementById('confirmed-order-id').textContent,'Order ID copied','تم نسخ رقم الطلب')" class="px-3 py-1.5 rounded-full bg-zinc-100 text-ink text-[11px] font-bold" data-en="Copy" data-ar="نسخ">Copy</button>
+      </div>
+      <div class="ticket-cut py-3.5 space-y-2 text-xs">
+        <div class="flex justify-between gap-2"><span class="text-zinc-400" data-en="Service" data-ar="الخدمة">Service</span><span id="confirmed-service-name" class="font-bold text-ink text-end">-</span></div>
+        <div class="flex justify-between gap-2"><span class="text-zinc-400" data-en="Priority" data-ar="النوع">Priority</span><span id="confirmed-order-type" class="font-bold text-ink">Standard</span></div>
+        <div class="flex justify-between gap-2"><span class="text-zinc-400" data-en="Schedule" data-ar="الموعد">Schedule</span><span id="confirmed-order-schedule" class="font-mono font-bold text-ink text-end" dir="ltr">-</span></div>
+      </div>
+    </div>
+
+    <a id="whatsapp-ticket-btn" href="https://wa.me/966502370167" target="_blank" class="btn-sheen mt-4 w-full bg-ink text-white font-bold text-xs sm:text-sm py-3 rounded-full flex items-center justify-center gap-2" data-en="Send via WhatsApp" data-ar="إرسال عبر واتساب">Send via WhatsApp</a>
+    <button onclick="closeConfirmedModal()" class="w-full mt-2 py-2.5 rounded-full bg-zinc-200 font-bold text-xs text-ink" data-en="Done" data-ar="تم">Done</button>
+  </div>
+</div>
+
+<!-- HISTORY MODAL -->
+<div id="history-modal" class="modal-overlay">
+  <div class="bg-white w-full max-w-md p-5 sm:p-6 relative shadow-2xl modal-content border border-zinc-200">
+    <div class="flex items-center justify-between border-b border-zinc-200 pb-4 mb-4">
+      <h3 class="font-heading font-extrabold text-lg text-ink" data-en="Order History" data-ar="سجل الطلبات">Order History</h3>
+      <div class="flex items-center gap-2">
+        <button onclick="clearHistory()" id="clear-history-btn" class="hidden text-[11px] font-bold text-zinc-500 px-2.5 py-1 rounded-full border border-zinc-200" data-en="Clear" data-ar="مسح">Clear</button>
+        <button onclick="closeHistoryModal()" aria-label="Close" class="w-8 h-8 rounded-full bg-zinc-100 flex items-center justify-center">
+          <svg class="w-4 h-4 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <input id="history-search" type="text" oninput="renderHistoryList()" placeholder="Search Order ID or address..." class="bw-field w-full px-3.5 py-2.5 rounded-xl text-xs font-medium mb-3">
+    <div id="history-list" class="space-y-3 max-h-[54vh] overflow-y-auto no-scrollbar pb-2"></div>
+  </div>
+</div>
+
+<script>
+let maxScrollCache = 1;
+let scrollTick = false;
+function recalcMaxScroll() {
+  maxScrollCache = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+}
+window.addEventListener('resize', () => {
+  recalcMaxScroll();
+  syncAllThumbs();
+  layoutServiceCarousel(true);
+}, { passive: true });
+window.addEventListener('load', () => {
+  recalcMaxScroll();
+  syncAllThumbs();
+  layoutServiceCarousel(true);
+});
+window.addEventListener('scroll', () => {
+  if (!scrollTick) {
+    scrollTick = true;
+    requestAnimationFrame(() => {
+      const y = window.scrollY || 0;
+      const bar = document.getElementById('scroll-progress');
+      const header = document.getElementById('main-header');
+      if (bar) bar.style.transform = `scaleX(${Math.min(1, y / maxScrollCache)})`;
+      if (header) header.classList.toggle('is-scrolled', y > 24);
+      scrollTick = false;
+    });
+  }
+}, { passive: true });
+
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      en.target.classList.add('is-visible');
+      revealObserver.unobserve(en.target);
+    }
+  });
+}, { threshold: 0.05 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+let currentLang = 'en';
+let currentServiceEn = 'General Service';
+let currentServiceAr = 'خدمة عامة';
+let quickServiceEn = 'Air Conditioner';
+let quickServiceAr = 'المكيفات والتبريد';
+let quickPriority = 'Standard';
+let estService = 'ac';
+let estTier = 'standard';
+
+let svcFilter = 'all';
+let svcOriginalCards = [];
+let svcClones = [];
+let svcIndex = 0;
+let svcPerView = 0;
+let svcStepPx = 0;
+let svcHoverPaused = false;
+let svcTouchPaused = false;
+let svcInView = true;
+let svcPaused = false;
+let svcWrapTimer = null;
+let svcTouchStartX = 0;
+let svcTouchStartY = 0;
+let svcTouchDeltaX = 0;
+let svcHorizontalLock = null;
+const svcReducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+function getSvcPerView() {
+  if (window.innerWidth >= 1024) return 3;
+  if (window.innerWidth >= 768) return 2;
+  return 1;
+}
+function getAllSvcCards() { return [...svcOriginalCards, ...svcClones]; }
+
+function updateSvcIdleStates() {
+  const all = getAllSvcCards();
+  if (svcFilter !== 'all') { all.forEach(c => c.classList.remove('svc-is-off')); return; }
+  all.forEach((card, i) => {
+    const visible = i >= svcIndex && i < svcIndex + svcPerView;
+    card.classList.toggle('svc-is-off', !visible);
+  });
+}
+
+function applySvcTransform(instant = false, extraDragPx = 0) {
+  const track = document.getElementById('svc-carousel-track');
+  if (!track) return;
+  track.classList.toggle('is-instant', instant);
+  const dirSign = document.documentElement.dir === 'rtl' ? 1 : -1;
+  track.style.transform = `translate3d(${dirSign * svcIndex * svcStepPx + extraDragPx}px, 0, 0)`;
+  if (instant) void track.offsetWidth;
+}
+
+function updateSvcDots(restartAnim = true) {
+  const dotsWrap = document.getElementById('svc-carousel-dots');
+  if (!dotsWrap || !svcOriginalCards.length) return;
+  const total = svcOriginalCards.length;
+  const activeIdx = ((svcIndex % total) + total) % total;
+  dotsWrap.querySelectorAll('.svc-dot').forEach((dot, i) => {
+    const isAct = i === activeIdx;
+    dot.classList.toggle('active', isAct);
+    dot.setAttribute('aria-current', isAct ? 'true' : 'false');
+    if (isAct && restartAnim) {
+      const fill = dot.querySelector('.svc-dot-fill');
+      if (fill) { fill.style.animation = 'none'; void fill.offsetWidth; fill.style.animation = ''; }
+    }
+  });
+}
+
+function syncSvcPaused() {
+  const modalOpen = !!document.querySelector('.modal-overlay.show');
+  svcPaused = svcHoverPaused || svcTouchPaused || modalOpen || document.hidden || !svcInView || svcFilter !== 'all' || svcReducedMotion;
+  const dotsWrap = document.getElementById('svc-carousel-dots');
+  if (dotsWrap) dotsWrap.classList.toggle('is-paused', svcPaused);
+}
+
+function layoutServiceCarousel(snapInstant = true) {
+  const viewport = document.getElementById('svc-carousel-viewport');
+  const track = document.getElementById('svc-carousel-track');
+  const dotsWrap = document.getElementById('svc-carousel-dots');
+  if (!viewport || !track || !svcOriginalCards.length) return;
+
+  if (svcFilter !== 'all') {
+    clearTimeout(svcWrapTimer);
+    if (dotsWrap) dotsWrap.classList.add('hidden');
+    svcClones.forEach(c => c.remove()); svcClones = []; svcPerView = 0;
+    track.classList.add('is-instant', 'is-filtered'); track.style.transform = 'none';
+    svcOriginalCards.forEach(card => {
+      const match = card.dataset.category === svcFilter;
+      card.style.flex = ''; card.style.width = '';
+      card.classList.remove('svc-is-off');
+      card.classList.toggle('is-filtered-out', !match);
+      if (match) { card.classList.remove('svc-card-pop'); void card.offsetWidth; card.classList.add('svc-card-pop'); }
+      else { card.classList.remove('svc-card-pop'); }
+    });
+    syncSvcPaused();
+    return;
+  }
+
+  track.classList.remove('is-filtered');
+  if (dotsWrap) dotsWrap.classList.remove('hidden');
+
+  const newPerView = getSvcPerView();
+  if (newPerView !== svcPerView || svcClones.length !== newPerView) {
+    svcClones.forEach(c => c.remove()); svcClones = []; svcPerView = newPerView;
+    for (let i = 0; i < svcPerView; i++) {
+      const clone = svcOriginalCards[i].cloneNode(true);
+      clone.dataset.clone = 'true'; clone.setAttribute('aria-hidden', 'true');
+      clone.classList.remove('is-filtered-out', 'svc-card-pop', 'svc-is-off');
+      clone.querySelectorAll('button, a').forEach(el => el.setAttribute('tabindex', '-1'));
+      track.appendChild(clone); svcClones.push(clone);
+    }
+  }
+
+  const gap = window.innerWidth < 640 ? 14 : 24;
+  track.style.gap = `${gap}px`;
+  const vpWidth = viewport.getBoundingClientRect().width;
+  if (vpWidth <= 0) return;
+  const slideWidth = Math.max(220, (vpWidth - gap * (svcPerView - 1)) / svcPerView);
+  svcStepPx = slideWidth + gap;
+
+  svcOriginalCards.forEach(c => { c.classList.remove('is-filtered-out', 'svc-card-pop'); c.style.flex = `0 0 ${slideWidth}px`; c.style.width = `${slideWidth}px`; });
+  svcClones.forEach(c => { c.style.flex = `0 0 ${slideWidth}px`; c.style.width = `${slideWidth}px`; });
+
+  if (svcIndex >= svcOriginalCards.length) svcIndex = 0;
+  applySvcTransform(snapInstant);
+  updateSvcIdleStates();
+  if (snapInstant) { void track.offsetWidth; track.classList.remove('is-instant'); }
+  updateSvcDots(true);
+  syncSvcPaused();
+}
+
+function svcGoTo(targetIndex) {
+  const track = document.getElementById('svc-carousel-track');
+  if (!track || svcFilter !== 'all') return;
+  const total = svcOriginalCards.length;
+  if (!total) return;
+  clearTimeout(svcWrapTimer);
+
+  if (targetIndex < 0) {
+    track.classList.add('is-instant'); svcIndex = total; applySvcTransform(true); updateSvcIdleStates();
+    void track.offsetWidth; track.classList.remove('is-instant');
+    svcIndex = total - 1; applySvcTransform(false); updateSvcIdleStates(); updateSvcDots(true);
+    return;
+  }
+
+  svcIndex = targetIndex;
+  applySvcTransform(false); updateSvcIdleStates(); updateSvcDots(true);
+
+  if (svcIndex >= total) {
+    const finishWrap = () => {
+      clearTimeout(svcWrapTimer);
+      track.removeEventListener('transitionend', onEnd);
+      if (svcFilter !== 'all' || svcIndex < total) return;
+      track.classList.add('is-instant'); svcIndex = svcIndex % total; applySvcTransform(true); updateSvcIdleStates();
+      void track.offsetWidth; track.classList.remove('is-instant');
+    };
+    const onEnd = (ev) => { if (ev.target === track && ev.propertyName === 'transform') finishWrap(); };
+    track.addEventListener('transitionend', onEnd);
+    svcWrapTimer = setTimeout(finishWrap, 560);
+  }
+}
+
+function svcStep(delta) { svcGoTo(svcIndex + delta); }
+
+function initServiceCarousel() {
+  const viewport = document.getElementById('svc-carousel-viewport');
+  const track = document.getElementById('svc-carousel-track');
+  const dotsWrap = document.getElementById('svc-carousel-dots');
+  const section = document.getElementById('services');
+  if (!viewport || !track || !dotsWrap) return;
+
+  svcOriginalCards = Array.from(track.querySelectorAll('article.svc-card'));
+  dotsWrap.innerHTML = svcOriginalCards.map((_, i) =>
+    `<button type="button" class="svc-dot${i === 0 ? ' active' : ''}" onclick="svcGoTo(${i})" aria-label="Slide ${i + 1}"><span class="svc-dot-fill"></span></button>`
+  ).join('');
+
+  dotsWrap.addEventListener('animationend', (e) => {
+    if (!e.target.classList.contains('svc-dot-fill')) return;
+    if (svcPaused || svcFilter !== 'all' || svcReducedMotion || !svcInView) return;
+    svcStep(1);
+  });
+
+  viewport.addEventListener('mouseenter', () => { svcHoverPaused = true; syncSvcPaused(); });
+  viewport.addEventListener('mouseleave', () => { svcHoverPaused = false; syncSvcPaused(); });
+
+  viewport.addEventListener('touchstart', (e) => {
+    if (svcFilter !== 'all' || e.touches.length !== 1) return;
+    svcTouchStartX = e.touches[0].clientX; svcTouchStartY = e.touches[0].clientY;
+    svcTouchDeltaX = 0; svcHorizontalLock = null; svcTouchPaused = true; syncSvcPaused();
+  }, { passive: true });
+
+  viewport.addEventListener('touchmove', (e) => {
+    if (svcFilter !== 'all' || e.touches.length !== 1) return;
+    const dx = e.touches[0].clientX - svcTouchStartX;
+    const dy = e.touches[0].clientY - svcTouchStartY;
+    if (svcHorizontalLock === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+      svcHorizontalLock = Math.abs(dx) > Math.abs(dy);
+    }
+    if (svcHorizontalLock === true) { e.preventDefault(); svcTouchDeltaX = dx; applySvcTransform(true, dx); }
+  }, { passive: false });
+
+  const endTouch = () => {
+    const wasSwipe = svcHorizontalLock === true; const dx = svcTouchDeltaX;
+    svcHorizontalLock = null; svcTouchDeltaX = 0; svcTouchPaused = false;
+    if (wasSwipe && svcFilter === 'all') {
+      const isRtl = document.documentElement.dir === 'rtl';
+      if (Math.abs(dx) > 48) { svcStep((isRtl ? dx > 0 : dx < 0) ? 1 : -1); }
+      else { applySvcTransform(false); }
+    }
+    syncSvcPaused();
+  };
+  viewport.addEventListener('touchend', endTouch, { passive: true });
+  viewport.addEventListener('touchcancel', endTouch, { passive: true });
+
+  if (section && 'IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => {
+      entries.forEach(en => { svcInView = en.isIntersecting; syncSvcPaused(); });
+    }, { threshold: 0.08 }).observe(section);
+  }
+  document.addEventListener('visibilitychange', syncSvcPaused);
+  layoutServiceCarousel(true);
+}
+
+const EST_CONFIG = {
+  ac: {
+    nameEn: 'Air Conditioner', nameAr: 'المكيفات والتبريد', code: 'AC',
+    labelEn: 'Number of AC Units', labelAr: 'عدد المكيفات', unitEn: 'Units', unitAr: 'مكيف',
+    baseMin: 40, perUnit: 25, crewAt: [4, 8],
+    itemsEn: ['Coil, filter & drain check', 'Cooling pressure test', 'Clean area handover'],
+    itemsAr: ['فحص الفلاتر وخط التصريف', 'اختبار ضغط التبريد', 'تنظيف الموقع بعد الانتهاء']
+  },
+  cleaning: {
+    nameEn: 'Deep Cleaning', nameAr: 'تنظيف عميق', code: 'CLN',
+    labelEn: 'Rooms / Areas to Clean', labelAr: 'عدد الغرف', unitEn: 'Areas', unitAr: 'غرف',
+    baseMin: 60, perUnit: 35, crewAt: [3, 6],
+    itemsEn: ['Eco-safe sanitization', 'Floor & bath detailing', 'Quality checklist handover'],
+    itemsAr: ['مواد تعقيم آمنة', 'عناية شاملة بالأرضيات', 'فحص وتسليم الجودة']
+  },
+  plumber: {
+    nameEn: 'Plumber', nameAr: 'خدمات السباكة', code: 'PLB',
+    labelEn: 'Pipes / Points to Fix', labelAr: 'عدد النقاط', unitEn: 'Points', unitAr: 'نقاط',
+    baseMin: 45, perUnit: 20, crewAt: [5, 9],
+    itemsEn: ['Leak detection & check', 'Valve & pipe diagnostics', 'Clean finish handover'],
+    itemsAr: ['كشف التسربات والفحص', 'تشخيص الأنابيب والصمامات', 'تسليم نظيف بدون فوضى']
+  },
+  electrician: {
+    nameEn: 'Electrician', nameAr: 'خدمات الكهرباء', code: 'ELC',
+    labelEn: 'Circuits / Points', labelAr: 'عدد النقاط', unitEn: 'Points', unitAr: 'نقاط',
+    baseMin: 45, perUnit: 20, crewAt: [5, 9],
+    itemsEn: ['Safety diagnostics', 'Breaker & fault check', 'Transparent confirmation'],
+    itemsAr: ['فحص سلامة معتمد', 'فحص القواطع والأعطال', 'تأكيد الإصلاح بشفافية']
+  },
+  pest: {
+    nameEn: 'Pest Control Service', nameAr: 'خدمة مكافحة الحشرات', code: 'PST',
+    labelEn: 'Rooms / Areas to Treat', labelAr: 'عدد الغرف', unitEn: 'Rooms', unitAr: 'غرف',
+    baseMin: 50, perUnit: 20, crewAt: [3, 6],
+    itemsEn: ['Odorless targeted spraying', 'Entry & crack sealing check', 'Safe reentry guidance'],
+    itemsAr: ['رش موجه بدون رائحة', 'فحص الشقوق والمنافذ', 'إرشادات الأمان بعد الرش']
+  }
+};
+
+/* All Riyadh Districts (Major & Small Areas) */
+const RIYADH_DISTRICTS = [
+  // East Riyadh
+  { id: 'naseem-sharqi', en: 'Al Naseem Al Sharqi', ar: 'النسيم الشرقي', eta: '20–30m', badgeEn: 'HQ Hub', badgeAr: 'المقر الرئيسي', zone: 'East Riyadh (شرق الرياض)' },
+  { id: 'naseem-gharbi', en: 'Al Naseem Al Gharbi', ar: 'النسيم الغربي', eta: '20–30m', badgeEn: 'East Zone', badgeAr: 'شرق الرياض', zone: 'East Riyadh (شرق الرياض)' },
+  { id: 'rawdah', en: 'Al Rawdah', ar: 'الروضة', eta: '25–40m', badgeEn: 'East Zone', badgeAr: 'شرق الرياض', zone: 'East Riyadh (شرق الرياض)' },
+  { id: 'nazim', en: 'Al Nazim', ar: 'النظيم', eta: '30–45m', badgeEn: 'East Zone', badgeAr: 'شرق الرياض', zone: 'East Riyadh (شرق الرياض)' },
+  { id: 'janadriyah', en: 'Al Janadriyah', ar: 'الجنادرية', eta: '35–50m', badgeEn: 'East Zone', badgeAr: 'شرق الرياض', zone: 'East Riyadh (شرق الرياض)' },
+  { id: 'yarmuk', en: 'Al Yarmuk', ar: 'اليرموك', eta: '30–45m', badgeEn: 'East Zone', badgeAr: 'شرق الرياض', zone: 'East Riyadh (شرق الرياض)' },
+  { id: 'khaleej', en: 'Al Khaleej', ar: 'الخليج', eta: '25–40m', badgeEn: 'East Zone', badgeAr: 'شرق الرياض', zone: 'East Riyadh (شرق الرياض)' },
+  { id: 'nahdah', en: 'Al Nahdah', ar: 'النهضة', eta: '25–40m', badgeEn: 'East Zone', badgeAr: 'شرق الرياض', zone: 'East Riyadh (شرق الرياض)' },
+  { id: 'hamra', en: 'Al Hamra', ar: 'الحمراء', eta: '30–45m', badgeEn: 'East Zone', badgeAr: 'شرق الرياض', zone: 'East Riyadh (شرق الرياض)' },
+  { id: 'ishbiliyah', en: 'Ishbiliyah', ar: 'إشبيلية', eta: '30–45m', badgeEn: 'East Zone', badgeAr: 'شرق الرياض', zone: 'East Riyadh (شرق الرياض)' },
+  { id: 'qurtubah', en: 'Qurtubah', ar: 'قرطبة', eta: '35–50m', badgeEn: 'East Zone', badgeAr: 'شرق الرياض', zone: 'East Riyadh (شرق الرياض)' },
+  { id: 'munsiyah', en: 'Al Munsiyah', ar: 'المونسية', eta: '35–50m', badgeEn: 'East Zone', badgeAr: 'شرق الرياض', zone: 'East Riyadh (شرق الرياض)' },
+  { id: 'rimal', en: 'Al Rimal', ar: 'الرمال', eta: '35–55m', badgeEn: 'East Zone', badgeAr: 'شرق الرياض', zone: 'East Riyadh (شرق الرياض)' },
+  { id: 'gharnatah', en: 'Gharnatah', ar: 'غرناطة', eta: '30–45m', badgeEn: 'East Zone', badgeAr: 'شرق الرياض', zone: 'East Riyadh (شرق الرياض)' },
+  { id: 'qadisiyah', en: 'Al Qadisiyah', ar: 'القادسية', eta: '30–45m', badgeEn: 'East Zone', badgeAr: 'شرق الرياض', zone: 'East Riyadh (شرق الرياض)' },
+  { id: 'fayha', en: 'Al Fayha', ar: 'الفيحاء', eta: '20–35m', badgeEn: 'East Zone', badgeAr: 'شرق الرياض', zone: 'East Riyadh (شرق الرياض)' },
+  { id: 'salam', en: 'Al Salam', ar: 'السلام', eta: '20–35m', badgeEn: 'East Zone', badgeAr: 'شرق الرياض', zone: 'East Riyadh (شرق الرياض)' },
+  { id: 'manar', en: 'Al Manar', ar: 'المنار', eta: '25–40m', badgeEn: 'East Zone', badgeAr: 'شرق الرياض', zone: 'East Riyadh (شرق الرياض)' },
+  { id: 'nadwah', en: 'Al Nadwah', ar: 'الندوة', eta: '30–45m', badgeEn: 'East Zone', badgeAr: 'شرق الرياض', zone: 'East Riyadh (شرق الرياض)' },
+  { id: 'rayyan', en: 'Al Rayyan', ar: 'الريان', eta: '25–40m', badgeEn: 'East Zone', badgeAr: 'شرق الرياض', zone: 'East Riyadh (شرق الرياض)' },
+  { id: 'rawabi', en: 'Al Rawabi', ar: 'الروابي', eta: '25–40m', badgeEn: 'East Zone', badgeAr: 'شرق الرياض', zone: 'East Riyadh (شرق الرياض)' },
+  { id: 'andalus', en: 'Al Andalus', ar: 'الأندلس', eta: '25–40m', badgeEn: 'East Zone', badgeAr: 'شرق الرياض', zone: 'East Riyadh (شرق الرياض)' },
+  { id: 'khashm-al-an', en: 'Khashm Al An', ar: 'خشم العان', eta: '25–40m', badgeEn: 'East Zone', badgeAr: 'شرق الرياض', zone: 'East Riyadh (شرق الرياض)' },
+  { id: 'maizilah', en: 'Al Maizilah', ar: 'المعيزلة', eta: '30–45m', badgeEn: 'East Zone', badgeAr: 'شرق الرياض', zone: 'East Riyadh (شرق الرياض)' },
+  { id: 'sulai', en: 'Al Sulai', ar: 'السلي', eta: '20–35m', badgeEn: 'South-East', badgeAr: 'جنوب شرق', zone: 'East Riyadh (شرق الرياض)' },
+  { id: 'king-faisal', en: 'King Faisal District', ar: 'الملك فيصل', eta: '25–40m', badgeEn: 'East Zone', badgeAr: 'شرق الرياض', zone: 'East Riyadh (شرق الرياض)' },
+
+  // Central Riyadh
+  { id: 'olaya', en: 'Al Olaya', ar: 'العليا', eta: '35–50m', badgeEn: 'Central', badgeAr: 'وسط الرياض', zone: 'Central Riyadh (وسط الرياض)' },
+  { id: 'malaz', en: 'Al Malaz', ar: 'الملز', eta: '25–40m', badgeEn: 'Central', badgeAr: 'وسط الرياض', zone: 'Central Riyadh (وسط الرياض)' },
+  { id: 'murabba', en: 'Al Murabba', ar: 'المربع', eta: '30–45m', badgeEn: 'Central', badgeAr: 'وسط الرياض', zone: 'Central Riyadh (وسط الرياض)' },
+  { id: 'sulimaniyah', en: 'Al Sulimaniyah', ar: 'السليمانية', eta: '30–45m', badgeEn: 'Central', badgeAr: 'وسط الرياض', zone: 'Central Riyadh (وسط الرياض)' },
+  { id: 'batha', en: 'Al Batha', ar: 'البطحاء', eta: '30–45m', badgeEn: 'Central', badgeAr: 'وسط الرياض', zone: 'Central Riyadh (وسط الرياض)' },
+  { id: 'deira', en: 'Al Deira', ar: 'الديرة', eta: '30–45m', badgeEn: 'Central', badgeAr: 'وسط الرياض', zone: 'Central Riyadh (وسط الرياض)' },
+  { id: 'fouta', en: 'Al Fouta', ar: 'الفوطة', eta: '30–45m', badgeEn: 'Central', badgeAr: 'وسط الرياض', zone: 'Central Riyadh (وسط الرياض)' },
+  { id: 'muruj', en: 'Al Muruj', ar: 'المروج', eta: '40–55m', badgeEn: 'Central', badgeAr: 'وسط الرياض', zone: 'Central Riyadh (وسط الرياض)' },
+  { id: 'wizarat', en: 'Al Wizarat', ar: 'الوزارات', eta: '30–45m', badgeEn: 'Central', badgeAr: 'وسط الرياض', zone: 'Central Riyadh (وسط الرياض)' },
+  { id: 'nasiriyah', en: 'Al Nasiriyah', ar: 'الناصرية', eta: '35–50m', badgeEn: 'Central', badgeAr: 'وسط الرياض', zone: 'Central Riyadh (وسط الرياض)' },
+  { id: 'maather', en: 'Al Maather', ar: 'المعذر', eta: '35–50m', badgeEn: 'Central', badgeAr: 'وسط الرياض', zone: 'Central Riyadh (وسط الرياض)' },
+  { id: 'zahra', en: 'Al Zahra', ar: 'الزهراء', eta: '30–45m', badgeEn: 'Central', badgeAr: 'وسط الرياض', zone: 'Central Riyadh (وسط الرياض)' },
+  { id: 'dubat', en: 'Al Dubat', ar: 'الضباط', eta: '30–45m', badgeEn: 'Central', badgeAr: 'وسط الرياض', zone: 'Central Riyadh (وسط الرياض)' },
+  { id: 'shumaisi', en: 'Al Shumaisi', ar: 'الشميسي', eta: '35–50m', badgeEn: 'Central', badgeAr: 'وسط الرياض', zone: 'Central Riyadh (وسط الرياض)' },
+  { id: 'manfouha', en: 'Al Manfouha', ar: 'منفوحة', eta: '30–45m', badgeEn: 'Central', badgeAr: 'وسط الرياض', zone: 'Central Riyadh (وسط الرياض)' },
+  { id: 'ghorabi', en: 'Al Ghorabi', ar: 'الغرابي', eta: '30–45m', badgeEn: 'Central', badgeAr: 'وسط الرياض', zone: 'Central Riyadh (وسط الرياض)' },
+  { id: 'amal', en: 'Al Amal', ar: 'العمل', eta: '30–45m', badgeEn: 'Central', badgeAr: 'وسط الرياض', zone: 'Central Riyadh (وسط الرياض)' },
+
+  // North Riyadh
+  { id: 'yasmin', en: 'Al Yasmin', ar: 'الياسمين', eta: '40–55m', badgeEn: 'North Zone', badgeAr: 'شمال الرياض', zone: 'North Riyadh (شمال الرياض)' },
+  { id: 'malqa', en: 'Al Malqa', ar: 'الملقا', eta: '45–60m', badgeEn: 'North Zone', badgeAr: 'شمال الرياض', zone: 'North Riyadh (شمال الرياض)' },
+  { id: 'hittin', en: 'Hittin', ar: 'حطين', eta: '45–60m', badgeEn: 'North Zone', badgeAr: 'شمال الرياض', zone: 'North Riyadh (شمال الرياض)' },
+  { id: 'narjis', en: 'Al Narjis', ar: 'النرجس', eta: '45–60m', badgeEn: 'North Zone', badgeAr: 'شمال الرياض', zone: 'North Riyadh (شمال الرياض)' },
+  { id: 'sahafah', en: 'Al Sahafah', ar: 'الصحافة', eta: '40–55m', badgeEn: 'North Zone', badgeAr: 'شمال الرياض', zone: 'North Riyadh (شمال الرياض)' },
+  { id: 'nakheel', en: 'Al Nakheel', ar: 'النخيل', eta: '40–55m', badgeEn: 'North Zone', badgeAr: 'شمال الرياض', zone: 'North Riyadh (شمال الرياض)' },
+  { id: 'mohammadiyah', en: 'Al Mohammadiyah', ar: 'المحمدية', eta: '40–55m', badgeEn: 'North Zone', badgeAr: 'شمال الرياض', zone: 'North Riyadh (شمال الرياض)' },
+  { id: 'aqeeq', en: 'Al Aqeeq', ar: 'العقيق', eta: '40–55m', badgeEn: 'North Zone', badgeAr: 'شمال الرياض', zone: 'North Riyadh (شمال الرياض)' },
+  { id: 'ghadir', en: 'Al Ghadir', ar: 'الغدير', eta: '40–55m', badgeEn: 'North Zone', badgeAr: 'شمال الرياض', zone: 'North Riyadh (شمال الرياض)' },
+  { id: 'rabee', en: 'Al Rabee', ar: 'الربيع', eta: '40–55m', badgeEn: 'North Zone', badgeAr: 'شمال الرياض', zone: 'North Riyadh (شمال الرياض)' },
+  { id: 'falah', en: 'Al Falah', ar: 'الفلاح', eta: '35–50m', badgeEn: 'North Zone', badgeAr: 'شمال الرياض', zone: 'North Riyadh (شمال الرياض)' },
+  { id: 'wadi', en: 'Al Wadi', ar: 'الوادي', eta: '35–50m', badgeEn: 'North Zone', badgeAr: 'شمال الرياض', zone: 'North Riyadh (شمال الرياض)' },
+  { id: 'taawun', en: 'Al Taawun', ar: 'التعاون', eta: '35–50m', badgeEn: 'North Zone', badgeAr: 'شمال الرياض', zone: 'North Riyadh (شمال الرياض)' },
+  { id: 'izdihar', en: 'Al Izdihar', ar: 'الازدهار', eta: '35–50m', badgeEn: 'North Zone', badgeAr: 'شمال الرياض', zone: 'North Riyadh (شمال الرياض)' },
+  { id: 'mughrizat', en: 'Al Mughrizat', ar: 'المغرزات', eta: '35–50m', badgeEn: 'North Zone', badgeAr: 'شمال الرياض', zone: 'North Riyadh (شمال الرياض)' },
+  { id: 'nuzhah', en: 'Al Nuzhah', ar: 'النزهة', eta: '35–50m', badgeEn: 'North Zone', badgeAr: 'شمال الرياض', zone: 'North Riyadh (شمال الرياض)' },
+  { id: 'mursalat', en: 'Al Mursalat', ar: 'المرسلات', eta: '35–50m', badgeEn: 'North Zone', badgeAr: 'شمال الرياض', zone: 'North Riyadh (شمال الرياض)' },
+  { id: 'masif', en: 'Al Masif', ar: 'المصيف', eta: '40–55m', badgeEn: 'North Zone', badgeAr: 'شمال الرياض', zone: 'North Riyadh (شمال الرياض)' },
+  { id: 'arid', en: 'Al Arid', ar: 'العارض', eta: '45–60m', badgeEn: 'North Zone', badgeAr: 'شمال الرياض', zone: 'North Riyadh (شمال الرياض)' },
+  { id: 'qirawan', en: 'Al Qirawan', ar: 'القيروان', eta: '45–60m', badgeEn: 'North Zone', badgeAr: 'شمال الرياض', zone: 'North Riyadh (شمال الرياض)' },
+  { id: 'amana', en: 'Al Amana', ar: 'الأمانة', eta: '45–60m', badgeEn: 'North Zone', badgeAr: 'شمال الرياض', zone: 'North Riyadh (شمال الرياض)' },
+  { id: 'banban', en: 'Banban', ar: 'بنبان', eta: '50–70m', badgeEn: 'North Zone', badgeAr: 'شمال الرياض', zone: 'North Riyadh (شمال الرياض)' },
+  { id: 'king-fahd', en: 'King Fahd District', ar: 'الملك فهد', eta: '35–50m', badgeEn: 'North Zone', badgeAr: 'شمال الرياض', zone: 'North Riyadh (شمال الرياض)' },
+
+  // West Riyadh
+  { id: 'suwaidi', en: 'Al Suwaidi', ar: 'السويدي', eta: '40–55m', badgeEn: 'West Zone', badgeAr: 'غرب الرياض', zone: 'West Riyadh (غرب الرياض)' },
+  { id: 'suwaidi-gharbi', en: 'Al Suwaidi Al Gharbi', ar: 'السويدي الغربي', eta: '40–55m', badgeEn: 'West Zone', badgeAr: 'غرب الرياض', zone: 'West Riyadh (غرب الرياض)' },
+  { id: 'dhahrat-laban', en: 'Dhahrat Laban', ar: 'ظهرة لبن', eta: '45–60m', badgeEn: 'West Zone', badgeAr: 'غرب الرياض', zone: 'West Riyadh (غرب الرياض)' },
+  { id: 'tuwaiq', en: 'Tuwaiq', ar: 'طويق', eta: '45–60m', badgeEn: 'West Zone', badgeAr: 'غرب الرياض', zone: 'West Riyadh (غرب الرياض)' },
+  { id: 'uraija', en: 'Al Uraija', ar: 'العريجاء', eta: '40–55m', badgeEn: 'West Zone', badgeAr: 'غرب الرياض', zone: 'West Riyadh (غرب الرياض)' },
+  { id: 'uraija-wusta', en: 'Al Uraija Al Wusta', ar: 'العريجاء الوسطى', eta: '40–55m', badgeEn: 'West Zone', badgeAr: 'غرب الرياض', zone: 'West Riyadh (غرب الرياض)' },
+  { id: 'uraija-gharbiyah', en: 'Al Uraija Al Gharbiyah', ar: 'العريجاء الغربية', eta: '40–55m', badgeEn: 'West Zone', badgeAr: 'غرب الرياض', zone: 'West Riyadh (غرب الرياض)' },
+  { id: 'shubra', en: 'Shubra', ar: 'شبرا', eta: '35–50m', badgeEn: 'West Zone', badgeAr: 'غرب الرياض', zone: 'West Riyadh (غرب الرياض)' },
+  { id: 'badiah', en: 'Al Badiah', ar: 'البديعة', eta: '35–50m', badgeEn: 'West Zone', badgeAr: 'غرب الرياض', zone: 'West Riyadh (غرب الرياض)' },
+  { id: 'hada', en: 'Al Hada', ar: 'الهدا', eta: '40–55m', badgeEn: 'West Zone', badgeAr: 'غرب الرياض', zone: 'West Riyadh (غرب الرياض)' },
+  { id: 'safarat', en: 'Al Safarat (DQ)', ar: 'السفارات', eta: '40–55m', badgeEn: 'West Zone', badgeAr: 'غرب الرياض', zone: 'West Riyadh (غرب الرياض)' },
+  { id: 'irqah', en: 'Irqah', ar: 'عرقة', eta: '45–60m', badgeEn: 'West Zone', badgeAr: 'غرب الرياض', zone: 'West Riyadh (غرب الرياض)' },
+  { id: 'khuzama', en: 'Al Khuzama', ar: 'الخزامى', eta: '45–60m', badgeEn: 'West Zone', badgeAr: 'غرب الرياض', zone: 'West Riyadh (غرب الرياض)' },
+  { id: 'mahdiyah', en: 'Al Mahdiyah', ar: 'المهدية', eta: '50–65m', badgeEn: 'West Zone', badgeAr: 'غرب الرياض', zone: 'West Riyadh (غرب الرياض)' },
+  { id: 'hazm', en: 'Al Hazm', ar: 'الحزم', eta: '40–55m', badgeEn: 'West Zone', badgeAr: 'غرب الرياض', zone: 'West Riyadh (غرب الرياض)' },
+  { id: 'namar', en: 'Namar', ar: 'نمار', eta: '45–60m', badgeEn: 'West Zone', badgeAr: 'غرب الرياض', zone: 'West Riyadh (غرب الرياض)' },
+  { id: 'diriyah', en: 'Al Diriyah', ar: 'الدرعية', eta: '45–60m', badgeEn: 'West Zone', badgeAr: 'غرب الرياض', zone: 'West Riyadh (غرب الرياض)' },
+
+  // South Riyadh
+  { id: 'aziziyah', en: 'Al Aziziyah', ar: 'العزيزية', eta: '30–45m', badgeEn: 'South Zone', badgeAr: 'جنوب الرياض', zone: 'South Riyadh (جنوب الرياض)' },
+  { id: 'dar-al-baida', en: 'Al Dar Al Baida', ar: 'الدار البيضاء', eta: '35–50m', badgeEn: 'South Zone', badgeAr: 'جنوب الرياض', zone: 'South Riyadh (جنوب الرياض)' },
+  { id: 'mansourah', en: 'Al Mansourah', ar: 'المنصورة', eta: '30–45m', badgeEn: 'South Zone', badgeAr: 'جنوب الرياض', zone: 'South Riyadh (جنوب الرياض)' },
+  { id: 'shifa', en: 'Al Shifa', ar: 'الشفا', eta: '40–55m', badgeEn: 'South Zone', badgeAr: 'جنوب الرياض', zone: 'South Riyadh (جنوب الرياض)' },
+  { id: 'badr', en: 'Badr', ar: 'بدر', eta: '40–55m', badgeEn: 'South Zone', badgeAr: 'جنوب الرياض', zone: 'South Riyadh (جنوب الرياض)' },
+  { id: 'marwah', en: 'Al Marwah', ar: 'المروة', eta: '35–50m', badgeEn: 'South Zone', badgeAr: 'جنوب الرياض', zone: 'South Riyadh (جنوب الرياض)' },
+  { id: 'faisaliyah', en: 'Al Faisaliyah', ar: 'الفيصلية', eta: '25–40m', badgeEn: 'South Zone', badgeAr: 'جنوب الرياض', zone: 'South Riyadh (جنوب الرياض)' },
+  { id: 'khalidiyah', en: 'Al Khalidiyah', ar: 'الخالدية', eta: '25–40m', badgeEn: 'South Zone', badgeAr: 'جنوب الرياض', zone: 'South Riyadh (جنوب الرياض)' },
+  { id: 'sinaiyah-1', en: 'Al Sinaiyah', ar: 'الصناعية القديمة', eta: '25–40m', badgeEn: 'South Zone', badgeAr: 'جنوب الرياض', zone: 'South Riyadh (جنوب الرياض)' },
+  { id: 'sinaiyah-2', en: 'Second Industrial City', ar: 'الصناعية الثانية', eta: '35–55m', badgeEn: 'South Zone', badgeAr: 'جنوب الرياض', zone: 'South Riyadh (جنوب الرياض)' },
+  { id: 'iskan', en: 'Al Iskan', ar: 'الإسكان', eta: '30–45m', badgeEn: 'South Zone', badgeAr: 'جنوب الرياض', zone: 'South Riyadh (جنوب الرياض)' },
+  { id: 'masani', en: 'Al Masani', ar: 'المصانع', eta: '35–50m', badgeEn: 'South Zone', badgeAr: 'جنوب الرياض', zone: 'South Riyadh (جنوب الرياض)' },
+  { id: 'hair', en: 'Al Hair', ar: 'الحائر', eta: '45–65m', badgeEn: 'South Zone', badgeAr: 'جنوب الرياض', zone: 'South Riyadh (جنوب الرياض)' },
+  { id: 'urayd', en: 'Urayd', ar: 'عريض', eta: '45–65m', badgeEn: 'South Zone', badgeAr: 'جنوب الرياض', zone: 'South Riyadh (جنوب الرياض)' },
+  { id: 'taybah', en: 'Taybah', ar: 'طيبة', eta: '35–50m', badgeEn: 'South Zone', badgeAr: 'جنوب الرياض', zone: 'South Riyadh (جنوب الرياض)' },
+  { id: 'uhud', en: 'Uhud', ar: 'أحد', eta: '40–55m', badgeEn: 'South Zone', badgeAr: 'جنوب الرياض', zone: 'South Riyadh (جنوب الرياض)' },
+  { id: 'yamamah', en: 'Al Yamamah', ar: 'اليمامة', eta: '30–45m', badgeEn: 'South Zone', badgeAr: 'جنوب الرياض', zone: 'South Riyadh (جنوب الرياض)' },
+  { id: 'ghubairah', en: 'Ghubairah', ar: 'غبيرة', eta: '30–45m', badgeEn: 'South Zone', badgeAr: 'جنوب الرياض', zone: 'South Riyadh (جنوب الرياض)' }
+];
+let selectedDistrict = RIYADH_DISTRICTS[0];
+
+const FAQ_DATA = [
+  {
+    qEn: 'How is the service price calculated?',
+    aEn: 'Charges depend on the type and scope of work required — we keep all rates fair, transparent, and affordable. After booking online, our coordinator in An Naseem calls to confirm the exact amount and arrival time before work begins.',
+    qAr: 'كيف يتم تحديد سعر الخدمة؟',
+    aAr: 'تُحدد التكلفة حسب نوع وحجم العمل المطلوب، مع الحفاظ على أسعار عادلة ومناسبة وواضحة للجميع. بعد الحجز عبر الموقع، يتصل بك منسقنا في النسيم لتأكيد المبلغ النهائي وموعد الوصول قبل بدء العمل.'
+  },
+  {
+    qEn: 'Do you handle 24/7 emergency AC, plumbing or electrical issues?',
+    aEn: 'Yes. Select "Emergency" or call +966 50 237 0167 anytime for priority dispatch across Riyadh.',
+    qAr: 'هل تتوفر خدمة الطوارئ 24/7؟',
+    aAr: 'نعم، اختر أولوية "طوارئ" أو اتصل مباشرة على الرقم 966502370167+ في أي وقت.'
+  },
+  {
+    qEn: 'Do you offer Annual Maintenance Contracts (AMC)?',
+    aEn: 'Yes. We provide customized yearly AMC plans for villas, offices, retail shops, and commercial buildings.',
+    qAr: 'هل تقدمون عقود صيانة سنوية (AMC)؟',
+    aAr: 'نعم، نوفر عقود صيانة سنوية مخصصة للفلل والمكاتب والمباني التجارية.'
+  }
+];
+
+function escapeHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+
+function buildZoneSelectOptionsHtml() {
+  const groups = {};
+  RIYADH_DISTRICTS.forEach(d => {
+    if (!groups[d.zone]) groups[d.zone] = [];
+    groups[d.zone].push(d);
+  });
+  return Object.keys(groups).map(zone => {
+    const opts = groups[zone].map(d =>
+      `<option value="${escapeHtml(d.en)}, Riyadh">${escapeHtml(d.en)} — ${escapeHtml(d.ar)}</option>`
+    ).join('');
+    return `<optgroup label="${escapeHtml(zone)}">${opts}</optgroup>`;
+  }).join('');
+}
+
+function populateDistrictSelects() {
+  const optionsHtml = buildZoneSelectOptionsHtml();
+  const quickSel = document.getElementById('quick-zone');
+  const modalSel = document.getElementById('order-district-select');
+  if (quickSel) quickSel.innerHTML = optionsHtml;
+  if (modalSel) modalSel.innerHTML = optionsHtml;
+}
+
+function onModalDistrictSelect() {
+  const val = document.getElementById('order-district-select')?.value;
+  if (val) document.getElementById('order-address').value = val;
+}
+
+function moveSegmentedThumb(containerId, thumbId, activeBtn) {
+  const wrap = document.getElementById(containerId);
+  const thumb = document.getElementById(thumbId);
+  if (!wrap || !thumb || !activeBtn) return;
+  const wrapRect = wrap.getBoundingClientRect();
+  const btnRect = activeBtn.getBoundingClientRect();
+  thumb.style.width = `${btnRect.width}px`;
+  thumb.style.transform = `translate3d(${btnRect.left - wrapRect.left - 4}px, 0, 0)`;
+}
+function syncAllThumbs() {
+  moveSegmentedThumb('quick-prio-seg', 'quick-prio-thumb', document.querySelector('#quick-prio-seg .segmented-btn.active'));
+  moveSegmentedThumb('svc-filter-seg', 'svc-filter-thumb', document.querySelector('#svc-filter-seg .segmented-btn.active'));
+}
+
+let toastTimer;
+function showToast(msg, isError = false) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  document.getElementById('toast-icon').innerHTML = isError ? '!' : '✓';
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2300);
+}
+function copyText(val, okEn, okAr) {
+  const msg = currentLang === 'ar' ? okAr : okEn;
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(val).then(() => showToast(msg)).catch(() => {});
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = val; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast(msg); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+}
+
+function selectQuickService(btn, en, ar) {
+  quickServiceEn = en; quickServiceAr = ar;
+  document.querySelectorAll('#quick-service-grid .qd-tile').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function setQuickPriority(prio, btn) {
+  quickPriority = prio;
+  document.querySelectorAll('#quick-prio-seg .segmented-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  moveSegmentedThumb('quick-prio-seg', 'quick-prio-thumb', btn);
+}
+function launchQuickDispatch() {
+  openOrderModal(quickServiceEn, quickServiceAr, quickPriority, document.getElementById('quick-zone').value);
+}
+function filterServices(cat, btn) {
+  document.querySelectorAll('#svc-filter-seg .segmented-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  moveSegmentedThumb('svc-filter-seg', 'svc-filter-thumb', btn);
+  svcFilter = cat;
+  if (cat === 'all') svcIndex = 0;
+  layoutServiceCarousel(true);
+  setTimeout(recalcMaxScroll, 120);
+}
+
+function setEstService(key, btn) {
+  estService = key;
+  document.querySelectorAll('#est-service-btns .qd-tile').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  updateEstimator();
+}
+function setEstTier(tier, btn) {
+  estTier = tier;
+  document.querySelectorAll('#est-tier-btns .qd-tile').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  updateEstimator();
+}
+function updateEstimator() {
+  const cfg = EST_CONFIG[estService];
+  const count = Number(document.getElementById('est-slider').value);
+  const mult = estTier === 'deep' ? 1.35 : (estTier === 'urgent' ? 1.1 : 1);
+  const minsLow = Math.round((cfg.baseMin + (count - 1) * cfg.perUnit) * mult / 5) * 5;
+  const minsHigh = minsLow + (count >= 4 ? 45 : 30);
+  const crew = count >= cfg.crewAt[1] ? 3 : (count >= cfg.crewAt[0] ? 2 : 1);
+  const ar = currentLang === 'ar';
+
+  document.getElementById('est-slider-label').textContent = ar ? cfg.labelAr : cfg.labelEn;
+  document.getElementById('est-count-badge').textContent = count === 12 ? '12+' : String(count);
+  document.getElementById('est-code').textContent = `${cfg.code} • ${count}×`;
+  document.getElementById('est-title').textContent = ar ? `${cfg.nameAr} — ${count} ${cfg.unitAr}` : `${cfg.nameEn} — ${count} ${cfg.unitEn}`;
+  document.getElementById('est-crew').textContent = ar ? `${crew} فني${crew > 1 ? 'ين' : ''}` : `${crew} Tech${crew > 1 ? 's' : ''}`;
+  document.getElementById('est-time').textContent = minsHigh >= 180 ? `${(minsLow/60).toFixed(1)}–${(minsHigh/60).toFixed(1)}h` : `${minsLow}–${minsHigh}m`;
+  document.getElementById('est-includes').innerHTML = (ar ? cfg.itemsAr : cfg.itemsEn).map(it => `<li>✓ ${escapeHtml(it)}</li>`).join('');
+}
+function bookEstimatedScope() {
+  const cfg = EST_CONFIG[estService];
+  const count = Number(document.getElementById('est-slider').value);
+  openOrderModal(`${cfg.nameEn} (${count} ${cfg.unitEn})`, `${cfg.nameAr} (${count} ${cfg.unitAr})`, estTier === 'urgent' ? 'Emergency' : 'Standard');
+}
+
+function renderDistricts() {
+  const wrap = document.getElementById('district-selector');
+  if (!wrap) return;
+  const ar = currentLang === 'ar';
+  wrap.innerHTML = RIYADH_DISTRICTS.map(d =>
+    `<button type="button" onclick="pickDistrict('${d.id}')" class="zone-pill ${d.id === selectedDistrict.id ? 'active' : ''} px-3.5 py-2 rounded-full text-xs font-bold">${escapeHtml(ar ? d.ar : d.en)}</button>`
+  ).join('');
+  document.getElementById('cov-zone-name').textContent = ar ? selectedDistrict.ar : selectedDistrict.en;
+  document.getElementById('cov-eta').textContent = selectedDistrict.eta;
+  document.getElementById('cov-badge').textContent = ar ? selectedDistrict.badgeAr : selectedDistrict.badgeEn;
+}
+function pickDistrict(id) {
+  const found = RIYADH_DISTRICTS.find(d => d.id === id);
+  if (found) { selectedDistrict = found; renderDistricts(); }
+}
+function bookSelectedDistrict() {
+  openOrderModal('General Service', 'خدمة عامة', 'Standard', `${selectedDistrict.en}, Riyadh`);
+}
+
+function renderFaq() {
+  const wrap = document.getElementById('faq-list');
+  if (!wrap) return;
+  const ar = currentLang === 'ar';
+  wrap.innerHTML = FAQ_DATA.map((item, i) => `
+    <div class="faq-item ${i === 0 ? 'open' : ''}">
+      <button type="button" onclick="toggleFaq(this)" class="w-full py-4 flex items-center justify-between gap-4 text-start">
+        <span class="font-heading font-bold text-sm sm:text-[15px] text-ink">${escapeHtml(ar ? item.qAr : item.qEn)}</span>
+        <span class="faq-plus w-7 h-7 rounded-full border border-zinc-200 flex items-center justify-center shrink-0 text-ink">+</span>
+      </button>
+      <div class="faq-panel"><div><p class="pb-4 text-xs sm:text-sm text-zinc-500 leading-relaxed">${escapeHtml(ar ? item.aAr : item.aEn)}</p></div></div>
+    </div>
+  `).join('');
+}
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const open = !item.classList.contains('open');
+  document.querySelectorAll('#faq-list .faq-item').forEach(el => el.classList.remove('open'));
+  if (open) item.classList.add('open');
+}
+
+function syncBrandLabels() {
+  const ar = currentLang === 'ar';
+  document.querySelectorAll('.brand-primary-text').forEach(el => el.textContent = ar ? 'شركة أل توها' : 'AL-TOHA');
+  document.querySelectorAll('.brand-secondary-text').forEach(el => el.textContent = ar ? 'للخدمات' : 'SERVICE COMPANY');
+  document.querySelectorAll('.typewriter-brand').forEach(el => el.classList.toggle('is-arabic', ar));
+}
+function toggleLanguage() {
+  currentLang = currentLang === 'en' ? 'ar' : 'en';
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-en]').forEach(el => {
+    const v = el.getAttribute(`data-${currentLang}`);
+    if (v) el.textContent = v;
+  });
+  document.querySelectorAll('[data-placeholder-en]').forEach(el => {
+    const v = el.getAttribute(`data-placeholder-${currentLang}`);
+    if (v) el.placeholder = v;
+  });
+  document.getElementById('lang-btn-text').textContent = currentLang === 'en' ? 'العربية' : 'English';
+  syncBrandLabels(); updateEstimator(); renderDistricts(); renderFaq(); updateHistoryBadges();
+  requestAnimationFrame(() => { syncAllThumbs(); layoutServiceCarousel(true); });
+}
+
+function toggleMenu() {
+  const menu = document.getElementById('side-menu');
+  const overlay = document.getElementById('menu-overlay');
+  const opening = !menu.classList.contains('open');
+  menu.classList.toggle('open', opening);
+  overlay.classList.toggle('opacity-0', !opening);
+  overlay.classList.toggle('pointer-events-none', !opening);
+}
+
+/* Date & Time Slot Helpers */
+function toIsoDateOffset(offsetDays = 0) {
+  const d = new Date();
+  d.setDate(d.getDate() + offsetDays);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function initBookingScheduleDefaults(defaultType = 'Standard') {
+  const dateInput = document.getElementById('order-date');
+  const todayIso = toIsoDateOffset(0);
+  if (dateInput) {
+    dateInput.min = todayIso;
+    dateInput.value = todayIso;
+  }
+  highlightDateChip(0);
+
+  if (defaultType === 'Emergency') {
+    document.getElementById('order-time').value = 'ASAP';
+  } else {
+    const firstSlot = document.querySelector('#time-slot-grid [data-slot="5 - 7 AM"]');
+    if (firstSlot) selectTimeSlot(firstSlot);
+  }
+  syncSlotSummaryBadge();
+}
+
+function highlightDateChip(activeOffset) {
+  [0, 1, 2].forEach(i => {
+    const chip = document.getElementById(`date-chip-${i}`);
+    if (chip) chip.classList.toggle('active', i === activeOffset);
+  });
+}
+
+function pickDateOffset(offsetDays) {
+  const dateInput = document.getElementById('order-date');
+  if (dateInput) dateInput.value = toIsoDateOffset(offsetDays);
+  highlightDateChip(offsetDays);
+  syncSlotSummaryBadge();
+}
+
+function onManualDateChange() {
+  const val = document.getElementById('order-date')?.value;
+  if (!val) return;
+  const matchIdx = [0, 1, 2].find(i => toIsoDateOffset(i) === val);
+  highlightDateChip(matchIdx ?? -1);
+  syncSlotSummaryBadge();
+}
+
+function selectTimeSlot(btn) {
+  document.querySelectorAll('#time-slot-grid .qd-tile').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('order-time').value = btn.dataset.slot;
+  syncSlotSummaryBadge();
+}
+
+function syncSlotSummaryBadge() {
+  const d = document.getElementById('order-date')?.value || '-';
+  const t = document.getElementById('order-time')?.value || '-';
+  const badge = document.getElementById('slot-summary-badge');
+  if (badge) badge.textContent = `${d} • ${t}`;
+}
+
+function selectServiceType(t) {
+  document.getElementById('order-type').value = t;
+  document.getElementById('pill-standard').classList.toggle('active', t === 'Standard');
+  document.getElementById('pill-emergency').classList.toggle('active', t === 'Emergency');
+
+  const stdWrap = document.getElementById('standard-time-wrap');
+  const emWrap = document.getElementById('emergency-asap-wrap');
+
+  if (t === 'Emergency') {
+    if (stdWrap) stdWrap.classList.add('hidden');
+    if (emWrap) emWrap.classList.remove('hidden');
+    document.getElementById('order-time').value = 'ASAP';
+  } else {
+    if (stdWrap) stdWrap.classList.remove('hidden');
+    if (emWrap) emWrap.classList.add('hidden');
+    const activeBtn = document.querySelector('#time-slot-grid .qd-tile.active') || document.querySelector('#time-slot-grid [data-slot="5 - 7 AM"]');
+    if (activeBtn) selectTimeSlot(activeBtn);
+  }
+  syncSlotSummaryBadge();
+}
+
+function fillAddress(val) {
+  const inp = document.getElementById('order-address');
+  if (inp) { inp.value = val; inp.focus(); }
+}
+
+function openOrderModal(en, ar, defaultType = 'Standard', prefillAddress = '') {
+  currentServiceEn = en; currentServiceAr = ar;
+  document.getElementById('modal-service-name').textContent = currentLang === 'ar' ? ar : en;
+  if (prefillAddress) {
+    document.getElementById('order-address').value = prefillAddress;
+    const modalSel = document.getElementById('order-district-select');
+    if (modalSel) modalSel.value = prefillAddress;
+  }
+  initBookingScheduleDefaults(defaultType);
+  selectServiceType(defaultType);
+  document.getElementById('order-modal').classList.add('show');
+  syncSvcPaused();
+}
+function closeOrderModal() { document.getElementById('order-modal').classList.remove('show'); syncSvcPaused(); }
+
+function openConfirmedModal({ orderId, serviceText, type, name, phone, address, preferredDate, preferredTime }) {
+  const cleanId = `#${String(orderId).replace(/^#/, '')}`;
+  const scheduleText = `${preferredDate || '-'} | ${preferredTime || '-'}`;
+  document.getElementById('confirmed-order-id').textContent = cleanId;
+  document.getElementById('confirmed-service-name').textContent = serviceText;
+  document.getElementById('confirmed-order-type').textContent = currentLang === 'ar' ? (type === 'Emergency' ? 'طوارئ' : 'عادي') : type;
+  document.getElementById('confirmed-order-schedule').textContent = scheduleText;
+  const waMsg = `Hello AL-TOHA Services!\nOrder ID: ${cleanId}\nService: ${serviceText}\nPriority: ${type}\nSchedule: ${scheduleText}\nName: ${name || '-'}\nPhone: ${phone || '-'}\nAddress: ${address || '-'}`;
+  document.getElementById('whatsapp-ticket-btn').href = `https://wa.me/966502370167?text=${encodeURIComponent(waMsg)}`;
+  document.getElementById('confirmed-modal').classList.add('show');
+  syncSvcPaused();
+}
+function closeConfirmedModal() { document.getElementById('confirmed-modal').classList.remove('show'); syncSvcPaused(); }
+
+async function processOrder(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('button[type="submit"]');
+  const orig = btn.innerHTML;
+  const name = document.getElementById('order-name').value.trim();
+  const phone = document.getElementById('order-phone').value.trim();
+  const address = document.getElementById('order-address').value.trim();
+  const preferredDate = document.getElementById('order-date').value;
+  const preferredTime = document.getElementById('order-time').value;
+  const type = document.getElementById('order-type').value;
+  const date = new Date().toLocaleString();
+  const orderId = 'ALTOHA-' + Math.floor(100000 + Math.random() * 900000);
+  if (!name || !phone || !address || !preferredDate || !preferredTime) return showToast('Please fill all fields', true);
+
+  btn.disabled = true; btn.innerHTML = `<span class="spinner"></span>`;
+  try {
+    const res = await fetch('/api/order', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ orderId, service: currentServiceEn, type, name, phone, address, preferredDate, preferredTime, date })
+    });
+    const r = await res.json();
+    if (res.ok && r.success) {
+      const finalId = r.orderId || orderId;
+      const history = JSON.parse(localStorage.getItem('altoha_orders')) || [];
+      history.unshift({ orderId: finalId, service: currentServiceEn, type, name, phone, address, preferredDate, preferredTime, date, status: 'Processing' });
+      localStorage.setItem('altoha_orders', JSON.stringify(history));
+      updateHistoryBadges(); closeOrderModal(); e.target.reset(); selectServiceType('Standard');
+      openConfirmedModal({ orderId: finalId, serviceText: currentLang === 'ar' ? currentServiceAr : currentServiceEn, type, name, phone, address, preferredDate, preferredTime });
+    } else {
+      showToast(r.message || 'Could not submit order', true);
+    }
+  } catch (err) {
+    showToast('Server connection error.', true);
+  } finally {
+    btn.disabled = false; btn.innerHTML = orig;
+  }
+}
+
+function updateHistoryBadges() {
+  const count = (JSON.parse(localStorage.getItem('altoha_orders')) || []).length;
+  const hb = document.getElementById('header-history-badge');
+  const db = document.getElementById('drawer-history-badge');
+  if (hb) { hb.textContent = count > 9 ? '9+' : String(count); hb.classList.toggle('hidden', count === 0); }
+  if (db) db.textContent = String(count);
+}
+function renderHistoryList() {
+  const list = document.getElementById('history-list');
+  const q = (document.getElementById('history-search').value || '').trim().toLowerCase();
+  const all = JSON.parse(localStorage.getItem('altoha_orders')) || [];
+  document.getElementById('clear-history-btn').classList.toggle('hidden', all.length === 0);
+  const filtered = q ? all.filter(o => `${o.orderId} ${o.service} ${o.address} ${o.preferredDate || ''}`.toLowerCase().includes(q)) : all;
+  if (!filtered.length) {
+    list.innerHTML = `<div class="text-center text-zinc-400 py-8 text-sm">No orders found.</div>`;
+    return;
+  }
+  list.innerHTML = filtered.map(o => `<div class="bg-zincx-surface border border-zinc-200 rounded-xl p-3.5">
+    <div class="flex justify-between"><span class="font-mono text-[10px] font-bold text-zinc-400">#${escapeHtml(String(o.orderId).replace(/^#/,''))}</span><span class="text-[10px] font-bold">${escapeHtml(o.type)}</span></div>
+    <h4 class="font-bold text-sm text-ink mt-0.5">${escapeHtml(o.service)}</h4>
+    <p class="text-xs text-zinc-500 mt-1">${escapeHtml(o.address)} • ${escapeHtml(o.preferredDate || o.date)}${o.preferredTime ? ` (${escapeHtml(o.preferredTime)})` : ''}</p>
+  </div>`).join('');
+}
+function openHistoryModal() { renderHistoryList(); document.getElementById('history-modal').classList.add('show'); syncSvcPaused(); }
+function closeHistoryModal() { document.getElementById('history-modal').classList.remove('show'); syncSvcPaused(); }
+function clearHistory() { localStorage.removeItem('altoha_orders'); updateHistoryBadges(); renderHistoryList(); }
+
+document.querySelectorAll('.modal-overlay').forEach(ov => {
+  ov.addEventListener('click', e => { if (e.target === ov) { ov.classList.remove('show'); syncSvcPaused(); } });
+});
+
+populateDistrictSelects();
+syncBrandLabels(); updateEstimator(); renderDistricts(); renderFaq(); updateHistoryBadges();
+initServiceCarousel();
+requestAnimationFrame(syncAllThumbs);
+</script>
+</body>
+</html>
