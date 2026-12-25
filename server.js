@@ -96,15 +96,46 @@ app.get('/api/stream', (req, res) => {
 // --- 3. ORDER নেওয়া - ওয়েবসাইট থেকে ---
 app.post('/api/order', async (req, res) => {
   try {
-    const { orderId, service, type, name, phone, address, date, amountSar, lat, lng } = req.body;
+    const {
+      orderId,
+      service,
+      serviceType,
+      type,
+      name,
+      phone,
+      district,
+      address,
+      date,
+      preferredDate,
+      preferredTime,
+      timeSlot,
+      notes,
+      dispatchNote,
+      staffNote,
+      amountSar,
+      lat,
+      lng
+    } = req.body;
+
+    const finalDate = preferredDate || date || new Date().toISOString();
+    const finalTime = preferredTime || timeSlot || '-';
+    const finalNote = notes || dispatchNote || staffNote || '';
+
     const docData = {
       orderId,
       service: service || '',
+      serviceType: serviceType || type || 'Standard',
       type: type || 'helper',
       name: name || '',
       phone: phone || '',
+      district: district || '',
       address: address || '',
-      date: date || new Date().toISOString(),
+      date: finalDate,
+      preferredDate: finalDate,
+      preferredTime: finalTime,
+      notes: finalNote,
+      dispatchNote: dispatchNote || finalNote,
+      staffNote: staffNote || finalNote,
       amountSar: Number(amountSar) || 0,
       lat: Number(lat) || 24.7136,
       lng: Number(lng) || 46.6753,
@@ -112,12 +143,16 @@ app.post('/api/order', async (req, res) => {
       assignedStaffId: null,
       assignedStaffName: null,
       assignedStaffRole: null,
+      staffAccepted: false,
+      declineReason: '',
+      declinedBy: '',
       proofPhotoUrl: null,
       createdAt: admin.firestore.FieldValue.serverTimestamp(),
       updatedAt: admin.firestore.FieldValue.serverTimestamp(),
     };
+
     await db.collection('orders').doc(orderId).set(docData);
-    console.log('New Order:', orderId, service);
+    console.log('New Order:', orderId, service, district, finalTime);
     res.json({ success: true, orderId });
   } catch (e) {
     console.log('Order Error:', e.message);
