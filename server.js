@@ -1,5 +1,7 @@
-// server.js - AL-TOHA - Website + ADMIN + STAFF - 1 Server (Real-time + AI Enabled)
-try { require('dotenv').config(); } catch (_) {} // dotenv ইনস্টল না থাকলেও Render env নিয়ে চলবে
+// server.js - AL-TOHA SERVICE COMPANY
+// Website + Admin App + Staff App + Smart Human AI Advisor & Auto-Assign (Render Ready)
+
+try { require('dotenv').config(); } catch (_) {} // Render-এ dotenv ছাড়াই চলবে
 const express = require('express');
 const admin = require('firebase-admin');
 const multer = require('multer');
@@ -7,9 +9,10 @@ const path = require('path');
 
 const app = express();
 app.use(express.static(__dirname));
-app.use(express.json({ limit: '15mb' })); // imageBase64 সাপোর্টের জন্য 15mb
+app.use(express.json({ limit: '15mb' })); // মোবাইল ক্যামেরার ছবি (Base64) সাপোর্টের জন্য
+app.use(express.urlencoded({ extended: true, limit: '15mb' }));
 
-// --- CORS (Flutter Web / Android / Render থেকে কানেক্ট করার জন্য) ---
+// --- CORS (Website / Flutter Web / Android / Render) ---
 app.use((req, res, next) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
@@ -34,7 +37,38 @@ admin.initializeApp({
 const db = admin.firestore();
 const bucket = admin.storage().bucket();
 
-// --- Riyadh Time Helpers (Asia/Riyadh) ---
+// --- 1.1 Render Environment থেকে Gemini API Key লোড (Smart Auto-Detect + Trim) ---
+function resolveEnvKey(names) {
+  for (const name of names) {
+    const val = (process.env[name] || '').trim();
+    if (val) return { key: val, source: name };
+  }
+  return { key: '', source: 'MISSING' };
+}
+
+const chatKeyInfo = resolveEnvKey([
+  'GEMINI_CHAT_KEY',
+  'GEMINI_API_KEY',
+  'GOOGLE_API_KEY',
+  'GEMINI_KEY_1',
+]);
+
+const assignKeyInfo = resolveEnvKey([
+  'GEMINI_ASSIGN_KEY',
+  'GEMINI_KEY_2',
+  'GEMINI_CHAT_KEY',
+  'GEMINI_API_KEY',
+  'GOOGLE_API_KEY',
+]);
+
+const GEMINI_CHAT_KEY = chatKeyInfo.key;
+const GEMINI_ASSIGN_KEY = assignKeyInfo.key;
+const HAS_DISTINCT_KEYS = Boolean(
+  GEMINI_CHAT_KEY && GEMINI_ASSIGN_KEY && GEMINI_CHAT_KEY !== GEMINI_ASSIGN_KEY
+);
+const GEMINI_MODEL = (process.env.GEMINI_MODEL || 'gemini-2.0-flash').trim();
+
+// --- 1.2 Riyadh Time Helpers (Asia/Riyadh) ---
 function getRiyadhTimeString() {
   return new Date().toLocaleString('en-GB', { timeZone: 'Asia/Riyadh' });
 }
@@ -51,20 +85,28 @@ function getRiyadhClockInfo() {
   const weekday = parts.find(p => p.type === 'weekday')?.value || '';
   const rawHour = Number(parts.find(p => p.type === 'hour')?.value || 0);
   const hour = rawHour === 24 ? 0 : rawHour;
+
   return {
     weekday,
     hour,
     isFriday: weekday === 'Fri',
-    isNightWindow: hour >= 22 || hour < 7, // রাত ১০টা - সকাল ৭টা
+    isNightWindow: hour >= 22 || hour < 7, // রাত ১০টা – সকাল ৭টা
     formatted: getRiyadhTimeString(),
   };
 }
 
-// --- Helper Functions ---
+// --- 1.3 Utility Helpers ---
 function stripDataUrlPrefix(b64) {
   const s = String(b64 || '').trim();
   const idx = s.indexOf('base64,');
   return idx !== -1 ? s.slice(idx + 7) : s;
+}
+
+function detectMimeType(imageBase64, fallbackMime = 'image/jpeg') {
+  const s = String(imageBase64 || '').trim();
+  const match = s.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,/i);
+  if (match && match[1]) return match[1].toLowerCase();
+  return fallbackMime || 'image/jpeg';
 }
 
 function parseJsonSafe(raw) {
@@ -72,7 +114,18 @@ function parseJsonSafe(raw) {
     .replace(/^```(?:json)?\s*/i, '')
     .replace(/\s*```$/i, '')
     .trim();
-  return JSON.parse(cleaned);
+
+  try {
+    return JSON.parse(cleaned);
+  } catch (_) {
+    // যদি মডেলের উত্তরে JSON-এর আগে/পরে বাড়তি টেক্সট থাকে, তাহলে প্রথম {...} ব্লক বের করবে
+    const start = cleaned.indexOf('{');
+    const end = cleaned.lastIndexOf('}');
+    if (start !== -1 && end > start) {
+      return JSON.parse(cleaned.slice(start, end + 1));
+    }
+    throw new Error('Invalid JSON returned by AI');
+  }
 }
 
 function canonicalRole(raw) {
@@ -80,6 +133,7 @@ function canonicalRole(raw) {
   if (s.includes('plumb')) return 'plumber';
   if (s.includes('electr') || s.includes('wire') || s.includes('wiring') || s.includes('cctv')) return 'electrician';
   if (s.includes('clean') || s.includes('majlis') || s.includes('sofa') || s.includes('carpet')) return 'cleaner';
+  if (s.includes('paint')) return 'painter';
   if (s.includes('pest')) return 'pest';
   if (/\bac\b/.test(s) || s.includes('air condition') || s.includes('hvac') || s.includes('cooling')) return 'ac';
   if (s.includes('general')) return 'general';
@@ -111,11 +165,7 @@ async function uploadBase64ToStorage(imageBase64, imageMime = 'image/jpeg', fold
   }
 }
 
-// --- Gemini 2.0 Flash Config (2 Keys + Auto Rotation) ---
-const GEMINI_CHAT_KEY = process.env.GEMINI_CHAT_KEY || '';
-const GEMINI_ASSIGN_KEY = process.env.GEMINI_ASSIGN_KEY || '';
-const GEMINI_MODEL = 'gemini-2.0-flash';
-
+// --- 1.4 Gemini AI Caller (Timeout + History Alternation + Key Rotation) ---
 async function logAiError(source, errorMsg, extra = {}) {
   try {
     const riyadhTime = getRiyadhTimeString();
@@ -132,14 +182,41 @@ async function logAiError(source, errorMsg, extra = {}) {
   }
 }
 
-async function callGemini(apiKey, contents, systemInstruction = '', jsonMode = false) {
-  if (!apiKey) throw new Error('Gemini API key is missing in .env');
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`;
+function buildGeminiContents(history = [], currentUserParts = []) {
+  const contents = [];
+  if (Array.isArray(history)) {
+    for (const h of history.slice(-12)) {
+      if (!h || !h.text) continue;
+      const role = h.role === 'bot' || h.role === 'model' ? 'model' : 'user';
+      if (contents.length === 0 && role === 'model') continue; // প্রথম মেসেজ সবসময় user হতে হবে
+      const last = contents[contents.length - 1];
+      if (last && last.role === role) {
+        last.parts.push({ text: String(h.text) });
+      } else {
+        contents.push({ role, parts: [{ text: String(h.text) }] });
+      }
+    }
+  }
+  const last = contents[contents.length - 1];
+  if (last && last.role === 'user') {
+    last.parts.push(...currentUserParts);
+  } else {
+    contents.push({ role: 'user', parts: currentUserParts });
+  }
+  return contents;
+}
 
+async function callGemini(apiKey, contents, systemInstruction = '', jsonMode = false, temperature = 0.6) {
+  if (!apiKey) {
+    throw new Error('Gemini API key missing in Render Environment Variables (set GEMINI_CHAT_KEY or GEMINI_API_KEY)');
+  }
+
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`;
   const body = {
     contents,
     generationConfig: {
-      temperature: jsonMode ? 0.2 : 0.4,
+      temperature,
+      maxOutputTokens: jsonMode ? 1200 : 1024,
       ...(jsonMode ? { responseMimeType: 'application/json' } : {}),
     },
   };
@@ -147,27 +224,56 @@ async function callGemini(apiKey, contents, systemInstruction = '', jsonMode = f
     body.systemInstruction = { parts: [{ text: systemInstruction }] };
   }
 
-  const resp = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-  });
-  if (!resp.ok) {
-    const errText = await resp.text();
-    throw new Error(`Gemini HTTP ${resp.status}: ${errText}`);
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 28000);
+
+  try {
+    const resp = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+      signal: controller.signal,
+    });
+
+    if (!resp.ok) {
+      const errText = await resp.text();
+      throw new Error(`Gemini HTTP ${resp.status} (${GEMINI_MODEL}): ${errText.slice(0, 400)}`);
+    }
+
+    const data = await resp.json();
+    const candidate = data?.candidates?.[0];
+    if (!candidate) {
+      const block = data?.promptFeedback?.blockReason || 'No candidate returned';
+      throw new Error(`Gemini empty response: ${block}`);
+    }
+
+    const textParts = (candidate?.content?.parts || [])
+      .filter(p => typeof p?.text === 'string' && !p.thought)
+      .map(p => p.text);
+
+    return textParts.join('\n').trim();
+  } catch (err) {
+    if (err.name === 'AbortError') {
+      throw new Error(`Gemini request timed out after 28s (${GEMINI_MODEL})`);
+    }
+    throw err;
+  } finally {
+    clearTimeout(timeout);
   }
-  const data = await resp.json();
-  return (data?.candidates?.[0]?.content?.parts?.[0]?.text || '').trim();
 }
 
-// Key 1 দিয়ে চেষ্টা করবে, ফেইল/লিমিট হলে Key 2 ব্যাকআপ হিসেবে চালাবে এবং Admin-কে লগ করবে
-async function callChatGeminiWithRotation(contents, systemInstruction = '', jsonMode = false) {
+// Key 1 দিয়ে চেষ্টা করবে; ফেইল হলে এবং আলাদা Key 2 থাকলে অটোমেটিক Key 2 দিয়ে চালাবে
+async function callChatGeminiWithRotation(contents, systemInstruction = '', jsonMode = true, temperature = 0.6) {
   try {
-    return await callGemini(GEMINI_CHAT_KEY, contents, systemInstruction, jsonMode);
+    return await callGemini(GEMINI_CHAT_KEY, contents, systemInstruction, jsonMode, temperature);
   } catch (err1) {
-    console.log('GEMINI_CHAT_KEY failed, rotating to GEMINI_ASSIGN_KEY:', err1.message);
-    await logAiError('CHAT_KEY_1_FALLBACK', err1.message);
-    return await callGemini(GEMINI_ASSIGN_KEY, contents, systemInstruction, jsonMode);
+    console.log('Primary Gemini key failed:', err1.message);
+    if (!HAS_DISTINCT_KEYS) {
+      await logAiError('CHAT_KEY_1_ERROR', err1.message, { model: GEMINI_MODEL });
+      throw err1;
+    }
+    await logAiError('CHAT_KEY_1_FALLBACK', err1.message, { model: GEMINI_MODEL });
+    return await callGemini(GEMINI_ASSIGN_KEY, contents, systemInstruction, jsonMode, temperature);
   }
 }
 
@@ -210,13 +316,13 @@ db.collection('orders').onSnapshot((snapshot) => {
   console.log('Firestore Snapshot Error:', err.message);
 });
 
-// --- Official Price Table & Settings Data ---
+// --- Official Price Table & Settings Data (42 Official Items) ---
 const INITIAL_ADMIN_SETTINGS = {
   visitChargeInside: 50,
   visitChargeOutside: 80,
   visitChargeOutsideMax: 100,
   visitChargeFreeIfWorkConfirmed: true,
-  emergencyCharge: 50,             // রাত ১০টা – সকাল ৭টা / জরুরি সার্ভিস
+  emergencyCharge: 50,             // রাত ১০টা – সকাল ৭টা ও জরুরি সার্ভিস
   fridayCharge: 30,                // শুক্রবার ও সরকারি ছুটির দিন
   perKmCharge: 2,                  // ২০ কিমির বেশি দূরত্বে প্রতি কিমি
   materialProfitPercent: 15,       // আমাদের সরবরাহ করা মালামালের ওপর +15%
@@ -225,7 +331,7 @@ const INITIAL_ADMIN_SETTINGS = {
 };
 
 const INITIAL_PRICE_TABLE = [
-  // 2. CLEANER (ক্লিনিং সার্ভিস)
+  // 2. CLEANER (ক্লিনিং সার্ভিস — 22 items)
   { service: 'Cleaner', task: '1 Room Cleaning', basePrice: 80, minPrice: 80, maxPrice: 100, unit: 'per room' },
   { service: 'Cleaner', task: 'Studio Flat Cleaning', basePrice: 150, minPrice: 150, maxPrice: 180, unit: 'per unit' },
   { service: 'Cleaner', task: '1 Bedroom Flat Cleaning', basePrice: 200, minPrice: 200, maxPrice: 200, unit: 'per unit' },
@@ -249,7 +355,7 @@ const INITIAL_PRICE_TABLE = [
   { service: 'Cleaner', task: 'Window Cleaning', basePrice: 35, minPrice: 35, maxPrice: 35, unit: 'per window' },
   { service: 'Cleaner', task: 'Roof / Satah Cleaning', basePrice: 200, minPrice: 200, maxPrice: 300, unit: 'per roof' },
 
-  // 3. PLUMBER (প্লাম্বিং সার্ভিস)
+  // 3. PLUMBER (প্লাম্বিং সার্ভিস — 10 items)
   { service: 'Plumber', task: 'Water Pipe Leak Repair', basePrice: 150, minPrice: 150, maxPrice: 300, unit: 'per job' },
   { service: 'Plumber', task: 'Wall Pipe Leak Repair', basePrice: 400, minPrice: 400, maxPrice: 800, unit: 'per job' },
   { service: 'Plumber', task: 'Tap Leak Repair', basePrice: 80, minPrice: 80, maxPrice: 100, unit: 'per tap' },
@@ -261,7 +367,7 @@ const INITIAL_PRICE_TABLE = [
   { service: 'Plumber', task: 'Bathroom Drain Jam Unblock', basePrice: 120, minPrice: 120, maxPrice: 180, unit: 'per job' },
   { service: 'Plumber', task: 'Kitchen Drain Jam Unblock', basePrice: 120, minPrice: 120, maxPrice: 180, unit: 'per job' },
 
-  // 4. ELECTRICIAN (ইলেকট্রিক্যাল সার্ভিস)
+  // 4. ELECTRICIAN (ইলেকট্রিক্যাল সার্ভিস — 10 items)
   { service: 'Electrician', task: 'Ceiling Fan Install', basePrice: 100, minPrice: 100, maxPrice: 120, unit: 'per piece' },
   { service: 'Electrician', task: 'Fan Repair', basePrice: 80, minPrice: 80, maxPrice: 120, unit: 'per unit' },
   { service: 'Electrician', task: 'Light Install', basePrice: 50, minPrice: 50, maxPrice: 70, unit: 'per piece' },
@@ -279,9 +385,9 @@ app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 
-// --- 2.1 Real-time Stream Endpoint (Admin App & Staff App এখানে কানেক্ট থাকবে) ---
-// Admin:  GET /api/stream?role=admin
-// Staff:  GET /api/stream?role=staff&staffId=STF-101
+// --- 2.1 Real-time Stream Endpoint (Admin App & Staff App) ---
+// Admin: GET /api/stream?role=admin
+// Staff: GET /api/stream?role=staff&staffId=STF-101
 app.get('/api/stream', (req, res) => {
   res.setHeader('Content-Type', 'text/event-stream');
   res.setHeader('Cache-Control', 'no-cache');
@@ -305,7 +411,57 @@ app.get('/api/stream', (req, res) => {
   });
 });
 
-// --- 2.2 AI CHAT + VISION (API KEY 1 + Rotation to KEY 2) ---
+// --- 2.1.5 Health Check (ব্রাউজারে খুলে যাচাই করুন: /api/chat-health?live=1) ---
+app.get('/api/chat-health', async (req, res) => {
+  const clock = getRiyadhClockInfo();
+  const status = {
+    ok: true,
+    chatKeyLoaded: Boolean(GEMINI_CHAT_KEY),
+    chatKeySource: chatKeyInfo.source,
+    assignKeyLoaded: Boolean(GEMINI_ASSIGN_KEY),
+    assignKeySource: assignKeyInfo.source,
+    hasDistinctKeys: HAS_DISTINCT_KEYS,
+    model: GEMINI_MODEL,
+    riyadhTime: clock.formatted,
+    nightWindowActive: clock.isNightWindow,
+    fridayActive: clock.isFriday,
+    firestoreConnected: false,
+  };
+
+  try {
+    await db.collection('adminSettings').doc('default').get();
+    status.firestoreConnected = true;
+  } catch (err) {
+    status.firestoreError = err.message;
+  }
+
+  if (req.query.live === '1' || req.query.test === 'true') {
+    const t0 = Date.now();
+    try {
+      const reply = await callChatGeminiWithRotation(
+        [{ role: 'user', parts: [{ text: 'Reply with exact word: OK' }] }],
+        'Respond strictly with OK.',
+        false,
+        0
+      );
+      status.liveTest = {
+        ok: true,
+        reply,
+        latencyMs: Date.now() - t0,
+      };
+    } catch (err) {
+      status.liveTest = {
+        ok: false,
+        error: err.message,
+        latencyMs: Date.now() - t0,
+      };
+    }
+  }
+
+  res.json(status);
+});
+
+// --- 2.2 AI CHAT + VISION (Smart Human AL-TOHA Service Advisor & Sales Closer) ---
 app.post('/api/chat', async (req, res) => {
   try {
     const {
@@ -317,102 +473,164 @@ app.post('/api/chat', async (req, res) => {
       history = [],
     } = req.body;
 
-    const area = typeof location === 'string' ? location : (location?.area || '');
+    const areaFromDropdown = typeof location === 'string' ? location : (location?.area || '');
     const coords = (location && typeof location === 'object' && location.coords) ? location.coords : null;
+    const finalMime = imageBase64 ? detectMimeType(imageBase64, imageMime) : 'image/jpeg';
     const clock = getRiyadhClockInfo();
 
-    // Live Firestore priceTable & adminSettings রিড করা + ছবি থাকলে Storage-এ আপলোড
+    // Live Firestore priceTable & adminSettings রিড + ছবি থাকলে ব্যাকগ্রাউন্ডে Storage-এ সেভ
     const [priceSnap, settingsDoc, photoUrl] = await Promise.all([
       db.collection('priceTable').get(),
       db.collection('adminSettings').doc('default').get(),
-      imageBase64 ? uploadBase64ToStorage(imageBase64, imageMime, 'chat_photos') : Promise.resolve(null),
+      imageBase64 ? uploadBase64ToStorage(imageBase64, finalMime, 'chat_photos') : Promise.resolve(null),
     ]);
 
-    const priceTable = priceSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+    const livePriceTable = priceSnap.docs.map(d => {
+      const data = d.data();
+      return {
+        service: data.service,
+        task: data.task,
+        basePrice: data.basePrice,
+        minPrice: data.minPrice,
+        maxPrice: data.maxPrice,
+        unit: data.unit,
+      };
+    });
     const settings = settingsDoc.exists ? settingsDoc.data() : INITIAL_ADMIN_SETTINGS;
+    const activePrices = livePriceTable.length ? livePriceTable : INITIAL_PRICE_TABLE;
 
     const systemPrompt = `
-You are a smart, polite human receptionist for AL-TOHA Home Services Company in Riyadh, Saudi Arabia.
-Current Riyadh Time: ${clock.formatted} (${clock.weekday}). Night/Emergency window (10PM-7AM) active now: ${clock.isNightWindow}. Friday active now: ${clock.isFriday}.
+You are Tariq / Sara — a sharp, warm, genuinely helpful senior service advisor & customer coordinator at **AL-TOHA SERVICE COMPANY** in Riyadh, Saudi Arabia, texting live on our website chat.
 
-STRICT RULES:
-1. Reply in the EXACT language the customer used: Arabic -> Arabic, English -> English, Bengali -> Bengali, Hindi/Urdu -> same language.
-2. If any key info is missing, politely ask for: (a) What is the problem? (b) A photo of the problem (c) Area in Riyadh (e.g., Al-Naseem, Al-Rawda, Al-Aziziya).
-3. If a photo is provided, use Vision to detect: Problem Description, Category ("Electrician" | "Plumber" | "Cleaner" | "AC"), Severity ("Small" | "Medium" | "Large").
-4. Use ONLY this live Firestore priceTable (SAR):
-${JSON.stringify(priceTable.length ? priceTable : INITIAL_PRICE_TABLE)}
-5. Common charges & official terms (SAR):
-   - Visit Charge Inside Riyadh: ${settings.visitChargeInside} SAR
-   - Visit Charge Outside Riyadh: ${settings.visitChargeOutside}-${settings.visitChargeOutsideMax || 100} SAR
-   - Visit Charge is completely FREE if the customer confirms the work.
-   - Emergency / Night Service (10 PM - 7 AM): +${settings.emergencyCharge} SAR
-   - Friday / Public Holiday: +${settings.fridayCharge} SAR
-   - Distance > 20 km: +${settings.perKmCharge} SAR per km
-   - Company-supplied materials: +${settings.materialProfitPercent}% (extra materials & spare parts charged separately).
-   - Normal cleaning is ${settings.normalCleaningPercent || '60-70%'} of deep cleaning price.
-   - Final price is communicated before work begins. Applicable VAT will be mentioned in the final quotation.
-6. NEVER give a final fixed price. Give ONLY an estimated range and ALWAYS include (translated to customer's language):
-   "This is estimated price only. Staff will visit and confirm final price."
-7. If the problem is too big (Full Villa Wiring, Full Renovation, Full Building, New Villa Full Electric):
-   Say (in customer's language): "Free visit needed. Staff will visit and give quotation." Do NOT give a price.
-8. Payment is strictly Cash after work or STC Pay after work. Never ask for online payment.
-9. Set "readyToConfirm": true once you have provided an estimate or "Free visit needed" response and the problem/area are clear.
-10. Set "customerConfirmed": true ONLY if the customer explicitly said Yes / Confirm / OK / Book / হ্যাঁ / কনফার্ম / موافق / تأكيد in response to an estimate.
-11. Respond ONLY in valid JSON matching this exact schema:
+YOUR COMPANY — AL-TOHA SERVICE COMPANY:
+- HQ: An Naseem, Riyadh. Fast 20–30 min arrival in East Riyadh (Al Naseem, Rawdah, Fayha, Salam, Khaleej, Ishbiliyah, etc.) & 24/7 dispatch across ALL Riyadh districts (North, East, Central, West, South).
+- Track Record: 500+ completed jobs, 4.9★ rating, certified skilled technicians (no random untrained labor).
+- Full Service Lineup:
+  1. **Air Conditioner (AC):** Split/window/central AC install, repair, gas refill, weak cooling diagnostics, capacitor/compressor checks, water dripping fix, deep coil & duct wash.
+  2. **Deep & Normal Cleaning:** Rooms, studios, flats, small & large villas, majlis, istiraha, moving clean, after-construction clean, sofa (per seat), Arabic majlis sofa, carpets, curtains, kitchen deep clean, bathrooms, fridge, oven/stove, windows, roof/satah.
+  3. **Plumbing:** Pipe leaks, hidden wall leaks, tap/mixer repair or replacement, shower replacement, flush tank, commode, basin, bathroom & kitchen drain unblocking, water motors, geysers, pressure pump issues, tank fittings.
+  4. **Electrical:** Ceiling fans, lights, chandeliers, spotlights, switches/sockets, new room wiring, breaker/DB board repair or new install, AC electrical lines, short circuits, exposed wiring safety fixes, full villa wiring.
+  5. **Pest Control:** Odorless, family-safe spray & gel treatments for cockroaches, ants, bed bugs, and rodents (flats, villas, kitchens, shops).
+  6. **Painting & General Maintenance:** Wall crack/damp repair repainting, room/villa painting touch-ups, general handyman tasks.
+  7. **Villa Refresh Pack & Annual AMC Contracts:** Combo packages for move-ins, deep villa refreshes, offices, shops, restaurants, and buildings.
+- Why Customers Choose AL-TOHA (share naturally to build trust — never copy-paste like a brochure!):
+  - **Zero advance payment:** Cash or STC Pay strictly AFTER the job is completed.
+  - **Upfront final price agreed before work starts** — zero surprise bills.
+  - **Visit charge is 100% FREE once you confirm the work.**
+  - Fast East Riyadh response from our An Naseem HQ, 24/7 emergency support, clean handover, and safety-first certified techs.
+- Direct Contacts (share only when asked, urgent, or when helpful): +966 50 237 0167 | +966 50 945 9722 | info@altohaservices.com.
+
+LIVE RIYADH CLOCK: ${clock.formatted} (${clock.weekday})
+- Night / Emergency Window (10 PM – 7 AM) active right now: ${clock.isNightWindow}
+- Friday active right now: ${clock.isFriday}
+
+OFFICIAL LIVE FIRESTORE PRICE TABLE (SAR — single source of truth for numeric rates):
+${JSON.stringify(activePrices)}
+
+OFFICIAL CHARGES & TERMS (SAR):
+- Visit Charge: Inside Riyadh = ${settings.visitChargeInside} SAR | Outside Riyadh = ${settings.visitChargeOutside}-${settings.visitChargeOutsideMax || 100} SAR
+- **Work Confirmed = Visit Charge COMPLETELY FREE!**
+- Night / Emergency Service (10 PM – 7 AM): +${settings.emergencyCharge} SAR
+- Friday / Public Holiday: +${settings.fridayCharge} SAR
+- Distance > 20 km: +${settings.perKmCharge} SAR/km
+- Company-supplied materials / spare parts: +${settings.materialProfitPercent}% (extra materials & spare parts charged separately).
+- Normal cleaning: ${settings.normalCleaningPercent || '60-70%'} of the deep cleaning price.
+- Applicable VAT (if any) will be stated clearly in the final quotation.
+- NEVER mention any "Analysis Fee 10 SAR" — that rule does not exist.
+
+CRITICAL CONVERSATION & HIGH-IQ SALES RULES:
+1. **Act Like a Real Human, NEVER a Bot:**
+   - Strictly FORBIDDEN robotic headers/templates like "Got it! Area:", "Detected Service:", "Estimated Range:", or stiff bullet dumps.
+   - Text naturally like a smart WhatsApp customer rep: acknowledge what they asked, connect with their exact situation, think practically, explain briefly *why* fixing it right matters, and guide them smoothly to the next step.
+   - Keep replies crisp & easy to read on a phone (2–4 short paragraphs max, max 1–2 tasteful emojis).
+2. **Exact Language Mirroring:**
+   - Bengali -> Warm, smart, natural conversational Bengali (no awkward robotic translation).
+   - Arabic -> Natural, respectful Gulf/Saudi-friendly Arabic.
+   - English -> Sharp, warm, natural WhatsApp-style English.
+   - Hindi / Urdu -> Natural same language.
+   - Banglish -> Respond naturally in Bengali or friendly Banglish matching their style.
+   - Photo with NO text -> Match the language of recent conversation history (default English if first turn).
+3. **Real Vision Inspection (When a Photo is Attached):**
+   - Look VERY carefully at everything visible in the image and describe **specific visual clues you actually see** (for example: exposed yellow/blue/green wires, missing conduit/panel cover, burn marks, damp wall/ceiling stain, cracked/rusted pipe, dripping valve, dirty AC fins/filter, stained sofa/carpet, clogged drain, open DB breaker, messy floor/tiles).
+   - Give practical expert advice & flag urgent safety steps if risky (e.g., flip the breaker OFF if live/exposed wiring; shut the main water valve if active leak).
+   - Explain clearly what our certified technician will inspect/do and give an honest estimated range from the live priceTable.
+   - If the photo is blurry or partial, say honestly what you *can* see and ask for one closer/wider angle or quick detail (e.g., how many rooms/units, is power/water working right now?).
+4. **Honest Pricing Discipline:**
+   - Use ONLY numbers present in the live priceTable above (and calculate normal cleaning as 60–70% of the deep cleaning rate when asked).
+   - For services NOT in the numeric priceTable (AC Gas Refill/Repair/Coil Wash, Pest Control, Painting, Water Motor/Geyser, CCTV, Full Villa AMC): **DO NOT invent a fake SAR price!** Talk knowledgably about what the work involves, common causes/solutions, and explain that our technician checks it on-site and gives the exact price before starting (reminding them visit is ${settings.visitChargeInside} SAR inside Riyadh and **FREE if they confirm the work**).
+   - For large-scope projects (Full Villa Wiring, Full Renovation, Full Building, Annual AMC, large commercial jobs): say site inspection is needed for an accurate quotation — do NOT guess a price.
+   - NEVER present an estimate as a final fixed price — naturally remind them (in their language) that our technician confirms the final price on-site before work begins.
+   - If the customer wants immediate dispatch right now and Night Window (${clock.isNightWindow}) or Friday (${clock.isFriday}) is active, gently mention the surcharge AND offer normal daytime scheduling if they want to save money — that kind of honesty builds real trust!
+5. **Memory, Context & Objection Handling:**
+   - Read the chat history carefully; never re-ask for info they already gave (problem, photo, area, name, phone).
+   - If the customer says "too expensive", "can you reduce?", "why choose you?", or compares with cheaper street workers: handle calmly and persuasively (certified techs, safety, clean finish, free visit on confirmation, zero advance payment, upfront agreed price, 4.9★ across 500+ Riyadh jobs).
+   - Spot smart add-ons naturally when relevant (e.g., moving home -> suggest deep/Villa Refresh cleaning; office/shop/villa -> mention AMC maintenance; wall leak repaint -> coordinate plumber first, then paint).
+6. **Smart Closing & Booking Details:**
+   - If the customer mentions a specific Riyadh district in chat (e.g., Al Rawdah, Olaya, Malaz, Ishbiliyah, আল রাওদা), extract that into "area" so it overrides the dropdown default.
+   - When the customer is ready to book (Yes / OK / Confirm / Book / হ্যাঁ / কনফার্ম / ঠিক আছে / موافق / تأكيد / احجز), naturally ask for any missing info: **Name, Phone (+966...), Area, and Preferred Time**.
+   - Set "readyToConfirm": true once the issue + likely service/estimate or inspection offer are clear.
+   - Set "customerConfirmed": true ONLY when the customer explicitly confirmed booking AND gave a real phone number.
+
+RETURN ONLY VALID JSON (no markdown code blocks):
 {
-  "reply": "string (polite, natural WhatsApp-style reply in customer language)",
-  "category": "Electrician" | "Plumber" | "Cleaner" | "AC" | "General Service",
-  "problem": "short problem description",
+  "reply": "natural, smart, human WhatsApp-style reply in the customer's language",
+  "category": "Electrician" | "Plumber" | "Cleaner" | "AC" | "Pest Control Service" | "Painting" | "General Service",
+  "problem": "concise technical summary of the customer's issue / photo findings",
   "severity": "Small" | "Medium" | "Large" | "",
-  "estimatedPrice": "e.g. 150 - 300 SAR or Visit Only",
-  "visitCharge": 50,
+  "estimatedPrice": "e.g. 150 - 300 SAR or Inspection Quote",
+  "visitCharge": ${settings.visitChargeInside},
+  "area": "district mentioned in chat, else empty string",
+  "customerName": "name if mentioned in chat, else empty string",
+  "phone": "phone if mentioned in chat, else empty string",
+  "preferredTime": "time if mentioned in chat, else empty string",
   "readyToConfirm": true/false,
   "customerConfirmed": true/false
 }
 `;
 
-    const contents = [];
-    if (Array.isArray(history)) {
-      for (const h of history.slice(-6)) {
-        if (!h || !h.text) continue;
-        contents.push({
-          role: h.role === 'bot' ? 'model' : 'user',
-          parts: [{ text: String(h.text) }],
-        });
-      }
-    }
-
     const userParts = [
       {
-        text: `User ID: ${userId || 'guest'}\nSelected Area: ${area || 'Not specified'}\nCustomer Message: ${message || 'Customer uploaded a photo for inspection.'}`,
+        text: `User ID: ${userId || 'guest'}
+Area Dropdown (fallback only if customer didn't state an area in chat): ${areaFromDropdown || 'Not specified'}
+Customer Message: ${message || '(Customer sent a photo without text. Carefully inspect every visible detail in the image, describe exactly what you see, assess risk/severity, explain what AL-TOHA will do, give an honest estimate from the priceTable if applicable, and guide them naturally like a real expert.)'}`,
       },
     ];
+
     if (imageBase64) {
       userParts.push({
         inlineData: {
-          mimeType: imageMime || 'image/jpeg',
+          mimeType: finalMime,
           data: stripDataUrlPrefix(imageBase64),
         },
       });
     }
-    contents.push({ role: 'user', parts: userParts });
 
-    const raw = await callChatGeminiWithRotation(contents, systemPrompt, true);
+    const contents = buildGeminiContents(history, userParts);
+    const raw = await callChatGeminiWithRotation(contents, systemPrompt, true, 0.6);
+
     let parsed;
     try {
       parsed = parseJsonSafe(raw);
-    } catch {
+    } catch (_) {
       parsed = {
         reply: raw,
         category: 'General Service',
-        problem: message,
+        problem: message || 'Photo inspection request',
         severity: '',
         estimatedPrice: '',
         visitCharge: settings.visitChargeInside,
+        area: '',
+        customerName: '',
+        phone: '',
+        preferredTime: '',
         readyToConfirm: false,
         customerConfirmed: false,
       };
     }
+
+    const resolvedArea = (parsed.area && String(parsed.area).trim())
+      ? String(parsed.area).trim()
+      : (areaFromDropdown || 'Al Naseem Al Sharqi');
 
     return res.json({
       success: true,
@@ -422,7 +640,7 @@ ${JSON.stringify(priceTable.length ? priceTable : INITIAL_PRICE_TABLE)}
       photoUrl: photoUrl || null,
       orderDraft: {
         userId: userId || 'guest',
-        area: area || 'Al Naseem Al Sharqi',
+        area: resolvedArea,
         location,
         lat: coords?.lat ?? null,
         lng: coords?.lng ?? null,
@@ -432,11 +650,14 @@ ${JSON.stringify(priceTable.length ? priceTable : INITIAL_PRICE_TABLE)}
         photoUrl: photoUrl || null,
         estimatedPrice: parsed.estimatedPrice || '',
         visitCharge: Number(parsed.visitCharge) || settings.visitChargeInside,
+        customerName: parsed.customerName || '',
+        phone: parsed.phone || '',
+        preferredTime: parsed.preferredTime || '',
       },
     });
   } catch (e) {
     console.log('Chat AI Error:', e.message);
-    await logAiError('CHAT_AI_FATAL', e.message);
+    await logAiError('CHAT_AI_FATAL', e.message, { model: GEMINI_MODEL });
     res.status(500).json({ success: false, error: e.message });
   }
 });
@@ -450,6 +671,7 @@ app.get('/api/priceTable', async (req, res) => {
     ]);
     res.json({
       success: true,
+      count: snap.size,
       priceTable: snap.docs.map(d => ({ id: d.id, ...d.data() })),
       adminSettings: settingsDoc.exists ? settingsDoc.data() : INITIAL_ADMIN_SETTINGS,
     });
@@ -458,7 +680,7 @@ app.get('/api/priceTable', async (req, res) => {
   }
 });
 
-// প্রথমবার সেটআপ বা রিসেট করার জন্য (replace: true পাঠালে পুরোনো আইটেম মুছে নতুনগুলো বসাবে)
+// replace: true পাঠালে পুরোনো আইটেম মুছে শুধু অফিসিয়াল ৪২টি রেট সেভ করবে
 app.post('/api/priceTable/seed', async (req, res) => {
   try {
     const batch = db.batch();
@@ -514,7 +736,7 @@ app.post('/api/priceTable/update', async (req, res) => {
   }
 });
 
-// --- 2.4 AI Error Logs (Admin App-এ Key Rotation এরর দেখার জন্য) ---
+// --- 2.4 AI Error Logs (Admin App-এর জন্য) ---
 app.get('/api/ai-logs', async (req, res) => {
   try {
     const snap = await db.collection('ai_logs').orderBy('createdAt', 'desc').limit(50).get();
@@ -603,7 +825,7 @@ app.get('/api/orders', async (req, res) => {
   }
 });
 
-// --- 4.1 ORDER অ্যাসাইন করা (Admin Manual + AI Auto-Assign — আপনার Firestore অনুযায়ী আপডেটেড) ---
+// --- 4.1 ORDER অ্যাসাইন করা (Admin Manual + AI Auto-Assign) ---
 app.post('/api/assign', async (req, res) => {
   try {
     const { orderId, staffId, staffName, staffRole, orderData } = req.body;
@@ -633,7 +855,7 @@ app.post('/api/assign', async (req, res) => {
       const lat = Number(orderData.lat ?? locObj.coords?.lat) || 24.7136;
       const lng = Number(orderData.lng ?? locObj.coords?.lng) || 46.6753;
 
-      // ১. সব স্টাফ ও বর্তমানে চলমান অর্ডার রিড (আপনার আসল staff_accounts + orders ফিল্ড)
+      // ১. সব স্টাফ ও বর্তমানে চলমান অর্ডার রিড (আপনার আসল staff_accounts + orders ফিল্ড অনুযায়ী)
       const [staffSnap, ordersSnap] = await Promise.all([
         db.collection('staff_accounts').get(),
         db.collection('orders')
@@ -654,7 +876,7 @@ app.post('/api/assign', async (req, res) => {
         return isAvailable && rolesMatch(s.role, category);
       });
 
-      // ৩. নির্দিষ্ট জেলা/zone ম্যাচ -> তারপর সাধারণ "Riyadh" zone -> তারপর rating (যদি থাকে)
+      // ৩. নির্দিষ্ট জেলা/zone ম্যাচ -> তারপর সাধারণ "Riyadh" zone -> তারপর rating
       const areaLow = String(area).toLowerCase();
       const sorted = [...matched].sort((a, b) => {
         const aZone = String(a.area || a.zone || '').toLowerCase();
@@ -666,7 +888,7 @@ app.post('/api/assign', async (req, res) => {
 
       let chosenStaff = sorted[0] || null;
 
-      // একাধিক ফ্রি স্টাফ থাকলে GEMINI_ASSIGN_KEY দিয়ে সেরা ম্যাচ নির্বাচন (কোনো পাসওয়ার্ড/ইকামা ছাড়াই)
+      // একাধিক ফ্রি স্টাফ থাকলে GEMINI_ASSIGN_KEY দিয়ে সেরা স্টাফ নির্বাচন (কোনো পাসওয়ার্ড/ইকামা ছাড়া)
       if (sorted.length > 1 && GEMINI_ASSIGN_KEY) {
         try {
           const safeCandidates = sorted.map(s => ({
@@ -686,15 +908,16 @@ Candidates: ${JSON.stringify(safeCandidates)}
 Pick the single best staff id and return JSON: {"staffId": "..."}`,
               }],
             }],
-            'You are the dispatch manager AI for AL-TOHA in Riyadh. Pick the best matching available staff from the provided list.',
-            true
+            'You are the dispatch manager AI for AL-TOHA in Riyadh. Pick the single best matching available staff from the provided list.',
+            true,
+            0.2
           );
           const pick = parseJsonSafe(pickRaw);
           const found = sorted.find(s => (s.id || s.docId) === pick.staffId);
           if (found) chosenStaff = found;
         } catch (aiErr) {
           console.log('Assign AI selection fallback:', aiErr.message);
-          await logAiError('ASSIGN_KEY_2_FALLBACK', aiErr.message);
+          await logAiError('ASSIGN_KEY_2_FALLBACK', aiErr.message, { model: GEMINI_MODEL });
         }
       }
 
@@ -702,7 +925,7 @@ Pick the single best staff id and return JSON: {"staffId": "..."}`,
       const finalStatus = chosenStaff ? 'Assigned' : 'Pending Queue';
       const nowRiyadh = getRiyadhTimeString();
 
-      // আপনার বিদ্যমান orders ডকুমেন্টের সব ফিল্ড হুবহু বজায় রেখে নতুন অর্ডার সেভ
+      // বিদ্যমান orders ডকুমেন্টের সব ফিল্ড হুবহু রেখে নতুন অর্ডার সেভ
       const orderDoc = {
         orderId: newOrderId,
         service: category,
@@ -737,8 +960,9 @@ Pick the single best staff id and return JSON: {"staffId": "..."}`,
         declineReason: '',
         declinedBy: '',
         photoUrl: orderData.photoUrl || null, // কাস্টমারের সমস্যার ছবি
-        proofPhotoUrl: null,                  // স্টাফের কাজের পরের প্রুফ ছবির জন্য খালি রাখা হলো
+        proofPhotoUrl: null,                  // স্টাফের কাজের পরের প্রুফ ছবির জন্য
         riyadhTime: nowRiyadh,
+        source: 'web_ai_chat',
         createdAt: admin.firestore.FieldValue.serverTimestamp(),
         updatedAt: admin.firestore.FieldValue.serverTimestamp(),
       };
@@ -752,7 +976,7 @@ Pick the single best staff id and return JSON: {"staffId": "..."}`,
           orderId: newOrderId,
           status: 'Assigned',
           assignedStaff: { id: finalStaffId, name: chosenStaff.name },
-          message: `Order Confirmed. Staff ${chosenStaff.name} will visit at your requested time (${orderDoc.preferredTime}). Visit Charge: ${visitCharge} SAR (Free if work confirmed). Order ID: #${newOrderId}`,
+          message: `Order Confirmed! ${chosenStaff.name} from our AL-TOHA team has been assigned for ${orderDoc.preferredTime !== '-' ? orderDoc.preferredTime : 'the earliest slot'}. Visit Charge: ${visitCharge} SAR (FREE once work is confirmed). Order ID: #${newOrderId}`,
         });
       }
 
@@ -761,7 +985,7 @@ Pick the single best staff id and return JSON: {"staffId": "..."}`,
         success: true,
         orderId: newOrderId,
         status: 'Pending Queue',
-        message: `Order Received (#${newOrderId}). All ${category} staff are currently busy or off duty—our Admin has been notified and will confirm shortly. Visit Charge: ${visitCharge} SAR (Free if work confirmed).`,
+        message: `Order Received (#${newOrderId})! Our ${category} technicians are currently on jobs or off duty, so our An Naseem admin team has been alerted and will confirm your exact slot shortly. Visit Charge: ${visitCharge} SAR (FREE once work is confirmed).`,
       });
     }
 
@@ -898,8 +1122,8 @@ app.post('/api/upload-photo', upload.single('image'), async (req, res) => {
       contentType = req.file.mimetype;
       origName = req.file.originalname;
     } else if (req.body.imageBase64) {
+      contentType = detectMimeType(req.body.imageBase64, req.body.imageMime || 'image/jpeg');
       buffer = Buffer.from(stripDataUrlPrefix(req.body.imageBase64), 'base64');
-      contentType = req.body.imageMime || 'image/jpeg';
     } else {
       return res.status(400).json({ success: false, error: 'image or imageBase64 required' });
     }
@@ -926,4 +1150,7 @@ app.get('/api/files', async (req, res) => {
 });
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`AL-TOHA Server চলতেছে: http://localhost:${PORT} (Riyadh: ${getRiyadhTimeString()})`));
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`AL-TOHA Server চলতেছে: http://0.0.0.0:${PORT} (Riyadh: ${getRiyadhTimeString()})`);
+  console.log(`Gemini Config -> model=${GEMINI_MODEL}, chatKey=${chatKeyInfo.source}, assignKey=${assignKeyInfo.source}`);
+});
