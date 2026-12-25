@@ -66,7 +66,7 @@ const GEMINI_ASSIGN_KEY = assignKeyInfo.key;
 const HAS_DISTINCT_KEYS = Boolean(
   GEMINI_CHAT_KEY && GEMINI_ASSIGN_KEY && GEMINI_CHAT_KEY !== GEMINI_ASSIGN_KEY
 );
-const GEMINI_MODEL = (process.env.GEMINI_MODEL || 'gemini-2.0-flash').trim();
+const GEMINI_MODEL = (process.env.GEMINI_MODEL || 'gemini-3.8-flash').trim();
 
 // --- 1.2 Riyadh Time Helpers (Asia/Riyadh) ---
 function getRiyadhTimeString() {
