@@ -2409,5 +2409,554 @@ syncBrandLabels(); updateEstimator(); renderDistricts(); renderFaq(); updateHist
 initServiceCarousel();
 requestAnimationFrame(syncAllThumbs);
 </script>
+<!-- =========================================================
+     AL-TOHA PREMIUM AI HELP BOT (WHATSAPP-STYLE)
+     Matches existing Monochrome Theme + RTL/LTR + Photo + GPS
+     Paste right before </body> in your existing index.html
+     ========================================================= -->
+<style>
+  #altoha-chat-fab {
+    position: fixed;
+    right: 20px;
+    bottom: 92px;
+    z-index: 980;
+    width: 58px;
+    height: 58px;
+    border-radius: 9999px;
+    background: #09090B;
+    color: #FFFFFF;
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 14px 35px rgba(9, 9, 11, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
+  }
+  #altoha-chat-fab:hover { transform: scale(1.06) translateY(-2px); background: #18181B; }
+  #altoha-chat-fab:active { transform: scale(0.95); }
+  @media (min-width: 1024px) {
+    #altoha-chat-fab { bottom: 26px; right: 26px; width: 62px; height: 62px; }
+  }
+  html[dir="rtl"] #altoha-chat-fab { right: auto; left: 20px; }
+  @media (min-width: 1024px) {
+    html[dir="rtl"] #altoha-chat-fab { left: 26px; }
+  }
+
+  #altoha-chat-fab .fab-pulse {
+    position: absolute;
+    inset: -3px;
+    border-radius: 9999px;
+    border: 2px solid #10B981;
+    opacity: 0;
+    animation: fabPing 2.6s ease-out infinite;
+    pointer-events: none;
+  }
+  @keyframes fabPing {
+    0% { transform: scale(0.95); opacity: 0.7; }
+    100% { transform: scale(1.38); opacity: 0; }
+  }
+
+  #altoha-chat-badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 9999px;
+    background: #10B981;
+    color: #09090B;
+    font-size: 10px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #FFFFFF;
+  }
+
+  #altoha-chat-window {
+    position: fixed;
+    right: 16px;
+    bottom: 92px;
+    z-index: 1090;
+    width: calc(100vw - 32px);
+    max-width: 390px;
+    height: min(610px, calc(100dvh - 120px));
+    background: #FFFFFF;
+    border: 1px solid #E4E4E7;
+    border-radius: 26px;
+    box-shadow: 0 28px 70px rgba(9, 9, 11, 0.28);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.96);
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  #altoha-chat-window.open {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    pointer-events: auto;
+  }
+  @media (min-width: 1024px) {
+    #altoha-chat-window { right: 26px; bottom: 100px; }
+  }
+  html[dir="rtl"] #altoha-chat-window { right: auto; left: 16px; }
+  @media (min-width: 1024px) {
+    html[dir="rtl"] #altoha-chat-window { left: 26px; }
+  }
+
+  .chat-bg-pattern {
+    background-color: #F4F4F5;
+    background-image: radial-gradient(rgba(9, 9, 11, 0.055) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+
+  .chat-bubble {
+    max-width: 84%;
+    padding: 10px 13px;
+    border-radius: 18px;
+    font-size: 13px;
+    line-height: 1.48;
+    word-wrap: break-word;
+    animation: bubbleIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes bubbleIn {
+    from { opacity: 0; transform: translate3d(0, 8px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  .chat-bubble-bot {
+    background: #FFFFFF;
+    color: #09090B;
+    border: 1px solid #E4E4E7;
+    border-bottom-left-radius: 5px;
+    align-self: flex-start;
+    box-shadow: 0 2px 6px rgba(9, 9, 11, 0.04);
+  }
+  html[dir="rtl"] .chat-bubble-bot {
+    border-bottom-left-radius: 18px;
+    border-bottom-right-radius: 5px;
+  }
+  .chat-bubble-user {
+    background: #09090B;
+    color: #FFFFFF;
+    border-bottom-right-radius: 5px;
+    align-self: flex-end;
+    box-shadow: 0 4px 12px rgba(9, 9, 11, 0.14);
+  }
+  html[dir="rtl"] .chat-bubble-user {
+    border-bottom-right-radius: 18px;
+    border-bottom-left-radius: 5px;
+  }
+
+  .typing-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 2px;
+  }
+  .typing-dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: #71717A;
+    animation: typingBounce 1.2s infinite ease-in-out;
+  }
+  .typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+  .typing-dots span:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes typingBounce {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+    30% { transform: translateY(-4px); opacity: 1; }
+  }
+
+  .chat-chip {
+    background: #FFFFFF;
+    border: 1px solid #E4E4E7;
+    color: #09090B;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 11px;
+    border-radius: 9999px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .chat-chip:hover {
+    background: #09090B;
+    border-color: #09090B;
+    color: #FFFFFF;
+  }
+</style>
+
+<!-- Floating Chat Button -->
+<button id="altoha-chat-fab" onclick="toggleAltohaChat()" aria-label="Open AL-TOHA AI Support Chat">
+  <span class="fab-pulse"></span>
+  <span id="altoha-chat-badge">1</span>
+  <svg id="fab-icon-chat" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    <path d="M8 10h.01"/><path d="M12 10h.01"/><path d="M16 10h.01"/>
+  </svg>
+  <svg id="fab-icon-close" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+    <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+  </svg>
+</button>
+
+<!-- Chat Window -->
+<section id="altoha-chat-window" aria-label="AL-TOHA AI Assistant">
+  <!-- Header -->
+  <div class="bg-ink text-white px-4 py-3.5 flex items-center justify-between gap-2 shrink-0 border-b border-white/10">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="relative shrink-0">
+        <img src="https://files.catbox.moe/r3h6d2.jpg" alt="AL-TOHA AI" class="w-10 h-10 rounded-full object-cover border border-white/25">
+        <span class="absolute bottom-0 end-0 w-3 h-3 rounded-full bg-emerald-400 border-2 border-ink"></span>
+      </div>
+      <div class="min-w-0">
+        <p class="font-heading font-extrabold text-[14px] leading-tight truncate flex items-center gap-1.5">
+          <span>AL-TOHA AI</span>
+          <span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-white/15 text-[9px] font-mono uppercase tracking-wider">24/7</span>
+        </p>
+        <p class="text-[11px] text-zinc-400 truncate mt-0.5" data-en="Instant quote • Photo & area support" data-ar="تسعير فوري • دعم الصور والموقع">Instant quote • Photo & area support</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1 shrink-0">
+      <button type="button" onclick="resetAltohaChat()" title="Clear chat" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+      </button>
+      <button type="button" onclick="toggleAltohaChat(false)" title="Close" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Area Selector Bar -->
+  <div class="bg-zincx-surface border-b border-zincx-line px-3 py-2 flex items-center gap-2 shrink-0">
+    <svg class="w-3.5 h-3.5 text-zinc-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+    <select id="chat-area-select" class="bg-transparent text-[11px] font-bold text-ink flex-1 outline-none cursor-pointer truncate"></select>
+    <button type="button" onclick="captureChatLocation()" title="Use GPS Location" class="px-2.5 py-1 rounded-full bg-white border border-zinc-200 hover:border-ink text-[10px] font-bold text-ink flex items-center gap-1 shrink-0 transition">
+      <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
+      <span id="chat-gps-label">GPS</span>
+    </button>
+  </div>
+
+  <!-- Messages Area -->
+  <div id="altoha-chat-messages" class="chat-bg-pattern flex-1 overflow-y-auto p-3.5 flex flex-col gap-2.5 no-scrollbar"></div>
+
+  <!-- Quick Reply Chips -->
+  <div class="bg-white border-t border-zincx-line px-3 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+    <button type="button" class="chat-chip" onclick="sendQuickChat('AC Service & Cooling problem')">❄️ AC</button>
+    <button type="button" class="chat-chip" onclick="sendQuickChat('Deep Cleaning for room / villa')">✨ Cleaning</button>
+    <button type="button" class="chat-chip" onclick="sendQuickChat('Plumbing leak / jam')">💧 Plumber</button>
+    <button type="button" class="chat-chip" onclick="sendQuickChat('Electrical short circuit / wiring')">⚡ Electrician</button>
+    <button type="button" class="chat-chip" onclick="sendQuickChat('Emergency service needed ASAP')">🚨 Emergency</button>
+  </div>
+
+  <!-- Photo Preview Bar -->
+  <div id="chat-photo-preview-bar" class="hidden bg-zincx-surface border-t border-zincx-line px-3 py-2 flex items-center gap-2.5 shrink-0">
+    <img id="chat-photo-thumb" src="" alt="Selected photo" class="w-11 h-11 rounded-xl object-cover border border-zinc-300">
+    <div class="min-w-0 flex-1">
+      <p class="text-[11px] font-bold text-ink truncate" id="chat-photo-name">photo.jpg</p>
+      <p class="text-[10px] text-zinc-500">Ready for AI Vision analysis</p>
+    </div>
+    <button type="button" onclick="clearChatPhoto()" class="w-7 h-7 rounded-full bg-zinc-200 hover:bg-zinc-300 flex items-center justify-center text-ink">
+      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </div>
+
+  <!-- Input Area -->
+  <form onsubmit="handleChatSubmit(event)" class="bg-white border-t border-zincx-line p-2.5 flex items-end gap-2 shrink-0">
+    <input id="chat-photo-input" type="file" accept="image/*" class="hidden" onchange="onChatPhotoSelected(event)">
+    <button type="button" onclick="document.getElementById('chat-photo-input').click()" title="Upload problem photo" class="w-10 h-10 rounded-full bg-zinc-100 hover:bg-zinc-200 text-ink flex items-center justify-center shrink-0 transition">
+      <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+    </button>
+
+    <textarea id="chat-text-input" rows="1" placeholder="Write your problem (EN / AR / BN)..." class="bw-field flex-1 rounded-2xl px-3.5 py-2.5 text-[13px] resize-none max-h-24 leading-snug" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();handleChatSubmit(event);}"></textarea>
+
+    <button id="chat-send-btn" type="submit" class="w-10 h-10 rounded-full bg-ink hover:bg-zinc-800 text-white flex items-center justify-center shrink-0 transition disabled:opacity-50" aria-label="Send message">
+      <svg class="w-4 h-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </form>
+</section>
+
+<script>
+(() => {
+  const CHAT_API_URL = '/api/chat';     // Connect to Server.js in next step
+  const ASSIGN_API_URL = '/api/assign'; // Connect to Server.js in next step
+
+  let chatOpen = false;
+  let chatPendingPhotoBase64 = null;
+  let chatPendingPhotoMime = 'image/jpeg';
+  let chatGpsCoords = null;
+  let chatSending = false;
+  let lastOrderDraft = null;
+  const chatUserId = localStorage.getItem('altoha_chat_uid') || (() => {
+    const id = 'web_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+    localStorage.setItem('altoha_chat_uid', id);
+    return id;
+  })();
+
+  function getAreaOptions() {
+    const sel = document.getElementById('chat-area-select');
+    if (!sel) return;
+    if (typeof RIYADH_DISTRICTS !== 'undefined' && Array.isArray(RIYADH_DISTRICTS)) {
+      sel.innerHTML = RIYADH_DISTRICTS.map(d =>
+        `<option value="${escapeHtml(d.en)}">${escapeHtml(d.en)} — ${escapeHtml(d.ar)}</option>`
+      ).join('');
+    } else {
+      sel.innerHTML = '<option value="Al Naseem Al Sharqi">Al Naseem Al Sharqi — النسيم الشرقي</option>';
+    }
+  }
+
+  function formatNowTime() {
+    return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  }
+
+  function scrollChatToBottom() {
+    const box = document.getElementById('altoha-chat-messages');
+    if (box) box.scrollTop = box.scrollHeight;
+  }
+
+  function appendChatMessage({ role, text, imageUrl = null, showConfirm = false, draftData = null }) {
+    const box = document.getElementById('altoha-chat-messages');
+    if (!box) return;
+
+    const bubble = document.createElement('div');
+    bubble.className = `chat-bubble ${role === 'user' ? 'chat-bubble-user' : 'chat-bubble-bot'}`;
+
+    let html = '';
+    if (imageUrl) {
+      html += `<img src="${imageUrl}" alt="Problem photo" class="w-full max-w-[220px] rounded-xl mb-2 border ${role === 'user' ? 'border-white/20' : 'border-zinc-200'}">`;
+    }
+    html += `<div class="whitespace-pre-line">${escapeHtml(text)}</div>`;
+    html += `<div class="text-[9px] mt-1 ${role === 'user' ? 'text-zinc-400 text-end' : 'text-zinc-400 text-end'}">${formatNowTime()}</div>`;
+
+    if (showConfirm && role === 'bot') {
+      lastOrderDraft = draftData || lastOrderDraft;
+      html += `
+        <div class="mt-2.5 pt-2.5 border-t border-zinc-200 flex gap-1.5">
+          <button type="button" onclick="confirmAltohaChatOrder()" class="flex-1 bg-ink text-white text-[11px] font-bold py-2 px-3 rounded-xl hover:opacity-90 transition">
+            ✅ Confirm & Book
+          </button>
+          <button type="button" onclick="openOrderModal(window._chatCat||'General Service','خدمة عامة')" class="bg-zinc-100 text-ink text-[11px] font-bold py-2 px-3 rounded-xl hover:bg-zinc-200 transition">
+            Form
+          </button>
+        </div>
+      `;
+    }
+
+    bubble.innerHTML = html;
+    box.appendChild(bubble);
+    scrollChatToBottom();
+  }
+
+  function showTyping() {
+    const box = document.getElementById('altoha-chat-messages');
+    if (!box || document.getElementById('chat-typing-bubble')) return;
+    const div = document.createElement('div');
+    div.id = 'chat-typing-bubble';
+    div.className = 'chat-bubble chat-bubble-bot';
+    div.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div>';
+    box.appendChild(div);
+    scrollChatToBottom();
+  }
+
+  function hideTyping() {
+    const el = document.getElementById('chat-typing-bubble');
+    if (el) el.remove();
+  }
+
+  window.toggleAltohaChat = (forceState) => {
+    const win = document.getElementById('altoha-chat-window');
+    const iconChat = document.getElementById('fab-icon-chat');
+    const iconClose = document.getElementById('fab-icon-close');
+    const badge = document.getElementById('altoha-chat-badge');
+    chatOpen = typeof forceState === 'boolean' ? forceState : !chatOpen;
+    win.classList.toggle('open', chatOpen);
+    iconChat.classList.toggle('hidden', chatOpen);
+    iconClose.classList.toggle('hidden', !chatOpen);
+    if (chatOpen && badge) badge.classList.add('hidden');
+    if (chatOpen) setTimeout(() => document.getElementById('chat-text-input')?.focus(), 200);
+  };
+
+  window.resetAltohaChat = () => {
+    const box = document.getElementById('altoha-chat-messages');
+    if (box) box.innerHTML = '';
+    lastOrderDraft = null;
+    seedWelcomeMessage();
+  };
+
+  function seedWelcomeMessage() {
+    const isAr = (typeof currentLang !== 'undefined' && currentLang === 'ar');
+    appendChatMessage({
+      role: 'bot',
+      text: isAr
+        ? 'أهلاً بك في شركة أل توها (الرياض) 👋\nأخبرني بالمشكلة، أو أرسل صورة + اختر الحي أعلاه وسأعطيك السعر التقديري فوراً.'
+        : 'Welcome to AL-TOHA Services, Riyadh 👋\nTell me your problem in English, Arabic, Bengali, or Urdu.\nYou can also upload a photo for instant AI estimate!'
+    });
+  }
+
+  window.captureChatLocation = () => {
+    const label = document.getElementById('chat-gps-label');
+    if (!navigator.geolocation) {
+      if (typeof showToast === 'function') showToast('GPS not supported on this device', true);
+      return;
+    }
+    label.textContent = '...';
+    navigator.geolocation.getCurrentPosition(
+      pos => {
+        chatGpsCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+        label.textContent = 'Pinned';
+        if (typeof showToast === 'function') showToast('GPS location attached');
+      },
+      () => {
+        label.textContent = 'GPS';
+        if (typeof showToast === 'function') showToast('Please allow location access', true);
+      },
+      { enableHighAccuracy: true, timeout: 8000 }
+    );
+  };
+
+  window.onChatPhotoSelected = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    chatPendingPhotoMime = file.type || 'image/jpeg';
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = reader.result;
+      chatPendingPhotoBase64 = String(dataUrl).split(',')[1] || null;
+      document.getElementById('chat-photo-thumb').src = dataUrl;
+      document.getElementById('chat-photo-name').textContent = file.name;
+      document.getElementById('chat-photo-preview-bar').classList.remove('hidden');
+    };
+    reader.readAsDataURL(file);
+  };
+
+  window.clearChatPhoto = () => {
+    chatPendingPhotoBase64 = null;
+    document.getElementById('chat-photo-input').value = '';
+    document.getElementById('chat-photo-preview-bar').classList.add('hidden');
+  };
+
+  window.sendQuickChat = (txt) => {
+    const inp = document.getElementById('chat-text-input');
+    inp.value = txt;
+    handleChatSubmit(new Event('submit'));
+  };
+
+  function buildDemoFallbackReply(msg, area, hasPhoto) {
+    const lower = msg.toLowerCase();
+    const isBn = /[\u0980-\u09FF]/.test(msg);
+    const isAr = /[\u0600-\u06FF]/.test(msg);
+    let cat = 'General Service';
+    let range = '100 - 200 SAR';
+    if (lower.includes('ac') || msg.includes('مكيف') || msg.includes('এসি')) { cat = 'Air Conditioner'; range = '120 - 250 SAR'; }
+    else if (lower.includes('clean') || msg.includes('تنظيف') || msg.includes('ক্লিন')) { cat = 'Cleaner'; range = '80 - 300 SAR'; }
+    else if (lower.includes('plumb') || lower.includes('leak') || msg.includes('سباك') || msg.includes('পানি')) { cat = 'Plumber'; range = '120 - 250 SAR'; }
+    else if (lower.includes('electr') || lower.includes('wire') || msg.includes('كهرب') || msg.includes('কারেন্ট')) { cat = 'Electrician'; range = '70 - 200 SAR'; }
+    window._chatCat = cat;
+
+    if (isBn) {
+      return `ধন্যবাদ! আপনার এলাকা: ${area}\nসমস্যা: ${cat}${hasPhoto ? ' (ছবি রিসিভ হয়েছে)' : ''}\nআনুমানিক খরচ: ${range}\nভিজিট চার্জ: 50 SAR (রিয়াদের ভেতরে)\nঅ্যানালাইসিস ফি: 10 SAR (অর্ডার কনফার্ম হলে অ্যাডজাস্ট হবে)\n\n*এটি আনুমানিক মূল্য মাত্র। স্টাফ ভিজিট করে চূড়ান্ত মূল্য জানাবেন।*`;
+    }
+    if (isAr) {
+      return `شكراً لتواصلك! الحي: ${area}\nالخدمة: ${cat}${hasPhoto ? ' (تم استلام الصورة)' : ''}\nالسعر التقديري: ${range}\nرسوم الزيارة: 50 ريال داخل الرياض\nرسوم الفحص: 10 ريال (تخصم عند التأكيد)\n\n*هذا سعر تقديري فقط. الفني سيؤكد السعر النهائي بعد المعاينة.*`;
+    }
+    return `Got it! Area: ${area}\nDetected Service: ${cat}${hasPhoto ? ' (Photo attached)' : ''}\nEstimated Range: ${range}\nVisit Charge: 50 SAR (Inside Riyadh)\nAnalysis Fee: 10 SAR (adjusted upon confirmation)\n\n*This is estimated price only. Staff will visit and confirm final price.*`;
+  }
+
+  window.handleChatSubmit = async (e) => {
+    e.preventDefault();
+    if (chatSending) return;
+    const inp = document.getElementById('chat-text-input');
+    const message = (inp.value || '').trim();
+    const area = document.getElementById('chat-area-select')?.value || 'Al Naseem Al Sharqi';
+    const photoBase64 = chatPendingPhotoBase64;
+    const previewUrl = photoBase64 ? document.getElementById('chat-photo-thumb').src : null;
+
+    if (!message && !photoBase64) return;
+
+    appendChatMessage({ role: 'user', text: message || 'Uploaded a photo for inspection.', imageUrl: previewUrl });
+    inp.value = '';
+    clearChatPhoto();
+
+    chatSending = true;
+    document.getElementById('chat-send-btn').disabled = true;
+    showTyping();
+
+    const payload = {
+      userId: chatUserId,
+      message,
+      imageBase64: photoBase64,
+      imageMime: chatPendingPhotoMime,
+      location: { area, coords: chatGpsCoords }
+    };
+
+    try {
+      const res = await fetch(CHAT_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error('API not live yet');
+      const data = await res.json();
+      hideTyping();
+      appendChatMessage({
+        role: 'bot',
+        text: data.reply || 'Please confirm to dispatch a technician.',
+        showConfirm: !!data.readyToConfirm,
+        draftData: data.orderDraft || null
+      });
+    } catch (err) {
+      // Smooth local fallback until Server.js /api/chat is attached
+      await new Promise(r => setTimeout(r, 650));
+      hideTyping();
+      appendChatMessage({
+        role: 'bot',
+        text: buildDemoFallbackReply(message, area, !!photoBase64),
+        showConfirm: true,
+        draftData: { area, category: window._chatCat || 'General Service', problem: message }
+      });
+    } finally {
+      chatSending = false;
+      document.getElementById('chat-send-btn').disabled = false;
+    }
+  };
+
+  window.confirmAltohaChatOrder = async () => {
+    appendChatMessage({ role: 'user', text: 'Yes, Confirm!' });
+    showTyping();
+    try {
+      const res = await fetch(ASSIGN_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ orderData: lastOrderDraft || {}, userId: chatUserId })
+      });
+      if (!res.ok) throw new Error('Assign API not live yet');
+      const data = await res.json();
+      hideTyping();
+      appendChatMessage({
+        role: 'bot',
+        text: data.message || 'Order Confirmed! Our team is assigning a nearby staff member.'
+      });
+    } catch (err) {
+      hideTyping();
+      appendChatMessage({
+        role: 'bot',
+        text: 'Great! Opening the quick booking form to save your phone & preferred time slot.'
+      });
+      setTimeout(() => {
+        if (typeof openOrderModal === 'function') {
+          openOrderModal(window._chatCat || 'General Service', 'خدمة عامة', 'Standard', `${document.getElementById('chat-area-select')?.value || 'An Naseem'}, Riyadh`);
+        }
+      }, 450);
+    }
+  };
+
+  getAreaOptions();
+  seedWelcomeMessage();
+})();
+</script>
 </body>
 </html>
