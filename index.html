@@ -2291,6 +2291,11 @@ function openOrderModal(en, ar, defaultType = 'Standard', prefillAddress = '') {
     document.getElementById('order-address').value = prefillAddress;
     const modalSel = document.getElementById('order-district-select');
     if (modalSel) modalSel.value = prefillAddress;
+  } else {
+    const modalSel = document.getElementById('order-district-select');
+    if (modalSel && modalSel.value && !document.getElementById('order-address').value.trim()) {
+      document.getElementById('order-address').value = modalSel.value;
+    }
   }
   initBookingScheduleDefaults(defaultType);
   selectServiceType(defaultType);
@@ -2319,6 +2324,7 @@ async function processOrder(e) {
   const orig = btn.innerHTML;
   const name = document.getElementById('order-name').value.trim();
   const phone = document.getElementById('order-phone').value.trim();
+  const district = document.getElementById('order-district-select')?.value || '';
   const address = document.getElementById('order-address').value.trim();
   const preferredDate = document.getElementById('order-date').value;
   const preferredTime = document.getElementById('order-time').value;
@@ -2327,17 +2333,32 @@ async function processOrder(e) {
   const orderId = 'ALTOHA-' + Math.floor(100000 + Math.random() * 900000);
   if (!name || !phone || !address || !preferredDate || !preferredTime) return showToast('Please fill all fields', true);
 
+  const payload = {
+    orderId,
+    service: currentServiceEn,
+    type,
+    name,
+    phone,
+    district,
+    locationName: district || address,
+    address,
+    preferredDate,
+    preferredTime,
+    time: preferredTime,
+    date
+  };
+
   btn.disabled = true; btn.innerHTML = `<span class="spinner"></span>`;
   try {
     const res = await fetch('/api/order', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ orderId, service: currentServiceEn, type, name, phone, address, preferredDate, preferredTime, date })
+      body: JSON.stringify(payload)
     });
     const r = await res.json();
     if (res.ok && r.success) {
       const finalId = r.orderId || orderId;
       const history = JSON.parse(localStorage.getItem('altoha_orders')) || [];
-      history.unshift({ orderId: finalId, service: currentServiceEn, type, name, phone, address, preferredDate, preferredTime, date, status: 'Processing' });
+      history.unshift({ ...payload, orderId: finalId, status: 'Processing' });
       localStorage.setItem('altoha_orders', JSON.stringify(history));
       updateHistoryBadges(); closeOrderModal(); e.target.reset(); selectServiceType('Standard');
       openConfirmedModal({ orderId: finalId, serviceText: currentLang === 'ar' ? currentServiceAr : currentServiceEn, type, name, phone, address, preferredDate, preferredTime });
@@ -2363,7 +2384,7 @@ function renderHistoryList() {
   const q = (document.getElementById('history-search').value || '').trim().toLowerCase();
   const all = JSON.parse(localStorage.getItem('altoha_orders')) || [];
   document.getElementById('clear-history-btn').classList.toggle('hidden', all.length === 0);
-  const filtered = q ? all.filter(o => `${o.orderId} ${o.service} ${o.address} ${o.preferredDate || ''}`.toLowerCase().includes(q)) : all;
+  const filtered = q ? all.filter(o => `${o.orderId} ${o.service} ${o.district || ''} ${o.address} ${o.preferredDate || ''} ${o.preferredTime || o.time || ''}`.toLowerCase().includes(q)) : all;
   if (!filtered.length) {
     list.innerHTML = `<div class="text-center text-zinc-400 py-8 text-sm">No orders found.</div>`;
     return;
@@ -2371,7 +2392,8 @@ function renderHistoryList() {
   list.innerHTML = filtered.map(o => `<div class="bg-zincx-surface border border-zinc-200 rounded-xl p-3.5">
     <div class="flex justify-between"><span class="font-mono text-[10px] font-bold text-zinc-400">#${escapeHtml(String(o.orderId).replace(/^#/,''))}</span><span class="text-[10px] font-bold">${escapeHtml(o.type)}</span></div>
     <h4 class="font-bold text-sm text-ink mt-0.5">${escapeHtml(o.service)}</h4>
-    <p class="text-xs text-zinc-500 mt-1">${escapeHtml(o.address)} • ${escapeHtml(o.preferredDate || o.date)}${o.preferredTime ? ` (${escapeHtml(o.preferredTime)})` : ''}</p>
+    <p class="text-xs text-zinc-500 mt-1">📍 ${escapeHtml(o.district || o.locationName || o.address)}</p>
+    <p class="text-[11px] text-zinc-500 mt-0.5">🕒 ${escapeHtml(o.preferredDate || o.date)} • ${escapeHtml(o.preferredTime || o.time || 'ASAP')}</p>
   </div>`).join('');
 }
 function openHistoryModal() { renderHistoryList(); document.getElementById('history-modal').classList.add('show'); syncSvcPaused(); }
