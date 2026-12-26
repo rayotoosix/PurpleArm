@@ -3,9 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>AL-TOHA SERVICE COMPANY | Ac & Cleaning Service in Riyadh</title>
+<title>AL-TOHA SERVICE COMPANY | AC, Cleaning & Maintenance - Riyadh</title>
 <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="canonical" href="https://altohaservices.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Montserrat:wght@700;800;900&family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -2410,16 +2409,12 @@ syncBrandLabels(); updateEstimator(); renderDistricts(); renderFaq(); updateHist
 initServiceCarousel();
 requestAnimationFrame(syncAllThumbs);
 </script>
-
-
 <!-- =========================================================
-     AL-TOHA LUXURY CONCIERGE AI CHAT (V3 - BARQ/SUPPLY VIBE)
+     AL-TOHA LUXURY CONCIERGE AI CHAT (V4 FINAL)
+     Language Choice First + Instant Order Button + Inline Form
      Connected to Render: https://purplearm.onrender.com
-     Includes: Obsidian Dark/Light Glass Toggle, Bento Welcome,
-     Photo Lightbox, Smart Dispatch Card & Zero-Clip Input Dock
      ========================================================= -->
 <style>
-  /* Scoped Design Tokens (Light Studio Default -> Dark Obsidian Glass) */
   #altoha-chat-window {
     --ct-bg: #FFFFFF;
     --ct-canvas: #F6F6F8;
@@ -2441,7 +2436,6 @@ requestAnimationFrame(syncAllThumbs);
     --ct-pill-border: rgba(9, 9, 11, 0.08);
     --ct-accent: #10B981;
   }
-
   #altoha-chat-window.ct-dark {
     --ct-bg: #0B0B0F;
     --ct-canvas: #0E0E13;
@@ -2462,892 +2456,232 @@ requestAnimationFrame(syncAllThumbs);
     --ct-pill-bg: rgba(255, 255, 255, 0.06);
     --ct-pill-border: rgba(255, 255, 255, 0.11);
   }
-
   #altoha-chat-window, #altoha-chat-window *, #altoha-chat-fab, #altoha-img-lightbox {
     box-sizing: border-box;
     -webkit-tap-highlight-color: transparent;
   }
 
-  /* Floating Launcher Button */
   #altoha-chat-fab {
-    position: fixed;
-    right: 18px;
-    bottom: 86px;
-    z-index: 980;
-    height: 58px;
-    width: 58px;
-    border-radius: 9999px;
+    position: fixed; right: 18px; bottom: 86px; z-index: 980;
+    height: 58px; width: 58px; border-radius: 9999px;
     background: linear-gradient(145deg, #1E1E24 0%, #070709 100%);
-    color: #FFFFFF;
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.18);
     box-shadow: 0 16px 38px rgba(9, 9, 11, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  #altoha-chat-fab:hover {
-    transform: translateY(-3px) scale(1.05);
-    box-shadow: 0 22px 44px rgba(9, 9, 11, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-  }
+  #altoha-chat-fab:hover { transform: translateY(-3px) scale(1.05); }
   #altoha-chat-fab:active { transform: scale(0.94); }
-
   html[dir="rtl"] #altoha-chat-fab { right: auto; left: 18px; }
   @media (min-width: 1024px) {
     #altoha-chat-fab { bottom: 26px; right: 26px; width: 62px; height: 62px; }
     html[dir="rtl"] #altoha-chat-fab { left: 26px; }
   }
-
   .ct-fab-ring {
-    position: absolute;
-    inset: -4px;
-    border-radius: 9999px;
-    border: 1.5px solid rgba(16, 185, 129, 0.65);
-    opacity: 0;
-    animation: ctFabPulse 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-    pointer-events: none;
+    position: absolute; inset: -4px; border-radius: 9999px;
+    border: 1.5px solid rgba(16, 185, 129, 0.65); opacity: 0;
+    animation: ctFabPulse 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite; pointer-events: none;
   }
-  @keyframes ctFabPulse {
-    0% { transform: scale(0.92); opacity: 0.8; }
-    100% { transform: scale(1.38); opacity: 0; }
-  }
-
+  @keyframes ctFabPulse { 0% { transform: scale(0.92); opacity: 0.8; } 100% { transform: scale(1.38); opacity: 0; } }
   #altoha-chat-badge {
-    position: absolute;
-    top: -1px;
-    right: -1px;
-    min-width: 19px;
-    height: 19px;
-    padding: 0 5px;
-    border-radius: 9999px;
-    background: #10B981;
-    color: #062118;
-    font-size: 10px;
-    font-weight: 800;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 2px solid #FFFFFF;
-    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.45);
+    position: absolute; top: -1px; right: -1px; min-width: 19px; height: 19px; padding: 0 5px;
+    border-radius: 9999px; background: #10B981; color: #062118; font-size: 10px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; border: 2px solid #FFFFFF;
   }
   html[dir="rtl"] #altoha-chat-badge { right: auto; left: -1px; }
 
-  /* Desktop Floating Tooltip Label */
-  .ct-fab-tooltip {
-    display: none;
-    position: absolute;
-    right: 74px;
-    background: rgba(11, 11, 15, 0.94);
-    color: #FFFFFF;
-    padding: 8px 13px;
-    border-radius: 12px;
-    font-size: 12px;
-    font-weight: 700;
-    white-space: nowrap;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
-    opacity: 0;
-    transform: translateX(8px);
-    transition: all 0.22s ease;
-    pointer-events: none;
-  }
-  html[dir="rtl"] .ct-fab-tooltip { right: auto; left: 74px; transform: translateX(-8px); }
-  @media (min-width: 1024px) {
-    .ct-fab-tooltip { display: block; }
-    #altoha-chat-fab:hover .ct-fab-tooltip { opacity: 1; transform: translateX(0); }
-    #altoha-chat-fab.ct-is-open .ct-fab-tooltip { opacity: 0 !important; }
-  }
-
-  /* Main Window Shell */
   #altoha-chat-window {
-    position: fixed;
-    right: 24px;
-    bottom: 100px;
-    z-index: 1090;
-    width: 412px;
-    max-width: calc(100vw - 24px);
-    height: min(675px, calc(100dvh - 122px));
-    background: var(--ct-bg);
-    border-radius: 28px;
-    box-shadow: var(--ct-shadow-win);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
+    position: fixed; right: 24px; bottom: 100px; z-index: 1090;
+    width: 412px; max-width: calc(100vw - 24px); height: min(675px, calc(100dvh - 122px));
+    background: var(--ct-bg); border-radius: 28px; box-shadow: var(--ct-shadow-win);
+    display: flex; flex-direction: column; overflow: hidden;
     font-family: 'Inter', 'Tajawal', system-ui, -apple-system, sans-serif;
-    opacity: 0;
-    transform: translate3d(0, 22px, 0) scale(0.955);
-    pointer-events: none;
-    transition: opacity 0.24s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+    opacity: 0; transform: translate3d(0, 22px, 0) scale(0.955); pointer-events: none;
+    transition: opacity 0.24s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  #altoha-chat-window.open {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-    pointer-events: auto;
-  }
+  #altoha-chat-window.open { opacity: 1; transform: translate3d(0, 0, 0) scale(1); pointer-events: auto; }
   html[dir="rtl"] #altoha-chat-window { right: auto; left: 24px; }
-
-  /* Mobile Luxury Bottom Sheet */
   @media (max-width: 639px) {
     #altoha-chat-window {
-      left: 8px !important;
-      right: 8px !important;
-      bottom: 8px !important;
-      width: auto;
-      max-width: none;
-      height: min(86dvh, 720px);
-      border-radius: 28px;
-      transform: translate3d(0, 32px, 0) scale(0.98);
+      left: 8px !important; right: 8px !important; bottom: 8px !important;
+      width: auto; max-width: none; height: min(86dvh, 720px); border-radius: 28px;
     }
   }
 
-  /* Header (Obsidian Studio) */
   .ct-header {
-    position: relative;
-    background:
-      radial-gradient(120% 130% at 10% -20%, rgba(16, 185, 129, 0.16) 0%, rgba(16, 185, 129, 0) 52%),
+    background: radial-gradient(120% 130% at 10% -20%, rgba(16, 185, 129, 0.16) 0%, transparent 52%),
       linear-gradient(160deg, #141418 0%, #09090C 100%);
-    color: #FFFFFF;
-    padding: 12px 16px 12px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    flex-shrink: 0;
+    color: #FFFFFF; padding: 12px 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); flex-shrink: 0;
   }
-  .ct-grabber {
-    display: none;
-    width: 36px;
-    height: 4px;
-    border-radius: 9999px;
-    background: rgba(255, 255, 255, 0.22);
-    margin: 0 auto 10px;
-  }
-  @media (max-width: 639px) {
-    .ct-grabber { display: block; }
-  }
-  .ct-header-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .ct-brand {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    min-width: 0;
-  }
+  .ct-grabber { display: none; width: 36px; height: 4px; border-radius: 9999px; background: rgba(255, 255, 255, 0.22); margin: 0 auto 9px; }
+  @media (max-width: 639px) { .ct-grabber { display: block; } }
+  .ct-header-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .ct-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .ct-avatar-wrap {
-    position: relative;
-    width: 42px;
-    height: 42px;
-    border-radius: 14px;
-    padding: 2px;
-    background: linear-gradient(135deg, rgba(255,255,255,0.42), rgba(16,185,129,0.55), rgba(255,255,255,0.12));
-    flex-shrink: 0;
+    position: relative; width: 40px; height: 40px; border-radius: 13px; padding: 2px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.42), rgba(16,185,129,0.55)); flex-shrink: 0;
   }
-  .ct-avatar-wrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 12px;
-    display: block;
-    background: #09090B;
-  }
-  .ct-live-dot {
-    position: absolute;
-    bottom: -2px;
-    right: -2px;
-    width: 12px;
-    height: 12px;
-    border-radius: 9999px;
-    background: #10B981;
-    border: 2px solid #0B0B0F;
-    box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
-  }
-  html[dir="rtl"] .ct-live-dot { right: auto; left: -2px; }
-
-  .ct-title-row {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    min-width: 0;
-  }
-  .ct-title {
-    font-size: 14.5px;
-    font-weight: 800;
-    letter-spacing: -0.015em;
-    color: #FFFFFF;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
+  .ct-avatar-wrap img { width: 100%; height: 100%; object-fit: cover; border-radius: 11px; display: block; }
+  .ct-live-dot { position: absolute; bottom: -2px; right: -2px; width: 11px; height: 11px; border-radius: 9999px; background: #10B981; border: 2px solid #0B0B0F; }
+  .ct-title-row { display: flex; align-items: center; gap: 6px; }
+  .ct-title { font-size: 14px; font-weight: 800; color: #FFFFFF; white-space: nowrap; }
   .ct-live-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 2px 7px;
-    border-radius: 9999px;
-    background: rgba(16, 185, 129, 0.16);
-    border: 1px solid rgba(16, 185, 129, 0.35);
-    color: #6EE7B7;
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    flex-shrink: 0;
+    padding: 2px 6px; border-radius: 9999px; background: rgba(16, 185, 129, 0.16);
+    border: 1px solid rgba(16, 185, 129, 0.35); color: #6EE7B7; font-size: 9px; font-weight: 800;
   }
-  .ct-subtitle {
-    font-size: 11px;
-    color: #A1A1AA;
-    margin-top: 2px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .ct-header-actions {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-shrink: 0;
-  }
+  .ct-subtitle { font-size: 10.5px; color: #A1A1AA; margin-top: 2px; white-space: nowrap; }
+  .ct-header-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
   .ct-icon-btn {
-    width: 34px;
-    height: 34px;
-    border-radius: 11px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.10);
-    color: #E4E4E7;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: background 0.18s ease, transform 0.15s ease, color 0.18s ease;
+    width: 32px; height: 32px; border-radius: 10px; background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.10); color: #E4E4E7;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
   }
-  .ct-icon-btn:hover { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
-  .ct-icon-btn:active { transform: scale(0.92); }
 
-  /* Trust + Location Slim Strip */
-  .ct-meta-bar {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 13px;
-    background: var(--ct-surface);
-    border-bottom: 1px solid var(--ct-line);
-    flex-shrink: 0;
-    transition: background 0.25s ease;
-  }
-  .ct-loc-pill {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    padding: 6px 10px;
-    border-radius: 11px;
-    background: var(--ct-surface-2);
-    border: 1px solid var(--ct-line);
-  }
-  .ct-loc-pill select {
-    flex: 1;
-    min-width: 0;
-    background: transparent;
-    border: none;
-    outline: none;
-    color: var(--ct-ink);
-    font-size: 11.5px;
-    font-weight: 700;
-    cursor: pointer;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  #altoha-chat-window.ct-dark .ct-loc-pill select option {
-    background: #141418;
-    color: #FFFFFF;
-  }
+  .ct-meta-bar { display: flex; align-items: center; gap: 8px; padding: 8px 13px; background: var(--ct-surface); border-bottom: 1px solid var(--ct-line); flex-shrink: 0; }
+  .ct-loc-pill { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 11px; background: var(--ct-surface-2); border: 1px solid var(--ct-line); }
+  .ct-loc-pill select { flex: 1; min-width: 0; background: transparent; border: none; outline: none; color: var(--ct-ink); font-size: 11.5px; font-weight: 700; cursor: pointer; }
+  #altoha-chat-window.ct-dark .ct-loc-pill select option { background: #141418; color: #FFFFFF; }
   .ct-gps-btn {
-    padding: 6px 11px;
-    border-radius: 11px;
-    background: var(--ct-surface-2);
-    border: 1px solid var(--ct-line-strong);
-    color: var(--ct-ink);
-    font-size: 10.5px;
-    font-weight: 800;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    cursor: pointer;
-    flex-shrink: 0;
-    transition: all 0.2s ease;
+    padding: 6px 10px; border-radius: 11px; background: var(--ct-surface-2); border: 1px solid var(--ct-line-strong);
+    color: var(--ct-ink); font-size: 10.5px; font-weight: 800; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; flex-shrink: 0;
   }
-  .ct-gps-btn:hover { background: var(--ct-ink); color: var(--ct-bg); }
-  .ct-gps-btn.ct-pinned {
-    background: rgba(16, 185, 129, 0.14);
-    border-color: rgba(16, 185, 129, 0.45);
-    color: #059669;
-  }
+  .ct-gps-btn.ct-pinned { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.45); color: #059669; }
   #altoha-chat-window.ct-dark .ct-gps-btn.ct-pinned { color: #6EE7B7; }
 
-  /* Subtle Trust Micro-Ticker */
   .ct-trust-ribbon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 5px 12px;
-    background: var(--ct-canvas);
-    border-bottom: 1px solid var(--ct-line);
-    color: var(--ct-muted);
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.01em;
-    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; gap: 10px; padding: 5px 12px;
+    background: var(--ct-canvas); border-bottom: 1px solid var(--ct-line); color: var(--ct-muted); font-size: 10px; font-weight: 600; flex-shrink: 0;
   }
-  .ct-trust-dot {
-    width: 3px;
-    height: 3px;
-    border-radius: 9999px;
-    background: var(--ct-muted);
-    opacity: 0.5;
-  }
+  .ct-trust-dot { width: 3px; height: 3px; border-radius: 9999px; background: var(--ct-muted); opacity: 0.5; }
 
-  /* Messages Canvas */
   .ct-canvas {
-    flex: 1;
-    overflow-y: auto;
-    padding: 14px 13px 16px;
-    background-color: var(--ct-canvas);
-    background-image:
-      radial-gradient(60% 40% at 90% 5%, rgba(16, 185, 129, 0.05) 0%, transparent 100%),
+    flex: 1; overflow-y: auto; padding: 14px 13px 16px; background-color: var(--ct-canvas);
+    background-image: radial-gradient(60% 40% at 90% 5%, rgba(16, 185, 129, 0.05) 0%, transparent 100%),
       radial-gradient(var(--ct-canvas-dot) 1px, transparent 1px);
-    background-size: 100% 100%, 18px 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    scroll-behavior: smooth;
-    scrollbar-width: none;
-    transition: background-color 0.25s ease;
+    background-size: 100% 100%, 18px 18px; display: flex; flex-direction: column; gap: 10px; scrollbar-width: none;
   }
   .ct-canvas::-webkit-scrollbar { display: none; }
 
-  /* Welcome Bento Hero Card */
-  .ct-hero {
-    background: var(--ct-surface);
-    border: 1px solid var(--ct-line);
-    border-radius: 20px;
-    padding: 14px;
-    box-shadow: var(--ct-shadow-card);
-    animation: ctRise 0.34s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .ct-hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 3px 9px;
-    border-radius: 9999px;
-    background: var(--ct-surface-2);
-    border: 1px solid var(--ct-line);
-    color: var(--ct-muted);
-    font-size: 10px;
-    font-weight: 700;
-    margin-bottom: 8px;
-  }
-  .ct-hero-title {
-    font-size: 15.5px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    color: var(--ct-ink);
-    line-height: 1.3;
-    margin: 0 0 4px;
-  }
-  .ct-hero-sub {
-    font-size: 12px;
-    line-height: 1.48;
-    color: var(--ct-muted);
-    margin: 0 0 12px;
-  }
-  .ct-bento {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 7px;
-  }
+  .ct-hero { background: var(--ct-surface); border: 1px solid var(--ct-line); border-radius: 20px; padding: 14px; box-shadow: var(--ct-shadow-card); }
+  .ct-hero-badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 9999px; background: var(--ct-surface-2); border: 1px solid var(--ct-line); color: var(--ct-muted); font-size: 10px; font-weight: 700; margin-bottom: 8px; }
+  .ct-hero-title { font-size: 15.5px; font-weight: 800; color: var(--ct-ink); margin: 0 0 4px; }
+  .ct-hero-sub { font-size: 12px; line-height: 1.48; color: var(--ct-muted); margin: 0 0 12px; }
+  .ct-bento { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
   .ct-bento-card {
-    text-align: start;
-    padding: 10px 10px;
-    border-radius: 14px;
-    background: var(--ct-surface-2);
-    border: 1px solid var(--ct-line);
-    color: var(--ct-ink);
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+    text-align: start; padding: 10px; border-radius: 14px; background: var(--ct-surface-2); border: 1px solid var(--ct-line);
+    color: var(--ct-ink); cursor: pointer; display: flex; flex-direction: column; gap: 4px; transition: border-color 0.15s ease;
   }
-  .ct-bento-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--ct-line-strong);
-    box-shadow: 0 6px 16px rgba(9, 9, 11, 0.08);
-  }
-  .ct-bento-card:active { transform: scale(0.97); }
-  .ct-bento-icon {
-    width: 28px;
-    height: 28px;
-    border-radius: 9px;
-    background: var(--ct-surface);
-    border: 1px solid var(--ct-line);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--ct-ink);
-  }
-  .ct-bento-label {
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: -0.01em;
-    line-height: 1.2;
-  }
-  .ct-bento-hint {
-    font-size: 10px;
-    color: var(--ct-muted);
-    line-height: 1.2;
-  }
+  .ct-bento-card:hover { border-color: #10B981; }
+  .ct-bento-label { font-size: 12px; font-weight: 800; }
+  .ct-bento-hint { font-size: 10px; color: var(--ct-muted); }
 
   .ct-photo-cta {
-    margin-top: 8px;
-    width: 100%;
-    padding: 10px 12px;
-    border-radius: 14px;
-    border: 1.2px dashed rgba(16, 185, 129, 0.5);
-    background: rgba(16, 185, 129, 0.06);
-    color: var(--ct-ink);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    cursor: pointer;
-    text-align: start;
-    transition: all 0.2s ease;
+    margin-top: 8px; width: 100%; padding: 10px 12px; border-radius: 14px;
+    border: 1.2px dashed rgba(16, 185, 129, 0.5); background: rgba(16, 185, 129, 0.06);
+    color: var(--ct-ink); display: flex; align-items: center; gap: 10px; cursor: pointer; text-align: start;
   }
-  .ct-photo-cta:hover {
-    background: rgba(16, 185, 129, 0.12);
-    border-color: rgba(16, 185, 129, 0.8);
-  }
-  .ct-photo-cta-icon {
-    width: 32px;
-    height: 32px;
-    border-radius: 10px;
-    background: #10B981;
-    color: #052319;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-  .ct-photo-cta-title { font-size: 11.5px; font-weight: 800; color: var(--ct-ink); }
+  .ct-photo-cta-icon { width: 32px; height: 32px; border-radius: 10px; background: #10B981; color: #052319; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .ct-photo-cta-title { font-size: 11.5px; font-weight: 800; }
   .ct-photo-cta-sub { font-size: 10px; color: var(--ct-muted); margin-top: 1px; }
 
-  /* Message Rows & Bubbles */
-  .ct-msg-row {
-    display: flex;
-    align-items: flex-end;
-    gap: 7px;
-    animation: ctRise 0.26s cubic-bezier(0.22, 1, 0.36, 1);
-  }
+  .ct-msg-row { display: flex; align-items: flex-end; gap: 7px; animation: ctRise 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
   .ct-msg-row.user { justify-content: flex-end; }
   .ct-msg-row.bot { justify-content: flex-start; }
-
-  @keyframes ctRise {
-    from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.985); }
-    to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-  }
-
-  .ct-mini-avatar {
-    width: 24px;
-    height: 24px;
-    border-radius: 8px;
-    overflow: hidden;
-    flex-shrink: 0;
-    border: 1px solid var(--ct-line-strong);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-  }
+  @keyframes ctRise { from { opacity: 0; transform: translate3d(0, 10px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+  .ct-mini-avatar { width: 24px; height: 24px; border-radius: 8px; overflow: hidden; flex-shrink: 0; border: 1px solid var(--ct-line-strong); }
   .ct-mini-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-  .ct-msg-col {
-    display: flex;
-    flex-direction: column;
-    max-width: 82%;
-    gap: 6px;
-  }
+  .ct-msg-col { display: flex; flex-direction: column; max-width: 86%; gap: 6px; width: fit-content; }
+  .ct-msg-col.ct-wide { width: 88%; max-width: 88%; }
   .ct-msg-row.user .ct-msg-col { align-items: flex-end; }
   .ct-msg-row.bot .ct-msg-col { align-items: flex-start; }
 
-  .ct-bubble {
-    padding: 10.5px 13.5px;
-    border-radius: 18px;
-    font-size: 13px;
-    line-height: 1.54;
-    word-wrap: break-word;
-    overflow-wrap: anywhere;
-  }
-  .ct-bubble-bot {
-    background: var(--ct-bubble-bot);
-    color: var(--ct-bubble-bot-ink);
-    border: 1px solid var(--ct-line);
-    border-bottom-left-radius: 6px;
-    box-shadow: var(--ct-shadow-card);
-  }
-  html[dir="rtl"] .ct-bubble-bot {
-    border-bottom-left-radius: 18px;
-    border-bottom-right-radius: 6px;
-  }
-  .ct-bubble-user {
-    background: var(--ct-bubble-user-bg);
-    color: var(--ct-bubble-user-ink);
-    border-bottom-right-radius: 6px;
-    box-shadow: 0 8px 20px -6px rgba(9, 9, 11, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  }
-  html[dir="rtl"] .ct-bubble-user {
-    border-bottom-right-radius: 18px;
-    border-bottom-left-radius: 6px;
-  }
+  .ct-bubble { padding: 10.5px 13.5px; border-radius: 18px; font-size: 13px; line-height: 1.54; word-wrap: break-word; overflow-wrap: anywhere; }
+  .ct-bubble-bot { background: var(--ct-bubble-bot); color: var(--ct-bubble-bot-ink); border: 1px solid var(--ct-line); border-bottom-left-radius: 6px; box-shadow: var(--ct-shadow-card); }
+  .ct-bubble-user { background: var(--ct-bubble-user-bg); color: var(--ct-bubble-user-ink); border-bottom-right-radius: 6px; }
+  .ct-photo-wrap { position: relative; border-radius: 13px; overflow: hidden; margin-bottom: 6px; cursor: zoom-in; }
+  .ct-photo-wrap img { display: block; width: 100%; max-width: 235px; max-height: 220px; object-fit: cover; }
+  .ct-meta { display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin-top: 4px; font-size: 9.5px; opacity: 0.62; }
 
-  .ct-photo-wrap {
-    position: relative;
-    border-radius: 13px;
-    overflow: hidden;
-    margin-bottom: 6px;
-    cursor: zoom-in;
-    border: 1px solid rgba(255, 255, 255, 0.16);
+  .ct-action-card, .ct-order-card {
+    width: 100%; background: var(--ct-surface); border: 1px solid var(--ct-line-strong);
+    border-radius: 18px; padding: 12px; box-shadow: var(--ct-shadow-card);
   }
-  .ct-photo-wrap:last-child { margin-bottom: 0; }
-  .ct-photo-wrap img {
-    display: block;
-    width: 100%;
-    max-width: 235px;
-    max-height: 220px;
-    object-fit: cover;
-    transition: transform 0.25s ease;
-  }
-  .ct-photo-wrap:hover img { transform: scale(1.03); }
-  .ct-vision-chip {
-    position: absolute;
-    bottom: 7px;
-    left: 7px;
-    padding: 3px 8px;
-    border-radius: 9999px;
-    background: rgba(9, 9, 11, 0.72);
-    backdrop-filter: blur(8px);
-    color: #6EE7B7;
-    font-size: 9.5px;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-  }
-
-  .ct-meta {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 4px;
-    margin-top: 4px;
-    font-size: 9.5px;
-    opacity: 0.62;
-  }
-
-  /* Smart Action / Dispatch Card */
-  .ct-action-card {
-    width: 100%;
-    background: var(--ct-surface);
-    border: 1px solid var(--ct-line-strong);
-    border-radius: 16px;
-    padding: 11px 12px;
-    box-shadow: var(--ct-shadow-card);
-  }
-  .ct-action-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    margin-bottom: 8px;
-  }
-  .ct-action-cat {
-    font-size: 11px;
-    font-weight: 800;
-    color: var(--ct-ink);
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-  }
-  .ct-action-est {
-    font-size: 10.5px;
-    font-weight: 800;
-    color: #059669;
-    background: rgba(16, 185, 129, 0.12);
-    padding: 2.5px 8px;
-    border-radius: 9999px;
-    white-space: nowrap;
-  }
+  .ct-action-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 9px; }
+  .ct-action-cat { font-size: 11.5px; font-weight: 800; color: var(--ct-ink); }
+  .ct-action-est { font-size: 10.5px; font-weight: 800; color: #059669; background: rgba(16, 185, 129, 0.12); padding: 2.5px 8px; border-radius: 9999px; }
   #altoha-chat-window.ct-dark .ct-action-est { color: #6EE7B7; }
   .ct-action-btns { display: flex; gap: 6px; }
   .ct-btn-primary {
-    flex: 1;
-    padding: 9px 12px;
-    border-radius: 11px;
-    border: none;
-    background: var(--ct-ink);
-    color: var(--ct-bg);
-    font-size: 11.5px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: transform 0.15s ease, opacity 0.2s ease;
+    flex: 1; padding: 9.5px 12px; border-radius: 11px; border: none; background: var(--ct-ink);
+    color: var(--ct-bg); font-size: 11.5px; font-weight: 800; cursor: pointer;
   }
-  .ct-btn-primary:hover { opacity: 0.9; }
-  .ct-btn-primary:active { transform: scale(0.97); }
-  .ct-btn-secondary {
-    padding: 9px 12px;
-    border-radius: 11px;
-    border: 1px solid var(--ct-line-strong);
-    background: var(--ct-surface-2);
-    color: var(--ct-ink);
-    font-size: 11.5px;
-    font-weight: 700;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: opacity 0.2s ease;
-  }
-  .ct-btn-secondary:hover { opacity: 0.85; }
-  .ct-btn-wa {
-    flex: 1;
-    padding: 9px 12px;
-    border-radius: 11px;
-    background: #10B981;
-    color: #042117;
-    font-size: 11.5px;
-    font-weight: 800;
-    text-decoration: none;
-    text-align: center;
-    transition: opacity 0.2s ease;
-  }
-  .ct-btn-wa:hover { opacity: 0.92; }
+  .ct-btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+  .ct-btn-wa { flex: 1; padding: 9.5px 12px; border-radius: 11px; background: #10B981; color: #042117; font-size: 11.5px; font-weight: 800; text-decoration: none; text-align: center; }
 
-  /* Smart Typing Indicator */
-  .ct-typing {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 9px 13px;
+  .ct-form-title { font-size: 12.5px; font-weight: 800; color: var(--ct-ink); margin-bottom: 9px; display: flex; align-items: center; justify-content: space-between; }
+  .ct-form-grid { display: flex; flex-direction: column; gap: 8px; }
+  .ct-field-label { display: block; font-size: 10px; font-weight: 800; color: var(--ct-muted); margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .ct-field {
+    width: 100%; padding: 8.5px 10px; border-radius: 11px; background: var(--ct-surface-2);
+    border: 1px solid var(--ct-line-strong); color: var(--ct-ink); font-family: inherit; font-size: 12px; outline: none;
   }
-  .ct-typing-dots {
-    display: inline-flex;
-    align-items: center;
-    gap: 3.5px;
-  }
-  .ct-typing-dots span {
-    width: 5.5px;
-    height: 5.5px;
-    border-radius: 9999px;
-    background: #10B981;
-    animation: ctBounce 1.25s infinite ease-in-out;
-  }
+  .ct-field:focus { border-color: #10B981; box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.16); }
+  #altoha-chat-window.ct-dark .ct-field option { background: #141418; color: #FFFFFF; }
+  .ct-form-err { font-size: 11px; color: #DC2626; font-weight: 700; margin-top: 2px; display: none; }
+
+  .ct-typing { display: inline-flex; align-items: center; gap: 8px; padding: 9px 13px; }
+  .ct-typing-dots { display: inline-flex; gap: 3.5px; }
+  .ct-typing-dots span { width: 5.5px; height: 5.5px; border-radius: 9999px; background: #10B981; animation: ctBounce 1.25s infinite ease-in-out; }
   .ct-typing-dots span:nth-child(2) { animation-delay: 0.16s; }
   .ct-typing-dots span:nth-child(3) { animation-delay: 0.32s; }
-  @keyframes ctBounce {
-    0%, 60%, 100% { transform: translateY(0); opacity: 0.35; }
-    30% { transform: translateY(-4px); opacity: 1; }
-  }
-  .ct-typing-label {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--ct-muted);
-  }
+  @keyframes ctBounce { 0%, 60%, 100% { transform: translateY(0); opacity: 0.35; } 30% { transform: translateY(-4px); opacity: 1; } }
+  .ct-typing-label { font-size: 11px; font-weight: 600; color: var(--ct-muted); }
 
-  /* Compact Quick Rail (Shown after conversation starts) */
   #chat-quick-rail {
-    display: none;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 12px 2px;
-    background: var(--ct-dock-bg);
-    border-top: 1px solid var(--ct-line);
-    overflow-x: auto;
-    scrollbar-width: none;
-    flex-shrink: 0;
+    display: flex; align-items: center; gap: 6px; padding: 8px 12px 2px;
+    background: var(--ct-dock-bg); border-top: 1px solid var(--ct-line); overflow-x: auto; scrollbar-width: none; flex-shrink: 0;
   }
-  #chat-quick-rail.visible { display: flex; }
   #chat-quick-rail::-webkit-scrollbar { display: none; }
   .ct-chip {
-    padding: 5.5px 11px;
-    border-radius: 9999px;
-    background: var(--ct-pill-bg);
-    border: 1px solid var(--ct-pill-border);
-    color: var(--ct-ink);
-    font-size: 11px;
-    font-weight: 700;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: all 0.18s ease;
+    padding: 5.5px 11px; border-radius: 9999px; background: var(--ct-pill-bg); border: 1px solid var(--ct-pill-border);
+    color: var(--ct-ink); font-size: 11px; font-weight: 700; white-space: nowrap; cursor: pointer;
   }
-  .ct-chip:hover { background: var(--ct-ink); color: var(--ct-bg); border-color: var(--ct-ink); }
+  .ct-chip-book { background: #10B981; color: #052319; border-color: #10B981; font-weight: 800; }
 
-  /* Photo Preview Strip */
-  #chat-photo-preview-bar {
-    display: none;
-    align-items: center;
-    gap: 10px;
-    padding: 9px 13px 0;
-    background: var(--ct-dock-bg);
-    border-top: 1px solid var(--ct-line);
-    flex-shrink: 0;
-  }
+  #chat-photo-preview-bar { display: none; align-items: center; gap: 10px; padding: 9px 13px 0; background: var(--ct-dock-bg); flex-shrink: 0; }
   #chat-photo-preview-bar.visible { display: flex; }
-  .ct-preview-thumb {
-    width: 44px;
-    height: 44px;
-    border-radius: 11px;
-    object-fit: cover;
-    border: 1px solid var(--ct-line-strong);
-    flex-shrink: 0;
-  }
+  .ct-preview-thumb { width: 42px; height: 42px; border-radius: 10px; object-fit: cover; border: 1px solid var(--ct-line-strong); }
   .ct-preview-info { flex: 1; min-width: 0; }
-  .ct-preview-name { font-size: 11.5px; font-weight: 700; color: var(--ct-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .ct-preview-status { font-size: 10px; font-weight: 700; color: #10B981; margin-top: 1px; }
-  .ct-preview-remove {
-    width: 28px;
-    height: 28px;
-    border-radius: 9999px;
-    background: var(--ct-surface-2);
-    border: 1px solid var(--ct-line);
-    color: var(--ct-ink);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-  }
+  .ct-preview-name { font-size: 11px; font-weight: 700; color: var(--ct-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ct-preview-status { font-size: 10px; font-weight: 700; color: #10B981; }
+  .ct-preview-remove { width: 26px; height: 26px; border-radius: 9999px; background: var(--ct-surface-2); border: 1px solid var(--ct-line); color: var(--ct-ink); cursor: pointer; }
 
-  /* Luxury Floating Composer Dock */
-  .ct-composer-wrap {
-    padding: 10px 11px max(11px, env(safe-area-inset-bottom));
-    background: var(--ct-dock-bg);
-    backdrop-filter: blur(18px);
-    flex-shrink: 0;
-    transition: background 0.25s ease;
-  }
-  .ct-composer-pill {
-    display: flex;
-    align-items: flex-end;
-    gap: 6px;
-    padding: 5px 5px 5px 6px;
-    border-radius: 26px;
-    background: var(--ct-pill-bg);
-    border: 1px solid var(--ct-pill-border);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-  }
-  .ct-composer-pill:focus-within {
-    background: var(--ct-bg);
-    border-color: var(--ct-line-strong);
-    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14);
-  }
-  .ct-attach-btn {
-    width: 38px;
-    height: 38px;
-    border-radius: 9999px;
-    background: transparent;
-    border: none;
-    color: var(--ct-muted);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    flex-shrink: 0;
-    transition: background 0.18s ease, color 0.18s ease;
-  }
-  .ct-attach-btn:hover { background: var(--ct-surface-2); color: var(--ct-ink); }
-
+  .ct-composer-wrap { padding: 9px 11px max(11px, env(safe-area-inset-bottom)); background: var(--ct-dock-bg); flex-shrink: 0; }
+  .ct-composer-pill { display: flex; align-items: flex-end; gap: 6px; padding: 5px; border-radius: 26px; background: var(--ct-pill-bg); border: 1px solid var(--ct-pill-border); }
+  .ct-attach-btn { width: 38px; height: 38px; border-radius: 9999px; background: transparent; border: none; color: var(--ct-muted); display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
   #chat-text-input {
-    flex: 1;
-    width: 100%;
-    min-height: 38px;
-    max-height: 98px;
-    padding: 9px 4px;
-    margin: 0;
-    border: none !important;
-    outline: none !important;
-    box-shadow: none !important;
-    background: transparent !important;
-    color: var(--ct-ink);
-    font-family: inherit;
-    font-size: 13.5px;
-    line-height: 1.42;
-    resize: none;
-    overflow-y: auto;
-    display: block;
+    flex: 1; min-height: 38px; max-height: 98px; padding: 9px 4px; border: none !important; outline: none !important;
+    background: transparent !important; color: var(--ct-ink); font-family: inherit; font-size: 13.5px; line-height: 1.42; resize: none;
   }
-  #chat-text-input::placeholder { color: var(--ct-muted); opacity: 0.85; }
+  #chat-send-btn { width: 38px; height: 38px; border-radius: 9999px; border: none; background: var(--ct-ink); color: var(--ct-bg); display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+  #chat-send-btn:disabled { opacity: 0.45; }
 
-  #chat-send-btn {
-    width: 38px;
-    height: 38px;
-    border-radius: 9999px;
-    border: none;
-    background: var(--ct-ink);
-    color: var(--ct-bg);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    flex-shrink: 0;
-    box-shadow: 0 4px 12px rgba(9, 9, 11, 0.22);
-    transition: transform 0.18s ease, opacity 0.2s ease, background 0.2s ease;
-  }
-  #chat-send-btn:hover:not(:disabled) { transform: scale(1.06); }
-  #chat-send-btn:active:not(:disabled) { transform: scale(0.93); }
-  #chat-send-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-
-  /* Full-Screen Image Lightbox */
   #altoha-img-lightbox {
-    position: fixed;
-    inset: 0;
-    z-index: 2000;
-    background: rgba(5, 5, 8, 0.90);
-    backdrop-filter: blur(12px);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    cursor: zoom-out;
-    opacity: 0;
-    transition: opacity 0.2s ease;
+    position: fixed; inset: 0; z-index: 2000; background: rgba(5, 5, 8, 0.90);
+    display: none; align-items: center; justify-content: center; padding: 20px; cursor: zoom-out;
   }
-  #altoha-img-lightbox.open { display: flex; opacity: 1; }
-  #altoha-img-lightbox img {
-    max-width: 94vw;
-    max-height: 86vh;
-    border-radius: 18px;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
-  }
+  #altoha-img-lightbox.open { display: flex; }
+  #altoha-img-lightbox img { max-width: 94vw; max-height: 86vh; border-radius: 18px; }
 </style>
 
-<!-- Floating Chat Launcher -->
 <button id="altoha-chat-fab" onclick="toggleAltohaChat()" aria-label="Open AL-TOHA Concierge Chat">
   <span class="ct-fab-ring"></span>
   <span id="altoha-chat-badge">1</span>
-  <span class="ct-fab-tooltip">Need help? Instant photo quote</span>
-  <svg id="fab-icon-chat" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-    <path d="M8.5 10h.01"/><path d="M12 10h.01"/><path d="M15.5 10h.01"/>
-  </svg>
-  <svg id="fab-icon-close" style="display:none" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-    <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
-  </svg>
+  <svg id="fab-icon-chat" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  <svg id="fab-icon-close" style="display:none" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
 </button>
 
-<!-- Concierge Chat Window -->
 <section id="altoha-chat-window" aria-label="AL-TOHA Concierge Support">
-  <!-- Obsidian Glass Header -->
   <header class="ct-header">
     <div class="ct-grabber"></div>
     <div class="ct-header-row">
@@ -3358,97 +2692,76 @@ requestAnimationFrame(syncAllThumbs);
         </div>
         <div style="min-width:0">
           <div class="ct-title-row">
-            <span class="ct-title">AL-TOHA Concierge</span>
+            <span class="ct-title">AL-TOHA</span>
             <span class="ct-live-pill">LIVE</span>
           </div>
-          <div class="ct-subtitle" id="ct-header-sub">Riyadh 24/7 • Instant photo inspection</div>
+          <div class="ct-subtitle">Riyadh 24/7</div>
         </div>
       </div>
-
       <div class="ct-header-actions">
-        <button type="button" class="ct-icon-btn" onclick="toggleAltohaChatTheme()" title="Switch Light / Dark Mode" aria-label="Toggle theme">
-          <svg id="ct-icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          <svg id="ct-icon-sun" style="display:none" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <button type="button" class="ct-icon-btn" onclick="toggleAltohaChatTheme()" title="Switch Theme">
+          <svg id="ct-icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="ct-icon-sun" style="display:none" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2"/></svg>
         </button>
-        <button type="button" class="ct-icon-btn" onclick="resetAltohaChat()" title="New conversation" aria-label="Clear chat">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+        <button type="button" class="ct-icon-btn" onclick="resetAltohaChat()" title="Clear chat">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/></svg>
         </button>
-        <button type="button" class="ct-icon-btn" onclick="toggleAltohaChat(false)" title="Close" aria-label="Close chat">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        <button type="button" class="ct-icon-btn" onclick="toggleAltohaChat(false)" title="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- District + GPS Bar -->
   <div class="ct-meta-bar">
     <div class="ct-loc-pill">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--ct-muted);flex-shrink:0"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-      <select id="chat-area-select" aria-label="Select Riyadh District"></select>
+      <select id="chat-area-select"></select>
     </div>
-    <button type="button" id="chat-gps-btn" class="ct-gps-btn" onclick="captureChatLocation()" title="Attach live GPS">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
+    <button type="button" id="chat-gps-btn" class="ct-gps-btn" onclick="captureChatLocation()">
       <span id="chat-gps-label">GPS</span>
     </button>
   </div>
 
-  <!-- Trust Micro Ribbon -->
   <div class="ct-trust-ribbon">
-    <span>Free visit on confirm</span>
-    <span class="ct-trust-dot"></span>
-    <span>Pay after work</span>
-    <span class="ct-trust-dot"></span>
-    <span>4.9★ Rated</span>
+    <span>Free visit on confirm</span><span class="ct-trust-dot"></span><span>Pay after work</span><span class="ct-trust-dot"></span><span>4.9★ Rated</span>
   </div>
 
-  <!-- Scrollable Canvas -->
   <div id="altoha-chat-messages" class="ct-canvas"></div>
 
-  <!-- Compact Follow-up Chips (Appears after chat starts) -->
   <div id="chat-quick-rail">
+    <button type="button" class="ct-chip ct-chip-book" onclick="openInlineOrderForm(lastOrderDraft)">+ Book Order</button>
     <button type="button" class="ct-chip" onclick="sendQuickChat('My AC is not cooling well')">AC Repair</button>
     <button type="button" class="ct-chip" onclick="sendQuickChat('I need deep cleaning service')">Cleaning</button>
     <button type="button" class="ct-chip" onclick="sendQuickChat('I have a water leak / plumbing issue')">Plumbing</button>
     <button type="button" class="ct-chip" onclick="sendQuickChat('I need an electrician for wiring / panel issue')">Electrical</button>
-    <button type="button" class="ct-chip" onclick="sendQuickChat('Why should I choose AL-TOHA?')">Why Us?</button>
   </div>
 
-  <!-- Photo Attachment Preview -->
   <div id="chat-photo-preview-bar">
-    <img id="chat-photo-thumb" src="" alt="Selected photo" class="ct-preview-thumb">
+    <img id="chat-photo-thumb" src="" alt="Preview" class="ct-preview-thumb">
     <div class="ct-preview-info">
       <div class="ct-preview-name" id="chat-photo-name">photo.jpg</div>
       <div class="ct-preview-status" id="chat-photo-status">Ready for AI Vision</div>
     </div>
-    <button type="button" class="ct-preview-remove" onclick="clearChatPhoto()" aria-label="Remove photo">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-    </button>
+    <button type="button" class="ct-preview-remove" onclick="clearChatPhoto()">✕</button>
   </div>
 
-  <!-- Floating Capsule Composer -->
   <form class="ct-composer-wrap" onsubmit="handleChatSubmit(event)">
     <div class="ct-composer-pill">
       <input id="chat-photo-input" type="file" accept="image/*" style="display:none" onchange="onChatPhotoSelected(event)">
-      <button type="button" class="ct-attach-btn" onclick="document.getElementById('chat-photo-input').click()" title="Upload problem photo" aria-label="Upload photo">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      <button type="button" class="ct-attach-btn" onclick="document.getElementById('chat-photo-input').click()" aria-label="Upload photo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
       </button>
-
-      <textarea
-        id="chat-text-input"
-        rows="1"
-        placeholder="Ask anything or send a photo..."
+      <textarea id="chat-text-input" rows="1" placeholder="Ask anything or send a photo..."
         oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,98)+'px';"
-        onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();handleChatSubmit(event);}"
-      ></textarea>
-
-      <button id="chat-send-btn" type="submit" aria-label="Send message">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="transform:translateX(-0.5px)"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();handleChatSubmit(event);}"></textarea>
+      <button id="chat-send-btn" type="submit" aria-label="Send">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
       </button>
     </div>
   </form>
 </section>
 
-<!-- Full-screen Photo Lightbox -->
 <div id="altoha-img-lightbox" onclick="closeAltohaLightbox()">
   <img id="altoha-lightbox-img" src="" alt="Full preview">
 </div>
@@ -3460,14 +2773,29 @@ requestAnimationFrame(syncAllThumbs);
   const ASSIGN_API_URL = `${API_BASE_URL}/api/assign`;
   const BOT_AVATAR = 'https://files.catbox.moe/r3h6d2.jpg';
 
+  const SERVICE_OPTIONS = [
+    'AC', 'Cleaner', 'Plumber', 'Electrician',
+    'Pest Control Service', 'Painting', 'General Service'
+  ];
+
+  const LANG_OPTIONS = [
+    { code: 'Arabic', label: 'العربية (Arabic)', greet: 'أهلاً بك سيدي! كيف يمكننا خدمتك اليوم؟' },
+    { code: 'Bangla', label: 'বাংলা (Bangla)', greet: 'স্বাগতম স্যার! আজ আমরা আপনাকে কীভাবে সাহায্য করতে পারি?' },
+    { code: 'Hindi', label: 'हिन्दी (Hindi)', greet: 'नमस्ते सर! आज हम आपकी क्या मदद कर सकते हैं?' },
+    { code: 'English', label: 'English', greet: 'Welcome, Sir! How may we assist you today?' },
+    { code: 'Nepali', label: 'नेपाली (Nepali)', greet: 'नमस्कार सर! आज हामी तपाईंलाई कसरी सहयोग गर्न सक्छौं?' },
+    { code: 'Filipino', label: 'Filipino (Tagalog)', greet: 'Maligayang pagdating, Sir! Paano po kami makakatulong?' },
+  ];
+
   let chatOpen = false;
   let chatPendingPhotoBase64 = null;
   let chatPendingPhotoMime = 'image/jpeg';
   let chatPendingPreviewUrl = null;
   let chatGpsCoords = null;
   let chatSending = false;
-  let lastOrderDraft = null;
+  let lastOrderDraft = {};
   let chatHistory = [];
+  let selectedLang = localStorage.getItem('altoha_chat_lang') || '';
   let chatDark = localStorage.getItem('altoha_chat_theme') === 'dark';
 
   const chatUserId = localStorage.getItem('altoha_chat_uid') || (() => {
@@ -3476,193 +2804,265 @@ requestAnimationFrame(syncAllThumbs);
     return id;
   })();
 
-  function safeEscape(s) {
-    return String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-  }
-
-  function formatChatText(str) {
-    return safeEscape(str)
-      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-      .replace(/(^|[\s(])\*([^*\n]+?)\*(?=[\s).,!?]|$)/g, '$1<strong>$2</strong>');
-  }
+  const safeEscape = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  const formatChatText = (str) => safeEscape(str).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 
   function applyChatTheme() {
     const win = document.getElementById('altoha-chat-window');
-    const moon = document.getElementById('ct-icon-moon');
-    const sun = document.getElementById('ct-icon-sun');
     if (win) win.classList.toggle('ct-dark', chatDark);
-    if (moon) moon.style.display = chatDark ? 'none' : 'block';
-    if (sun) sun.style.display = chatDark ? 'block' : 'none';
+    document.getElementById('ct-icon-moon').style.display = chatDark ? 'none' : 'block';
+    document.getElementById('ct-icon-sun').style.display = chatDark ? 'block' : 'none';
   }
-
   window.toggleAltohaChatTheme = () => {
     chatDark = !chatDark;
     localStorage.setItem('altoha_chat_theme', chatDark ? 'dark' : 'light');
     applyChatTheme();
   };
-
   window.openAltohaLightbox = (src) => {
     const lb = document.getElementById('altoha-img-lightbox');
-    const img = document.getElementById('altoha-lightbox-img');
-    if (!lb || !img || !src) return;
-    img.src = src;
+    document.getElementById('altoha-lightbox-img').src = src;
     lb.classList.add('open');
   };
-
-  window.closeAltohaLightbox = () => {
-    document.getElementById('altoha-img-lightbox')?.classList.remove('open');
-  };
+  window.closeAltohaLightbox = () => document.getElementById('altoha-img-lightbox')?.classList.remove('open');
 
   function getAreaOptions() {
     const sel = document.getElementById('chat-area-select');
     if (!sel) return;
     if (typeof RIYADH_DISTRICTS !== 'undefined' && Array.isArray(RIYADH_DISTRICTS)) {
-      sel.innerHTML = RIYADH_DISTRICTS.map(d =>
-        `<option value="${safeEscape(d.en)}">${safeEscape(d.en)} — ${safeEscape(d.ar)}</option>`
-      ).join('');
+      sel.innerHTML = RIYADH_DISTRICTS.map(d => `<option value="${safeEscape(d.en)}">${safeEscape(d.en)} — ${safeEscape(d.ar)}</option>`).join('');
     } else {
-      sel.innerHTML = '<option value="Al Naseem Al Sharqi">Al Naseem Al Sharqi — النسيم الشرقي</option>';
+      sel.innerHTML = '<option value="Al Naseem Al Sharqi">Al Naseem Al Sharqi</option>';
     }
   }
-
-  function formatNowTime() {
-    return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-  }
-
-  function scrollChatToBottom() {
+  const formatNowTime = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  const scrollChatToBottom = () => {
     const box = document.getElementById('altoha-chat-messages');
     if (box) requestAnimationFrame(() => { box.scrollTop = box.scrollHeight; });
-  }
+  };
 
   function renderWelcomeHero() {
     const box = document.getElementById('altoha-chat-messages');
     if (!box) return;
-    const isAr = (typeof currentLang !== 'undefined' && currentLang === 'ar');
+    box.innerHTML = '';
 
+    // Step 1: Always ask Language Choice first
+    if (!selectedLang) {
+      const langCard = document.createElement('div');
+      langCard.className = 'ct-hero';
+      langCard.innerHTML = `
+        <div class="ct-hero-badge"><span style="width:6px;height:6px;border-radius:9999px;background:#10B981"></span>AL-TOHA • Riyadh</div>
+        <h3 class="ct-hero-title">Please choose your language</h3>
+        <p class="ct-hero-sub">اختر لغتك • ভাষা নির্বাচন করুন • अपनी भाषा चुनें</p>
+        <div class="ct-bento">
+          ${LANG_OPTIONS.map(l => `
+            <button type="button" class="ct-bento-card" data-lang="${l.code}">
+              <span class="ct-bento-label">${l.label}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+      langCard.querySelectorAll('[data-lang]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedLang = btn.dataset.lang;
+          localStorage.setItem('altoha_chat_lang', selectedLang);
+          renderWelcomeHero();
+        });
+      });
+      box.appendChild(langCard);
+      return;
+    }
+
+    // Step 2: Welcome Hero in Chosen Language
+    const langObj = LANG_OPTIONS.find(l => l.code === selectedLang) || LANG_OPTIONS[3];
     const hero = document.createElement('div');
     hero.className = 'ct-hero';
     hero.innerHTML = `
-      <div class="ct-hero-badge">
-        <span style="width:6px;height:6px;border-radius:9999px;background:#10B981;display:inline-block"></span>
-        <span>${isAr ? 'مستشار أل توها الذكي • الرياض' : 'AL-TOHA Concierge • An Naseem HQ'}</span>
+      <div class="ct-hero-badge" style="justify-content:space-between;width:100%">
+        <span>${selectedLang}</span>
+        <button type="button" id="ct-change-lang" style="border:none;background:none;color:#10B981;font-weight:800;cursor:pointer;font-size:10px">Change Language</button>
       </div>
-      <h3 class="ct-hero-title">${isAr ? 'أهلاً بك، كيف نقدر نخدمك اليوم؟' : 'Hey! How can we help today?'}</h3>
-      <p class="ct-hero-sub">${isAr
-        ? 'اكتب مشكلتك بالعربي أو الإنجليزي، أو أرسل صورة ونعطيك فحص وسعر تقديري فوري بدون أي دفع مسبق.'
-        : 'Text us in EN, AR, BN or Urdu — or snap a photo for instant diagnosis & an honest estimate before work begins.'}</p>
-
+      <h3 class="ct-hero-title">${langObj.greet}</h3>
+      <p class="ct-hero-sub">Describe your issue, upload a photo, or tap <strong>+ Book Order</strong> anytime.</p>
       <div class="ct-bento">
-        <button type="button" class="ct-bento-card" data-q="My AC is not cooling well">
-          <span class="ct-bento-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="2" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="22"/><path d="m20 16-4-4 4-4M4 8l4 4-4 4M16 4l-4 4-4-4M8 20l4-4 4 4"/></svg></span>
-          <span class="ct-bento-label">${isAr ? 'المكيفات' : 'AC Service'}</span>
-          <span class="ct-bento-hint">${isAr ? 'تبريد • غاز • غسيل' : 'Cooling • Gas • Wash'}</span>
-        </button>
-
-        <button type="button" class="ct-bento-card" data-q="I need deep cleaning service">
-          <span class="ct-bento-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg></span>
-          <span class="ct-bento-label">${isAr ? 'التنظيف' : 'Deep Cleaning'}</span>
-          <span class="ct-bento-hint">${isAr ? 'فلل • شقق • مجالس' : 'Villa • Flat • Sofa'}</span>
-        </button>
-
-        <button type="button" class="ct-bento-card" data-q="I have a water leak / plumbing issue">
-          <span class="ct-bento-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></span>
-          <span class="ct-bento-label">${isAr ? 'السباكة' : 'Plumbing'}</span>
-          <span class="ct-bento-hint">${isAr ? 'تسريب • انسداد • خلاط' : 'Leaks • Drains • Taps'}</span>
-        </button>
-
-        <button type="button" class="ct-bento-card" data-q="I need an electrician for wiring / panel issue">
-          <span class="ct-bento-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
-          <span class="ct-bento-label">${isAr ? 'الكهرباء' : 'Electrical'}</span>
-          <span class="ct-bento-hint">${isAr ? 'أسلاك • قواطع • إضاءة' : 'Wiring • DB • Lights'}</span>
-        </button>
+        <button type="button" class="ct-bento-card" data-q="My AC is not cooling well"><span class="ct-bento-label">AC Service</span><span class="ct-bento-hint">Cooling • Gas • Wash</span></button>
+        <button type="button" class="ct-bento-card" data-q="I need deep cleaning service"><span class="ct-bento-label">Deep Cleaning</span><span class="ct-bento-hint">Villa • Flat • Sofa</span></button>
+        <button type="button" class="ct-bento-card" data-q="I have a water leak / plumbing issue"><span class="ct-bento-label">Plumbing</span><span class="ct-bento-hint">Leaks • Drains • Taps</span></button>
+        <button type="button" class="ct-bento-card" data-q="I need an electrician for wiring / panel issue"><span class="ct-bento-label">Electrical</span><span class="ct-bento-hint">Wiring • DB • Lights</span></button>
       </div>
-
       <button type="button" class="ct-photo-cta" id="ct-hero-photo-btn">
-        <span class="ct-photo-cta-icon">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-        </span>
-        <div>
-          <div class="ct-photo-cta-title">${isAr ? 'أرسل صورة المشكلة للفحص الفوري' : 'Upload a Photo for Instant Check'}</div>
-          <div class="ct-photo-cta-sub">${isAr ? 'تشخيص سريع بالذكاء الاصطناعي وتقدير السعر' : 'AI inspects wiring, leaks, AC & cleaning needs'}</div>
-        </div>
+        <span class="ct-photo-cta-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
+        <div><div class="ct-photo-cta-title">Upload a Photo for Instant Check</div><div class="ct-photo-cta-sub">AI inspects & gives an honest estimate</div></div>
       </button>
     `;
-
-    hero.querySelectorAll('.ct-bento-card').forEach(btn => {
-      btn.addEventListener('click', () => window.sendQuickChat(btn.dataset.q));
+    hero.querySelector('#ct-change-lang').addEventListener('click', () => {
+      selectedLang = '';
+      localStorage.removeItem('altoha_chat_lang');
+      renderWelcomeHero();
     });
-    hero.querySelector('#ct-hero-photo-btn')?.addEventListener('click', () => {
-      document.getElementById('chat-photo-input')?.click();
-    });
-
+    hero.querySelectorAll('.ct-bento-card').forEach(btn => btn.addEventListener('click', () => window.sendQuickChat(btn.dataset.q)));
+    hero.querySelector('#ct-hero-photo-btn')?.addEventListener('click', () => document.getElementById('chat-photo-input')?.click());
     box.appendChild(hero);
   }
 
-  function appendChatMessage({ role, text, imageUrl = null, showConfirm = false, showErrorActions = false, draftData = null }) {
+  // Inline Interactive Order Form (Service Type, Address, Number, Date & Time, Service Note)
+  window.openInlineOrderForm = (draft = {}) => {
     const box = document.getElementById('altoha-chat-messages');
     if (!box) return;
+    document.getElementById('ct-inline-order-row')?.remove();
+
+    const selectedArea = draft?.area || document.getElementById('chat-area-select')?.value || 'Al Naseem Al Sharqi';
+    const selectedCat = draft?.category || 'General Service';
+    const todayStr = new Date().toISOString().slice(0, 10);
 
     const row = document.createElement('div');
-    row.className = `ct-msg-row ${role === 'user' ? 'user' : 'bot'}`;
+    row.id = 'ct-inline-order-row';
+    row.className = 'ct-msg-row bot';
+    row.innerHTML = `
+      <div class="ct-mini-avatar"><img src="${BOT_AVATAR}" alt="AL-TOHA"></div>
+      <div class="ct-msg-col ct-wide">
+        <form class="ct-order-card" id="ct-inline-order-form">
+          <div class="ct-form-title">
+            <span>Confirm Order Details</span>
+            <button type="button" id="ct-close-order-form" style="border:none;background:none;color:var(--ct-muted);font-size:13px;cursor:pointer">✕</button>
+          </div>
+          <div class="ct-form-grid">
+            <div>
+              <label class="ct-field-label">Service Type *</label>
+              <select class="ct-field" id="ctf-service" required>
+                ${SERVICE_OPTIONS.map(opt => `<option value="${safeEscape(opt)}" ${opt.toLowerCase() === String(selectedCat).toLowerCase() ? 'selected' : ''}>${safeEscape(opt)}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="ct-field-label">Address / Riyadh District *</label>
+              <input class="ct-field" id="ctf-address" type="text" required placeholder="e.g. An Naseem, Street / Building" value="${safeEscape(selectedArea)}">
+            </div>
+            <div>
+              <label class="ct-field-label">Phone Number *</label>
+              <input class="ct-field" id="ctf-phone" type="tel" required placeholder="+966 5X XXX XXXX" value="${safeEscape(draft?.phone || '')}">
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+              <div>
+                <label class="ct-field-label">Date *</label>
+                <input class="ct-field" id="ctf-date" type="date" required value="${todayStr}">
+              </div>
+              <div>
+                <label class="ct-field-label">Time *</label>
+                <select class="ct-field" id="ctf-time" required>
+                  <option value="ASAP (Now)">ASAP (Now)</option>
+                  <option value="Morning (9 AM - 12 PM)">9 AM – 12 PM</option>
+                  <option value="Afternoon (12 PM - 4 PM)">12 PM – 4 PM</option>
+                  <option value="Evening (4 PM - 8 PM)">4 PM – 8 PM</option>
+                  <option value="Night (8 PM - 11 PM)">8 PM – 11 PM</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="ct-field-label">Service Note</label>
+              <textarea class="ct-field" id="ctf-note" rows="2" placeholder="Briefly describe the issue...">${safeEscape(draft?.problem || '')}</textarea>
+            </div>
+            <div class="ct-form-err" id="ctf-error"></div>
+            <button type="submit" class="ct-btn-primary" id="ctf-submit-btn">Confirm &amp; Dispatch →</button>
+          </div>
+        </form>
+      </div>
+    `;
+    box.appendChild(row);
+    scrollChatToBottom();
 
+    row.querySelector('#ct-close-order-form').addEventListener('click', () => row.remove());
+    row.querySelector('#ct-inline-order-form').addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const errEl = row.querySelector('#ctf-error');
+      const btn = row.querySelector('#ctf-submit-btn');
+      const service = row.querySelector('#ctf-service').value.trim();
+      const address = row.querySelector('#ctf-address').value.trim();
+      const phone = row.querySelector('#ctf-phone').value.trim();
+      const dateVal = row.querySelector('#ctf-date').value;
+      const timeVal = row.querySelector('#ctf-time').value;
+      const note = row.querySelector('#ctf-note').value.trim();
+
+      if (!address || phone.replace(/\D/g, '').length < 8) {
+        errEl.textContent = 'Please enter a valid address and phone number.';
+        errEl.style.display = 'block';
+        return;
+      }
+      errEl.style.display = 'none';
+      btn.disabled = true;
+      btn.textContent = 'Confirming order...';
+
+      const payloadDraft = {
+        ...lastOrderDraft,
+        category: service,
+        area: address,
+        address: `${address}, Riyadh`,
+        phone,
+        preferredDate: dateVal,
+        preferredTime: `${dateVal} • ${timeVal}`,
+        problem: note || `${service} service request`,
+        customerName: lastOrderDraft?.customerName || 'Website Customer',
+        lat: chatGpsCoords?.lat ?? lastOrderDraft?.lat ?? null,
+        lng: chatGpsCoords?.lng ?? lastOrderDraft?.lng ?? null,
+        userId: chatUserId,
+      };
+
+      row.remove();
+      appendChatMessage({
+        role: 'user',
+        text: `Order Request\nService: ${service}\nAddress: ${address}\nPhone: ${phone}\nWhen: ${dateVal} (${timeVal})${note ? `\nNote: ${note}` : ''}`,
+      });
+      await triggerAutoAssign(payloadDraft);
+    });
+  };
+
+  function appendChatMessage({ role, text, imageUrl = null, showOrderBtn = false, showErrorActions = false, draftData = null }) {
+    const box = document.getElementById('altoha-chat-messages');
+    if (!box) return;
+    const row = document.createElement('div');
+    row.className = `ct-msg-row ${role === 'user' ? 'user' : 'bot'}`;
     if (role === 'bot') {
       const av = document.createElement('div');
       av.className = 'ct-mini-avatar';
       av.innerHTML = `<img src="${BOT_AVATAR}" alt="AL-TOHA">`;
       row.appendChild(av);
     }
-
     const col = document.createElement('div');
     col.className = 'ct-msg-col';
-
     const bubble = document.createElement('div');
     bubble.className = `ct-bubble ${role === 'user' ? 'ct-bubble-user' : 'ct-bubble-bot'}`;
-
     if (imageUrl) {
       const pWrap = document.createElement('div');
       pWrap.className = 'ct-photo-wrap';
-      pWrap.innerHTML = `<img src="${imageUrl}" alt="Problem photo">${role === 'user' ? '<span class="ct-vision-chip">AI Vision</span>' : ''}`;
+      pWrap.innerHTML = `<img src="${imageUrl}" alt="Photo">`;
       pWrap.addEventListener('click', () => window.openAltohaLightbox(imageUrl));
       bubble.appendChild(pWrap);
     }
-
     if (text) {
       const tDiv = document.createElement('div');
       tDiv.style.whiteSpace = 'pre-line';
       tDiv.innerHTML = formatChatText(text);
       bubble.appendChild(tDiv);
     }
-
     const meta = document.createElement('div');
     meta.className = 'ct-meta';
-    meta.innerHTML = `<span>${formatNowTime()}</span>` + (role === 'user'
-      ? `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg>`
-      : '');
+    meta.innerHTML = `<span>${formatNowTime()}</span>` + (role === 'user' ? ' ✓✓' : '');
     bubble.appendChild(meta);
     col.appendChild(bubble);
 
-    // Smart Estimate / Dispatch Card
-    if (showConfirm && role === 'bot') {
-      lastOrderDraft = draftData || lastOrderDraft;
-      const cat = draftData?.category || window._chatCat || 'General Service';
-      const est = draftData?.estimatedPrice || '';
+    if (showOrderBtn && role === 'bot') {
+      const merged = { ...lastOrderDraft, ...(draftData || {}) };
+      lastOrderDraft = merged;
       const card = document.createElement('div');
       card.className = 'ct-action-card';
       card.innerHTML = `
         <div class="ct-action-head">
-          <span class="ct-action-cat">
-            <span style="width:7px;height:7px;border-radius:9999px;background:#10B981;display:inline-block"></span>
-            ${safeEscape(cat)}
-          </span>
-          ${est ? `<span class="ct-action-est">${safeEscape(est)}</span>` : ''}
+          <span class="ct-action-cat">${safeEscape(merged.category || 'Service Booking')}</span>
+          ${merged.estimatedPrice ? `<span class="ct-action-est">${safeEscape(merged.estimatedPrice)}</span>` : ''}
         </div>
         <div class="ct-action-btns">
-          <button type="button" class="ct-btn-primary">Confirm & Dispatch →</button>
-          <button type="button" class="ct-btn-secondary">Edit Form</button>
+          <button type="button" class="ct-btn-primary">Book &amp; Confirm Order →</button>
         </div>
       `;
-      card.querySelector('.ct-btn-primary')?.addEventListener('click', () => window.confirmAltohaChatOrder());
-      card.querySelector('.ct-btn-secondary')?.addEventListener('click', () => window.openChatBookingForm(cat));
+      card.querySelector('.ct-btn-primary').addEventListener('click', () => window.openInlineOrderForm(merged));
       col.appendChild(card);
     }
 
@@ -3671,11 +3071,11 @@ requestAnimationFrame(syncAllThumbs);
       card.className = 'ct-action-card';
       card.innerHTML = `
         <div class="ct-action-btns">
-          <a href="https://wa.me/966502370167" target="_blank" class="ct-btn-wa">WhatsApp Now</a>
-          <button type="button" class="ct-btn-secondary">Book Form</button>
+          <button type="button" class="ct-btn-primary">Book Order Form</button>
+          <a href="https://wa.me/966502370167" target="_blank" class="ct-btn-wa">WhatsApp</a>
         </div>
       `;
-      card.querySelector('.ct-btn-secondary')?.addEventListener('click', () => window.openChatBookingForm('General Service'));
+      card.querySelector('.ct-btn-primary').addEventListener('click', () => window.openInlineOrderForm(lastOrderDraft));
       col.appendChild(card);
     }
 
@@ -3690,75 +3090,39 @@ requestAnimationFrame(syncAllThumbs);
     const row = document.createElement('div');
     row.id = 'chat-typing-bubble';
     row.className = 'ct-msg-row bot';
-    row.innerHTML = `
-      <div class="ct-mini-avatar"><img src="${BOT_AVATAR}" alt="AL-TOHA"></div>
-      <div class="ct-bubble ct-bubble-bot ct-typing">
-        <div class="ct-typing-dots"><span></span><span></span><span></span></div>
-        <span class="ct-typing-label">${safeEscape(labelText)}</span>
-      </div>
-    `;
+    row.innerHTML = `<div class="ct-mini-avatar"><img src="${BOT_AVATAR}" alt="AL-TOHA"></div>
+      <div class="ct-bubble ct-bubble-bot ct-typing"><div class="ct-typing-dots"><span></span><span></span><span></span></div>
+      <span class="ct-typing-label">${safeEscape(labelText)}</span></div>`;
     box.appendChild(row);
     scrollChatToBottom();
   }
-
-  function hideTyping() {
-    document.getElementById('chat-typing-bubble')?.remove();
-  }
-
-  window.openChatBookingForm = (cat) => {
-    const area = document.getElementById('chat-area-select')?.value || 'Al Naseem Al Sharqi';
-    if (typeof openOrderModal === 'function') {
-      openOrderModal(cat || window._chatCat || 'General Service', 'خدمة عامة', 'Standard', `${area}, Riyadh`);
-    }
-  };
+  const hideTyping = () => document.getElementById('chat-typing-bubble')?.remove();
 
   window.toggleAltohaChat = (forceState) => {
     const win = document.getElementById('altoha-chat-window');
-    const fab = document.getElementById('altoha-chat-fab');
-    const iconChat = document.getElementById('fab-icon-chat');
-    const iconClose = document.getElementById('fab-icon-close');
-    const badge = document.getElementById('altoha-chat-badge');
     chatOpen = typeof forceState === 'boolean' ? forceState : !chatOpen;
     win.classList.toggle('open', chatOpen);
-    fab.classList.toggle('ct-is-open', chatOpen);
-    iconChat.style.display = chatOpen ? 'none' : 'block';
-    iconClose.style.display = chatOpen ? 'block' : 'none';
-    if (chatOpen && badge) badge.style.display = 'none';
-    if (chatOpen && window.innerWidth >= 640) {
-      setTimeout(() => document.getElementById('chat-text-input')?.focus(), 220);
-    }
+    document.getElementById('fab-icon-chat').style.display = chatOpen ? 'none' : 'block';
+    document.getElementById('fab-icon-close').style.display = chatOpen ? 'block' : 'none';
+    if (chatOpen) document.getElementById('altoha-chat-badge').style.display = 'none';
   };
-
   window.resetAltohaChat = () => {
-    const box = document.getElementById('altoha-chat-messages');
-    if (box) box.innerHTML = '';
     chatHistory = [];
-    lastOrderDraft = null;
+    lastOrderDraft = {};
+    selectedLang = '';
+    localStorage.removeItem('altoha_chat_lang');
     clearChatPhoto();
-    document.getElementById('chat-quick-rail')?.classList.remove('visible');
     renderWelcomeHero();
   };
 
   window.captureChatLocation = () => {
     const btn = document.getElementById('chat-gps-btn');
     const label = document.getElementById('chat-gps-label');
-    if (!navigator.geolocation) {
-      if (typeof showToast === 'function') showToast('GPS not supported on this device', true);
-      return;
-    }
+    if (!navigator.geolocation) return;
     label.textContent = '...';
     navigator.geolocation.getCurrentPosition(
-      pos => {
-        chatGpsCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-        label.textContent = 'Pinned';
-        btn?.classList.add('ct-pinned');
-        if (typeof showToast === 'function') showToast('GPS location attached');
-      },
-      () => {
-        label.textContent = 'GPS';
-        btn?.classList.remove('ct-pinned');
-        if (typeof showToast === 'function') showToast('Please allow location access', true);
-      },
+      pos => { chatGpsCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude }; label.textContent = 'Pinned'; btn.classList.add('ct-pinned'); },
+      () => { label.textContent = 'GPS'; btn.classList.remove('ct-pinned'); },
       { enableHighAccuracy: true, timeout: 8000 }
     );
   };
@@ -3773,19 +3137,12 @@ requestAnimationFrame(syncAllThumbs);
         img.onload = () => {
           let { width, height } = img;
           if (width > maxDim || height > maxDim) {
-            if (width >= height) {
-              height = Math.round((height * maxDim) / width);
-              width = maxDim;
-            } else {
-              width = Math.round((width * maxDim) / height);
-              height = maxDim;
-            }
+            if (width >= height) { height = Math.round((height * maxDim) / width); width = maxDim; }
+            else { width = Math.round((width * maxDim) / height); height = maxDim; }
           }
           const canvas = document.createElement('canvas');
-          canvas.width = width;
-          canvas.height = height;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, width, height);
+          canvas.width = width; canvas.height = height;
+          canvas.getContext('2d').drawImage(img, 0, 0, width, height);
           const dataUrl = canvas.toDataURL('image/jpeg', quality);
           resolve({ dataUrl, base64: dataUrl.split(',')[1], mime: 'image/jpeg' });
         };
@@ -3798,130 +3155,102 @@ requestAnimationFrame(syncAllThumbs);
   window.onChatPhotoSelected = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const bar = document.getElementById('chat-photo-preview-bar');
-    const statusEl = document.getElementById('chat-photo-status');
     document.getElementById('chat-photo-name').textContent = file.name;
-    statusEl.textContent = 'Optimizing photo...';
-    bar.classList.add('visible');
-
+    document.getElementById('chat-photo-preview-bar').classList.add('visible');
     try {
-      const compressed = await compressImageToBase64(file, 1024, 0.78);
-      chatPendingPhotoBase64 = compressed.base64;
-      chatPendingPhotoMime = compressed.mime;
-      chatPendingPreviewUrl = compressed.dataUrl;
-      document.getElementById('chat-photo-thumb').src = compressed.dataUrl;
-      statusEl.textContent = 'Ready for AI Vision';
-    } catch (_) {
-      clearChatPhoto();
-      if (typeof showToast === 'function') showToast('Could not read photo', true);
-    }
+      const c = await compressImageToBase64(file);
+      chatPendingPhotoBase64 = c.base64; chatPendingPhotoMime = c.mime; chatPendingPreviewUrl = c.dataUrl;
+      document.getElementById('chat-photo-thumb').src = c.dataUrl;
+    } catch (_) { clearChatPhoto(); }
   };
-
   window.clearChatPhoto = () => {
-    chatPendingPhotoBase64 = null;
-    chatPendingPhotoMime = 'image/jpeg';
-    chatPendingPreviewUrl = null;
-    const inp = document.getElementById('chat-photo-input');
-    if (inp) inp.value = '';
-    document.getElementById('chat-photo-preview-bar')?.classList.remove('visible');
+    chatPendingPhotoBase64 = null; chatPendingPreviewUrl = null;
+    document.getElementById('chat-photo-input').value = '';
+    document.getElementById('chat-photo-preview-bar').classList.remove('visible');
   };
-
   window.sendQuickChat = (txt) => {
-    const inp = document.getElementById('chat-text-input');
-    inp.value = txt;
+    document.getElementById('chat-text-input').value = txt;
     handleChatSubmit(new Event('submit'));
   };
 
   async function triggerAutoAssign(draft) {
-    showTyping('Assigning nearest team...');
+    showTyping('Confirming & assigning staff...');
     try {
       const res = await fetch(ASSIGN_API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ orderData: draft || {}, userId: chatUserId }),
       });
       const data = await res.json().catch(() => ({}));
       hideTyping();
       if (!res.ok || !data.success) throw new Error(data.error || `HTTP ${res.status}`);
-      appendChatMessage({ role: 'bot', text: data.message || 'Order Confirmed!' });
+      appendChatMessage({ role: 'bot', text: data.message || 'Thank you, Sir. Your order is confirmed!' });
       chatHistory.push({ role: 'bot', text: data.message || 'Order Confirmed!' });
     } catch (_) {
       hideTyping();
       appendChatMessage({
         role: 'bot',
-        text: "Let's save your phone & preferred time in the quick booking form so our An Naseem team dispatches immediately!",
+        text: 'Sorry, Sir — we could not confirm automatically right now. Please tap **WhatsApp** to confirm instantly with our team.',
+        showErrorActions: true,
       });
-      setTimeout(() => window.openChatBookingForm(draft?.category), 400);
     }
   }
 
   window.handleChatSubmit = async (e) => {
-    if (e && e.preventDefault) e.preventDefault();
+    if (e?.preventDefault) e.preventDefault();
     if (chatSending) return;
     const inp = document.getElementById('chat-text-input');
     const message = (inp.value || '').trim();
     const area = document.getElementById('chat-area-select')?.value || 'Al Naseem Al Sharqi';
-
     const photoBase64 = chatPendingPhotoBase64;
     const photoMime = chatPendingPhotoMime;
     const previewUrl = chatPendingPreviewUrl;
-
     if (!message && !photoBase64) return;
 
-    document.getElementById('chat-quick-rail')?.classList.add('visible');
-
     appendChatMessage({ role: 'user', text: message || '', imageUrl: previewUrl });
-    inp.value = '';
-    inp.style.height = 'auto';
-    clearChatPhoto();
-
+    inp.value = ''; inp.style.height = 'auto'; clearChatPhoto();
     const historyToSend = [...chatHistory];
-    chatHistory.push({ role: 'user', text: message || '[Uploaded a photo for inspection]' });
+    chatHistory.push({ role: 'user', text: message || '[Uploaded a photo]' });
 
     chatSending = true;
     document.getElementById('chat-send-btn').disabled = true;
-    showTyping(photoBase64 ? 'Inspecting photo...' : 'Checking live rates...');
-
-    const payload = {
-      userId: chatUserId,
-      message,
-      imageBase64: photoBase64,
-      imageMime: photoMime,
-      location: { area, coords: chatGpsCoords },
-      history: historyToSend.slice(-10),
-    };
+    showTyping(photoBase64 ? 'Inspecting photo...' : 'Checking details...');
 
     try {
       const res = await fetch(CHAT_API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          userId: chatUserId,
+          message,
+          imageBase64: photoBase64,
+          imageMime: photoMime,
+          location: { area, coords: chatGpsCoords },
+          history: historyToSend.slice(-10),
+          preferredLanguage: selectedLang,
+        }),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.success) {
-        throw new Error(data.error || `Server HTTP ${res.status}`);
-      }
+      if (!res.ok || !data.success) throw new Error(data.error || `HTTP ${res.status}`);
       hideTyping();
 
-      if (data.orderDraft?.category) window._chatCat = data.orderDraft.category;
-      const replyText = data.reply || "I'm here to help — could you share a bit more detail?";
+      if (data.orderDraft) lastOrderDraft = { ...lastOrderDraft, ...data.orderDraft };
+      const replyText = data.reply || 'How may I assist you further, Sir?';
       chatHistory.push({ role: 'bot', text: replyText });
 
       appendChatMessage({
         role: 'bot',
         text: replyText,
-        showConfirm: Boolean(data.readyToConfirm),
-        draftData: data.orderDraft || null,
+        showOrderBtn: Boolean(data.readyToConfirm),
+        draftData: lastOrderDraft,
       });
 
-      if (data.customerConfirmed && data.orderDraft?.phone) {
-        await triggerAutoAssign(data.orderDraft);
+      if (data.customerConfirmed && lastOrderDraft?.phone) {
+        await triggerAutoAssign(lastOrderDraft);
       }
-    } catch (err) {
+    } catch (_) {
       hideTyping();
       appendChatMessage({
         role: 'bot',
-        text: "Sorry, our live assistant couldn't connect right now. Tap **WhatsApp Now** to chat directly with our team, or use **Book Form**.\n\n_(Error: " + err.message + ')_',
+        text: 'Sorry, Sir — our assistant is busy right now. You can tap **Book Order Form** below or message us on **WhatsApp**.',
         showErrorActions: true,
       });
     } finally {
@@ -3930,21 +3259,11 @@ requestAnimationFrame(syncAllThumbs);
     }
   };
 
-  window.confirmAltohaChatOrder = async () => {
-    const draft = lastOrderDraft || {};
-    if (draft.phone && draft.customerName) {
-      appendChatMessage({ role: 'user', text: 'Yes, confirm & dispatch!' });
-      chatHistory.push({ role: 'user', text: 'Yes, confirm & dispatch!' });
-      await triggerAutoAssign(draft);
-    } else {
-      window.openChatBookingForm(draft.category || window._chatCat || 'General Service');
-    }
-  };
-
   applyChatTheme();
   getAreaOptions();
   renderWelcomeHero();
 })();
+</script>
 
 
 
