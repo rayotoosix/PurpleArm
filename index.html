@@ -1764,346 +1764,352 @@ tailwind.config = {
     </button>
   </div>
 </div>
-
 <!-- COMPACT BOOKING MODAL -->
 <div id="order-modal" class="modal-overlay">
-  <div class="bg-white w-full max-w-md p-4 sm:p-5 relative modal-content border border-zinc-200 shadow-2xl">
-    <div class="w-10 h-1 bg-zinc-200 rounded-full mx-auto mb-2.5 sm:hidden"></div>
-    <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-zinc-200">
+  <div class="bg-white w-full max-w-md p-3.5 sm:p-5 relative modal-content border border-zinc-200 shadow-2xl max-h-[86dvh] overflow-y-auto no-scrollbar">
+    <div class="w-9 h-1 bg-zinc-200 rounded-full mx-auto mb-2 sm:hidden"></div>
+    <div class="flex items-start justify-between gap-2 pb-2 border-b border-zinc-200">
       <div>
-        <h3 class="font-heading font-extrabold text-lg text-ink leading-tight" data-en="Book Appointment" data-ar="احجز موعداً">Book Appointment</h3>
-        <p class="text-[11px] text-zinc-500 mt-0.5" data-en="Affordable, job-based amount confirmed before work starts" data-ar="يتم تأكيد التكلفة المناسبة حسب حجم العمل قبل البدء">Affordable, job-based amount confirmed before work starts</p>
+        <h3 class="font-heading font-extrabold text-base sm:text-lg text-ink leading-tight" data-en="Book Appointment" data-ar="احجز موعداً">Book Appointment</h3>
+        <p class="text-[10.5px] text-zinc-500 mt-0.5" data-en="Job-based affordable rate confirmed before work starts" data-ar="يتم تأكيد التكلفة المناسبة حسب حجم العمل قبل البدء">Job-based affordable rate confirmed before work starts</p>
       </div>
-      <button onclick="closeOrderModal()" aria-label="Close" class="w-8 h-8 rounded-full bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center shrink-0">
-        <svg class="w-4 h-4 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      <button onclick="closeOrderModal()" aria-label="Close" class="w-7 h-7 rounded-full bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center shrink-0">
+        <svg class="w-3.5 h-3.5 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
       </button>
     </div>
 
-    <div class="mt-2.5 bg-zincx-soft border border-zinc-200 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+    <div class="mt-2 bg-zincx-soft border border-zinc-200 rounded-xl px-3 py-1.5 flex items-center justify-between gap-2">
       <span class="text-[10px] font-bold text-zinc-400 uppercase tracking-wider shrink-0" data-en="Service" data-ar="الخدمة">Service</span>
       <span id="modal-service-name" class="text-xs font-bold text-ink text-end truncate">-</span>
     </div>
 
-    <form onsubmit="processOrder(event)" class="space-y-2.5 mt-2.5">
+    <form onsubmit="processOrder(event)" class="space-y-2 mt-2">
       <div class="relative">
-        <svg class="w-4 h-4 text-zinc-400 absolute top-1/2 -translate-y-1/2 start-3 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        <input id="order-name" required placeholder="Your Full Name" data-placeholder-en="Your Full Name" data-placeholder-ar="اسمك الكامل" class="bw-field w-full ps-9 pe-3 py-2.5 rounded-xl text-[13.5px] font-medium">
+        <svg class="w-3.5 h-3.5 text-zinc-400 absolute top-1/2 -translate-y-1/2 start-3 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <input id="order-name" required placeholder="Your Full Name" data-placeholder-en="Your Full Name" data-placeholder-ar="اسمك الكامل" class="bw-field w-full ps-8 pe-3 py-2 rounded-xl text-[13px] font-medium">
       </div>
       <div class="relative">
         <span class="sa-flag absolute top-1/2 -translate-y-1/2 start-3 pointer-events-none" title="Saudi Arabia">
           <svg viewBox="0 0 36 24" class="w-full h-full"><rect width="36" height="24" fill="#006C35"/><path d="M9 10h18M11 7.5h14M10 12.5h16" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/><path d="M10 17h15.5M23.5 15.8l2 1.2-2 1.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </span>
-        <input id="order-phone" required type="tel" placeholder="+966 5X XXX XXXX" data-placeholder-en="+966 5X XXX XXXX" data-placeholder-ar="رقم التواصل (05XXXXXXXX)" class="bw-field w-full ps-10 pe-3 py-2.5 rounded-xl text-[13.5px] font-mono font-semibold" dir="ltr">
+        <input id="order-phone" required type="tel" placeholder="+966 5X XXX XXXX" data-placeholder-en="+966 5X XXX XXXX" data-placeholder-ar="رقم التواصل (05XXXXXXXX)" class="bw-field w-full ps-10 pe-3 py-2 rounded-xl text-[13px] font-mono font-semibold" dir="ltr">
       </div>
 
-      <!-- Compact Location Selector (Opens Screenshot-Style Map Pin & Address Sheet) -->
+      <!-- Compact Location Selector -->
       <div>
-        <button type="button" id="order-loc-card" onclick="openLocationPicker('map')" class="loc-summary-trigger">
-          <span class="loc-pin-badge">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+        <button type="button" id="order-loc-card" onclick="openLocationPicker('map')" class="loc-summary-trigger !py-2 !px-2.5">
+          <span class="loc-pin-badge !w-7 !h-7">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
           </span>
           <span class="flex-1 min-w-0">
-            <span id="order-loc-title" class="block text-[12.5px] font-bold text-[#181822] truncate" data-en="Pin exact location on map" data-ar="حدد الموقع الدقيق على الخريطة">Pin exact location on map</span>
-            <span id="order-loc-sub" class="block text-[10.5px] text-zinc-500 truncate mt-0.5" data-en="Live GPS • National Address • Apt / Villa" data-ar="موقع GPS • العنوان الوطني • رقم الشقة أو الفيلا">Live GPS • National Address • Apt / Villa</span>
+            <span id="order-loc-title" class="block text-[12px] font-bold text-[#181822] truncate" data-en="Pin exact location on map" data-ar="حدد الموقع الدقيق على الخريطة">Pin exact location on map</span>
+            <span id="order-loc-sub" class="block text-[10px] text-zinc-500 truncate" data-en="Live GPS • National Address • Apt / Villa" data-ar="موقع GPS • العنوان الوطني • رقم الشقة أو الفيلا">Live GPS • National Address • Apt / Villa</span>
           </span>
-          <span class="loc-edit-chip" id="order-loc-action-label" data-en="Pin / Edit" data-ar="تحديد">Pin / Edit</span>
+          <span class="loc-edit-chip !text-[10px] !px-2.5 !py-1" id="order-loc-action-label" data-en="Pin / Edit" data-ar="تحديد">Pin / Edit</span>
         </button>
         <input id="order-address" type="hidden" value="">
       </div>
 
       <!-- Priority Toggle -->
       <input type="hidden" id="order-type" value="Standard">
-      <div class="grid grid-cols-2 gap-2">
-        <button type="button" id="pill-standard" onclick="selectServiceType('Standard')" class="qd-tile active rounded-xl px-3 py-2 text-xs font-bold" data-en="Standard" data-ar="عادي">Standard</button>
-        <button type="button" id="pill-emergency" onclick="selectServiceType('Emergency')" class="qd-tile rounded-xl px-3 py-2 text-xs font-bold" data-en="Emergency (ASAP)" data-ar="طوارئ (فوري)">Emergency (ASAP)</button>
+      <div class="grid grid-cols-2 gap-1.5">
+        <button type="button" id="pill-standard" onclick="selectServiceType('Standard')" class="qd-tile active rounded-xl px-2.5 py-1.5 text-[11.5px] font-bold" data-en="Standard" data-ar="عادي">Standard</button>
+        <button type="button" id="pill-emergency" onclick="selectServiceType('Emergency')" class="qd-tile rounded-xl px-2.5 py-1.5 text-[11.5px] font-bold" data-en="Emergency (ASAP)" data-ar="طوارئ (فوري)">Emergency (ASAP)</button>
       </div>
 
-      <!-- Preferred Date & Time Slot (Compact) -->
-      <div class="bg-zincx-soft border border-zinc-200 rounded-2xl p-2.5 space-y-2">
+      <!-- Preferred Date & Time (Compact with Select Dropdown) -->
+      <div class="bg-zincx-soft border border-zinc-200 rounded-2xl p-2 space-y-1.5">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-[11px] font-bold text-ink" data-en="Preferred Date & Time" data-ar="التاريخ والوقت المفضل">Preferred Date & Time</span>
-          <span id="slot-summary-badge" class="font-mono text-[10px] font-semibold text-zinc-500">-</span>
+          <span class="text-[10.5px] font-bold text-ink" data-en="Preferred Date & Time" data-ar="التاريخ والوقت المفضل">Preferred Date & Time</span>
+          <span id="slot-summary-badge" class="font-mono text-[9.5px] font-semibold text-zinc-500">-</span>
         </div>
 
-        <div class="grid grid-cols-3 gap-1.5">
-          <button type="button" id="date-chip-0" onclick="pickDateOffset(0)" class="qd-tile active rounded-lg py-1.5 px-2 text-[11px] font-bold" data-en="Today" data-ar="اليوم">Today</button>
-          <button type="button" id="date-chip-1" onclick="pickDateOffset(1)" class="qd-tile rounded-lg py-1.5 px-2 text-[11px] font-bold" data-en="Tomorrow" data-ar="غداً">Tomorrow</button>
-          <button type="button" id="date-chip-2" onclick="pickDateOffset(2)" class="qd-tile rounded-lg py-1.5 px-2 text-[11px] font-bold" data-en="In 2 Days" data-ar="بعد يومين">In 2 Days</button>
+        <div class="grid grid-cols-3 gap-1">
+          <button type="button" id="date-chip-0" onclick="pickDateOffset(0)" class="qd-tile active rounded-lg py-1 px-1.5 text-[10.5px] font-bold" data-en="Today" data-ar="اليوم">Today</button>
+          <button type="button" id="date-chip-1" onclick="pickDateOffset(1)" class="qd-tile rounded-lg py-1 px-1.5 text-[10.5px] font-bold" data-en="Tomorrow" data-ar="غداً">Tomorrow</button>
+          <button type="button" id="date-chip-2" onclick="pickDateOffset(2)" class="qd-tile rounded-lg py-1 px-1.5 text-[10.5px] font-bold" data-en="In 2 Days" data-ar="بعد يومين">In 2 Days</button>
         </div>
 
-        <input id="order-date" type="date" required onchange="onManualDateChange()" class="bw-field w-full px-3 py-1.5 rounded-xl text-xs font-mono font-semibold">
+        <div class="grid grid-cols-2 gap-1.5">
+          <input id="order-date" type="date" required onchange="onManualDateChange()" class="bw-field w-full px-2.5 py-1.5 rounded-xl text-[11.5px] font-mono font-semibold">
 
-        <!-- Standard Time Slots -->
-        <div id="standard-time-wrap" class="space-y-1">
-          <p class="text-[10.5px] font-bold text-zinc-600" data-en="Select Standard Time" data-ar="اختر الوقت القياسي">Select Standard Time</p>
-          <div class="grid grid-cols-2 gap-1.5" id="time-slot-grid">
-            <button type="button" data-slot="5 - 7 AM" onclick="selectTimeSlot(this)" class="qd-tile active rounded-lg py-1.5 px-2 text-[11px] font-bold">5 - 7 AM</button>
-            <button type="button" data-slot="8 - 10 AM" onclick="selectTimeSlot(this)" class="qd-tile rounded-lg py-1.5 px-2 text-[11px] font-bold">8 - 10 AM</button>
-            <button type="button" data-slot="11 - 1 PM" onclick="selectTimeSlot(this)" class="qd-tile rounded-lg py-1.5 px-2 text-[11px] font-bold">11 - 1 PM</button>
-            <button type="button" data-slot="2 - 4 PM" onclick="selectTimeSlot(this)" class="qd-tile rounded-lg py-1.5 px-2 text-[11px] font-bold">2 - 4 PM</button>
+          <!-- Standard Time Dropdown Select -->
+          <div id="standard-time-wrap">
+            <select id="order-time-select" onchange="onTimeSlotSelectChange(this.value)" aria-label="Select Standard Time" class="bw-field w-full px-2.5 py-1.5 rounded-xl text-[11.5px] font-bold cursor-pointer">
+              <option value="5 - 7 AM">5 - 7 AM</option>
+              <option value="8 - 10 AM">8 - 10 AM</option>
+              <option value="11 - 1 PM">11 - 1 PM</option>
+              <option value="2 - 4 PM">2 - 4 PM</option>
+              <option value="5 - 7 PM">5 - 7 PM</option>
+              <option value="8 - 10 PM">8 - 10 PM</option>
+            </select>
           </div>
         </div>
 
         <!-- Emergency ASAP Box -->
-        <div id="emergency-asap-wrap" class="hidden rounded-xl bg-ink text-white px-3 py-2.5 flex items-center justify-between gap-2">
+        <div id="emergency-asap-wrap" class="hidden rounded-xl bg-ink text-white px-3 py-2 flex items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <span class="status-dot"></span>
-            <span class="text-xs font-bold" data-en="Emergency Time: ASAP" data-ar="وقت الطوارئ: فوري (ASAP)">Emergency Time: ASAP</span>
+            <span class="text-[11px] font-bold" data-en="Emergency Time: ASAP" data-ar="وقت الطوارئ: فوري (ASAP)">Emergency Time: ASAP</span>
           </div>
-          <span class="font-mono text-[10px] bg-white/15 px-2 py-0.5 rounded-full">ASAP</span>
+          <span class="font-mono text-[9.5px] bg-white/15 px-2 py-0.5 rounded-full">ASAP</span>
         </div>
 
         <input type="hidden" id="order-time" value="5 - 7 AM">
       </div>
 
-      <button type="submit" class="btn-sheen w-full bg-ink text-white font-bold py-3 rounded-full text-sm" data-en="Confirm Order" data-ar="تأكيد الطلب">Confirm Order</button>
+      <button type="submit" class="btn-sheen w-full bg-ink text-white font-bold py-2.5 rounded-full text-[13px]" data-en="Confirm Order" data-ar="تأكيد الطلب">Confirm Order</button>
     </form>
   </div>
 </div>
 
-<!-- SCREEN 1: FULL-SCREEN MAP PIN PICKER (Matching Screenshot 2) -->
-<div id="loc-map-modal" aria-label="Select service location on map">
+<!-- SCREEN 1: FULL-SCREEN MAP PIN PICKER -->
+<div id="loc-map-modal" aria-label="Select Location on Map">
   <div id="altoha-order-map"></div>
 
-  <!-- Top Search Pill -->
+  <!-- Top Search Bar -->
   <div class="loc-search-wrap">
     <div class="loc-search-bar">
-      <button type="button" onclick="closeLocationPicker()" aria-label="Back" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-zinc-100 text-[#181822] shrink-0">
-        <svg class="w-5 h-5 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      <button type="button" onclick="closeLocationMap()" aria-label="Back" class="w-8 h-8 rounded-full hover:bg-zinc-100 flex items-center justify-center shrink-0">
+        <svg class="w-5 h-5 text-[#181822] rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
       </button>
-      <input id="loc-search-input" type="text" autocomplete="off" placeholder="Search for your building, area..." data-placeholder-en="Search for your building, area..." data-placeholder-ar="ابحث عن المبنى أو الحي..." oninput="onLocSearchInput()" onkeydown="if(event.key==='Enter'){event.preventDefault();runLocSearch(true);}">
-      <button type="button" onclick="runLocSearch(true)" aria-label="Search" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-zinc-100 text-[#181822] shrink-0">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      </button>
+      <input id="loc-search-input" type="text" placeholder="Search district, street, or building in Riyadh..." data-placeholder-en="Search district, street, or building in Riyadh..." data-placeholder-ar="ابحث عن حي أو شارع أو مبنى في الرياض..." autocomplete="off" oninput="onLocSearchInput(this.value)">
+      <button type="button" id="loc-search-clear" onclick="clearLocSearch()" class="hidden w-7 h-7 rounded-full bg-zinc-100 text-zinc-600 flex items-center justify-center text-xs font-bold shrink-0">✕</button>
     </div>
     <div id="loc-search-results" class="loc-search-results"></div>
   </div>
 
-  <!-- Fixed Center Pin + Tooltip + Blue Dot -->
-  <div class="loc-center-marker" id="loc-center-marker">
-    <div class="loc-pin-tooltip" id="loc-pin-tooltip" data-en="Your order will be delivered here" data-ar="سيصل فريق الخدمة إلى هنا">Your order will be delivered here</div>
-    <svg width="40" height="46" viewBox="0 0 40 46" fill="none" style="filter:drop-shadow(0 5px 10px rgba(0,0,0,0.28))">
-      <path d="M20 0C9.507 0 1 8.507 1 19c0 12.667 19 27 19 27s19-14.333 19-27C39 8.507 30.493 0 20 0z" fill="#111118"/>
-      <circle cx="20" cy="18.5" r="7" fill="#FFFFFF"/>
+  <!-- Fixed Center Pin Overlay -->
+  <div id="loc-center-marker" class="loc-center-marker">
+    <div class="loc-pin-tooltip" data-en="Drag map to pin your exact spot" data-ar="حرّك الخريطة لتحديد موقعك بدقة">Drag map to pin your exact spot</div>
+    <svg width="38" height="46" viewBox="0 0 38 46" fill="none" style="filter: drop-shadow(0 6px 10px rgba(0,0,0,0.22));">
+      <path d="M19 0C8.507 0 0 8.507 0 19c0 13.5 19 27 19 27s19-13.5 19-27C38 8.507 29.493 0 19 0z" fill="#181822"/>
+      <circle cx="19" cy="18.5" r="7" fill="#FFFFFF"/>
     </svg>
     <div class="loc-pin-shadow"></div>
   </div>
 
-  <!-- Bottom Floating Controls & Address Card -->
+  <!-- Bottom Floating Controls -->
   <div class="loc-map-bottom">
-    <button type="button" class="loc-current-pill" id="loc-gps-btn" onclick="captureOrderGpsLocation()">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21 3L3 10.53v.98l6.84 2.65L12.48 21h.98L21 3z"/></svg>
-      <span id="loc-gps-btn-text" data-en="Current location" data-ar="موقعي الحالي">Current location</span>
+    <button type="button" onclick="locateUserOnOrderMap(true)" class="loc-current-pill">
+      <svg class="w-4 h-4 text-[#181822]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
+      <span data-en="Use My Current GPS" data-ar="تحديد موقعي الحالي (GPS)">Use My Current GPS</span>
     </button>
 
     <div class="loc-bottom-card">
-      <div class="flex items-start gap-3 mb-4">
-        <span class="mt-0.5 text-[#111118] shrink-0">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+      <div class="flex items-start gap-3 mb-3.5">
+        <span class="w-9 h-9 rounded-full bg-zinc-100 flex items-center justify-center shrink-0 mt-0.5">
+          <svg class="w-4 h-4 text-[#181822]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
         </span>
-        <div class="min-w-0 flex-1">
-          <p id="map-card-title" class="text-[16px] font-bold text-[#181822] leading-snug line-clamp-2">Al Naseem Al Sharqi</p>
-          <p id="map-card-sub" class="text-[13px] text-zinc-500 mt-0.5 truncate">Riyadh - Saudi Arabia - حي النسيم الشرقي</p>
-          <p id="map-card-accuracy" class="text-[10.5px] font-semibold text-emerald-700 mt-1 hidden"></p>
+        <div class="flex-1 min-w-0">
+          <p id="map-addr-title" class="text-[14.5px] font-extrabold text-[#181822] leading-snug truncate">An Naseem, Riyadh</p>
+          <p id="map-addr-sub" class="text-[11.5px] text-zinc-500 leading-snug mt-0.5 line-clamp-2">Move map pin to your building entrance</p>
+          <p id="map-addr-coords" class="text-[10px] font-mono text-zinc-400 mt-1">24.71360, 46.67530</p>
         </div>
       </div>
-      <button type="button" class="loc-dark-pill-btn" onclick="openAddressDetailsSheet()" data-en="Edit address details" data-ar="تعديل تفاصيل العنوان">Edit address details</button>
+      <button type="button" onclick="confirmMapPinAndOpenDetails()" class="loc-dark-pill-btn" data-en="Confirm Pin & Add Details" data-ar="تأكيد الموقع وإضافة التفاصيل">Confirm Pin &amp; Add Details</button>
     </div>
   </div>
 </div>
 
-<!-- SCREEN 2: ADDRESS DETAILS BOTTOM SHEET (Matching Screenshot 1) -->
+<!-- SCREEN 2: ADDRESS DETAILS BOTTOM SHEET -->
 <div id="loc-details-modal" aria-label="Address Details">
   <div class="loc-details-sheet">
-    <!-- Top Header -->
-    <div class="flex items-center justify-between mb-3.5 relative">
-      <button type="button" onclick="backToMapPicker()" aria-label="Back to map" class="w-9 h-9 rounded-full bg-white border border-zinc-200 flex items-center justify-center text-[#181822] shadow-sm hover:bg-zinc-50">
-        <svg class="w-4 h-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-      </button>
-      <h4 class="text-[16.5px] font-extrabold text-[#181822] tracking-tight" data-en="Address Details" data-ar="تفاصيل العنوان">Address Details</h4>
-      <span class="w-9"></span>
-    </div>
-
-    <!-- Mini Map Preview Summary Card -->
-    <div class="loc-mini-preview mb-4">
-      <span class="text-[#111118] shrink-0">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
-      </span>
-      <div class="min-w-0 flex-1">
-        <p id="details-preview-title" class="text-[14px] font-bold text-[#181822] leading-snug line-clamp-2">Al Naseem Al Sharqi</p>
-        <p id="details-preview-sub" class="text-[12px] text-zinc-600 truncate mt-0.5">Riyadh - Saudi Arabia</p>
+    <div class="w-10 h-1 bg-zinc-200 rounded-full mx-auto mb-3"></div>
+    <div class="flex items-center justify-between gap-2 pb-3 border-b border-zinc-100">
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="backToMapFromDetails()" aria-label="Back to map" class="w-8 h-8 rounded-full bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4 text-[#181822] rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <h3 class="font-heading font-extrabold text-[17px] text-[#181822]" data-en="Address Details" data-ar="تفاصيل العنوان">Address Details</h3>
       </div>
-      <button type="button" onclick="backToMapPicker()" class="px-3.5 py-1.5 rounded-full bg-white border border-zinc-200 text-[12px] font-bold text-[#181822] shadow-sm hover:bg-zinc-50 shrink-0" data-en="Edit" data-ar="تعديل">Edit</button>
+      <button type="button" onclick="closeLocationDetails()" aria-label="Close" class="w-8 h-8 rounded-full bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center shrink-0">
+        <svg class="w-4 h-4 text-[#181822]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
     </div>
 
-    <!-- Address Type Pills -->
-    <div class="flex items-center gap-2 mb-3.5" id="loc-type-group">
-      <button type="button" data-addr-type="Home" onclick="selectAddressType('Home')" class="loc-type-pill active">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-        <span data-en="Home" data-ar="المنزل">Home</span>
-      </button>
-      <button type="button" data-addr-type="Work" onclick="selectAddressType('Work')" class="loc-type-pill">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-2 .89-2 2v11c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg>
-        <span data-en="Work" data-ar="العمل">Work</span>
-      </button>
-      <button type="button" data-addr-type="Other" onclick="selectAddressType('Other')" class="loc-type-pill">
+    <!-- Mini Map Preview -->
+    <div class="loc-mini-preview mt-3.5">
+      <span class="loc-pin-badge">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+      </span>
+      <div class="flex-1 min-w-0">
+        <p id="details-addr-title" class="text-[13px] font-bold text-[#181822] truncate">An Naseem, Riyadh</p>
+        <p id="details-addr-sub" class="text-[11px] text-zinc-500 truncate">Pinned on map</p>
+      </div>
+      <button type="button" onclick="backToMapFromDetails()" class="loc-edit-chip" data-en="Change Pin" data-ar="تغيير">Change Pin</button>
+    </div>
+
+    <!-- Place Type Selector -->
+    <p class="text-[11px] font-bold text-zinc-500 mt-4 mb-2" data-en="Location Type" data-ar="نوع الموقع">Location Type</p>
+    <div class="grid grid-cols-3 gap-2">
+      <button type="button" class="loc-type-pill active" data-loctype="Home" onclick="selectLocType('Home', this)">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span data-en="Home" data-ar="منزل">Home</span>
+      </button>
+      <button type="button" class="loc-type-pill" data-loctype="Work" onclick="selectLocType('Work', this)">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        <span data-en="Work" data-ar="عمل">Work</span>
+      </button>
+      <button type="button" class="loc-type-pill" data-loctype="Other" onclick="selectLocType('Other', this)">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
         <span data-en="Other" data-ar="أخرى">Other</span>
       </button>
     </div>
 
-    <!-- Form Fields matching Screenshot 1 -->
-    <div class="space-y-2.5">
+    <!-- Form Fields -->
+    <div class="space-y-2.5 mt-4">
       <div class="loc-soft-field">
-        <label for="loc-apt" data-en="Apt & Floor No. / Villa No." data-ar="رقم الشقة والطابق / الفيلا">Apt & Floor No. / Villa No.</label>
-        <input id="loc-apt" type="text" placeholder="e.g. 8651" data-placeholder-en="e.g. 8651" data-placeholder-ar="مثال: 8651">
+        <label for="loc-district-select" data-en="Riyadh District" data-ar="الحي في الرياض">Riyadh District</label>
+        <select id="loc-district-select"></select>
       </div>
-
-      <div class="loc-soft-field">
-        <label for="loc-national" data-en="National address / Building name" data-ar="العنوان الوطني / اسم المبنى">National address / Building name</label>
-        <input id="loc-national" type="text" placeholder="e.g. RQND8635" data-placeholder-en="e.g. RQND8635" data-placeholder-ar="مثال: RQND8635" style="text-transform:uppercase">
-      </div>
-
-      <div class="loc-soft-field">
-        <label for="order-district-select" data-en="Riyadh District" data-ar="الحي في الرياض">Riyadh District</label>
-        <select id="order-district-select" onchange="onModalDistrictSelect()" class="cursor-pointer"></select>
-      </div>
-
-      <div class="loc-soft-field">
-        <label for="loc-directions" class="sr-only">Directions to reach (Optional)</label>
-        <input id="loc-directions" type="text" placeholder="Directions to reach (Optional)" data-placeholder-en="Directions to reach (Optional)" data-placeholder-ar="إرشادات الوصول للموقع (اختياري)" class="!py-1.5 !font-medium">
-      </div>
-
-      <div class="loc-soft-field">
-        <label for="loc-nickname" class="sr-only">Address nickname (Optional)</label>
-        <input id="loc-nickname" type="text" placeholder="Address nickname (Optional)" data-placeholder-en="Address nickname (Optional)" data-placeholder-ar="اسم مختصر للعنوان (اختياري)" class="!py-1.5 !font-medium">
-      </div>
-
-      <!-- Receiver Details Collapsible Row -->
-      <div class="border border-zinc-200 rounded-2xl overflow-hidden">
-        <button type="button" onclick="toggleReceiverFields()" class="w-full px-3.5 py-3 flex items-center justify-between bg-white text-start">
-          <span class="text-[13px] font-semibold text-[#181822]" data-en="Receiver details for this address" data-ar="بيانات المستلم لهذا العنوان">Receiver details for this address</span>
-          <svg class="w-4 h-4 text-[#181822]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-        </button>
-        <div id="loc-receiver-fields" class="hidden px-3.5 pb-3 pt-1 space-y-2 bg-white border-t border-zinc-100">
-          <div class="loc-soft-field">
-            <label for="loc-receiver-name" data-en="Receiver Name" data-ar="اسم المستلم">Receiver Name</label>
-            <input id="loc-receiver-name" type="text" placeholder="Full Name">
-          </div>
-          <div class="loc-soft-field">
-            <label for="loc-receiver-phone" data-en="Receiver Phone" data-ar="رقم المستلم">Receiver Phone</label>
-            <input id="loc-receiver-phone" type="tel" placeholder="+966 5X XXX XXXX" dir="ltr">
-          </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <div class="loc-soft-field">
+          <label for="loc-bldg-input" data-en="Building / Villa No." data-ar="رقم المبنى / الفيلا">Building / Villa No.</label>
+          <input id="loc-bldg-input" type="text" placeholder="e.g. Bldg 14" data-placeholder-en="e.g. Bldg 14" data-placeholder-ar="مثال: مبنى 14">
         </div>
+        <div class="loc-soft-field">
+          <label for="loc-apt-input" data-en="Floor / Apt No." data-ar="الدور / الشقة">Floor / Apt No.</label>
+          <input id="loc-apt-input" type="text" placeholder="e.g. Fl 2, Apt 5" data-placeholder-en="e.g. Fl 2, Apt 5" data-placeholder-ar="مثال: دور 2، شقة 5">
+        </div>
+      </div>
+      <div class="loc-soft-field">
+        <label for="loc-national-input" data-en="Saudi National Address (Short Code - Optional)" data-ar="العنوان الوطني المختصر (اختياري)">Saudi National Address (Short Code - Optional)</label>
+        <input id="loc-national-input" type="text" placeholder="e.g. RRRD2929" maxlength="12" style="text-transform:uppercase;">
+      </div>
+      <div class="loc-soft-field">
+        <label for="loc-note-input" data-en="Landmark / Arrival Note (Optional)" data-ar="أقرب معلم / ملاحظة للوصول (اختياري)">Landmark / Arrival Note (Optional)</label>
+        <input id="loc-note-input" type="text" placeholder="Near mosque, gate code..." data-placeholder-en="Near mosque, gate code..." data-placeholder-ar="بالقرب من مسجد، رمز البوابة...">
       </div>
     </div>
 
-    <button type="button" class="loc-dark-pill-btn mt-4" onclick="saveAddressDetails()" data-en="Save" data-ar="حفظ">Save</button>
+    <button type="button" onclick="saveLocationDetails()" class="loc-dark-pill-btn mt-4" data-en="Save Location & Continue" data-ar="حفظ الموقع والمتابعة">Save Location &amp; Continue</button>
   </div>
 </div>
 
 <!-- CONFIRMED TICKET MODAL -->
 <div id="confirmed-modal" class="modal-overlay">
-  <div class="bg-zincx-soft w-full max-w-sm p-5 sm:p-6 relative modal-content border border-zinc-200 shadow-2xl">
-    <button onclick="closeConfirmedModal()" aria-label="Close" class="absolute top-4 end-4 w-8 h-8 rounded-full bg-white border border-zinc-200 flex items-center justify-center">
-      <svg class="w-4 h-4 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-    </button>
-    <div class="text-center pt-1 pb-4">
-      <div class="w-12 h-12 rounded-2xl bg-ink text-white mx-auto flex items-center justify-center">
-        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+  <div class="bg-white w-full max-w-md p-6 relative modal-content border border-zinc-200 shadow-2xl">
+    <div class="flex flex-col items-center text-center pb-4 border-b border-zinc-200">
+      <div class="w-14 h-14 rounded-2xl bg-ink text-white flex items-center justify-center mb-3 shadow-lg">
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
       </div>
-      <h3 class="font-heading font-extrabold text-xl text-ink mt-3" data-en="Booking Confirmed" data-ar="تم تأكيد الحجز">Booking Confirmed</h3>
+      <h3 class="font-heading font-extrabold text-xl text-ink" data-en="Order Confirmed!" data-ar="تم تأكيد الطلب!">Order Confirmed!</h3>
+      <p class="text-xs text-zinc-500 mt-1" data-en="Your booking has been saved & dispatched to our Riyadh team." data-ar="تم حفظ طلبك وإرساله مباشرة لفريقنا في الرياض.">Your booking has been saved &amp; dispatched to our Riyadh team.</p>
     </div>
 
-    <div class="bg-white border border-zinc-200 rounded-2xl p-4">
-      <div class="flex items-center justify-between pb-3">
-        <div>
-          <p class="text-[10px] font-bold uppercase tracking-wider text-zinc-400" data-en="Order ID" data-ar="رقم الطلب">Order ID</p>
-          <p id="confirmed-order-id" class="font-mono font-bold text-base text-ink tabular-nums" dir="ltr">#ALTOHA-000000</p>
-        </div>
-        <button onclick="copyText(document.getElementById('confirmed-order-id').textContent,'Order ID copied','تم نسخ رقم الطلب')" class="px-3 py-1.5 rounded-full bg-zinc-100 text-ink text-[11px] font-bold" data-en="Copy" data-ar="نسخ">Copy</button>
+    <div class="mt-4 bg-zincx-soft border border-zinc-200 rounded-2xl p-4 space-y-2.5 text-xs">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-zinc-500 font-semibold" data-en="Order ID" data-ar="رقم الطلب">Order ID</span>
+        <span class="flex items-center gap-1.5 font-mono font-bold text-ink">
+          <span id="conf-id">ALTOHA-000000</span>
+          <button onclick="copyText(document.getElementById('conf-id').textContent,'Order ID copied','تم نسخ رقم الطلب')" class="text-zinc-400 hover:text-ink" aria-label="Copy ID">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          </button>
+        </span>
       </div>
-      <div class="ticket-cut py-3.5 space-y-2 text-xs">
-        <div class="flex justify-between gap-2"><span class="text-zinc-400" data-en="Service" data-ar="الخدمة">Service</span><span id="confirmed-service-name" class="font-bold text-ink text-end">-</span></div>
-        <div class="flex justify-between gap-2"><span class="text-zinc-400" data-en="Priority" data-ar="النوع">Priority</span><span id="confirmed-order-type" class="font-bold text-ink">Standard</span></div>
-        <div class="flex justify-between gap-2"><span class="text-zinc-400" data-en="Schedule" data-ar="الموعد">Schedule</span><span id="confirmed-order-schedule" class="font-mono font-bold text-ink text-end" dir="ltr">-</span></div>
-        <div class="flex justify-between gap-2"><span class="text-zinc-400" data-en="Location" data-ar="الموقع">Location</span><span id="confirmed-order-location" class="font-semibold text-ink text-end truncate max-w-[180px]">-</span></div>
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-zinc-500 font-semibold" data-en="Service" data-ar="الخدمة">Service</span>
+        <span id="conf-service" class="font-bold text-ink text-end">-</span>
+      </div>
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-zinc-500 font-semibold" data-en="Priority" data-ar="الأولوية">Priority</span>
+        <span id="conf-priority" class="font-bold text-ink">-</span>
+      </div>
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-zinc-500 font-semibold" data-en="Customer" data-ar="العميل">Customer</span>
+        <span id="conf-name" class="font-bold text-ink text-end">-</span>
+      </div>
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-zinc-500 font-semibold" data-en="Phone" data-ar="الجوال">Phone</span>
+        <span id="conf-phone" class="font-mono font-bold text-ink" dir="ltr">-</span>
+      </div>
+      <div class="ticket-cut pt-2.5 flex items-start justify-between gap-2">
+        <span class="text-zinc-500 font-semibold shrink-0" data-en="Schedule" data-ar="الموعد">Schedule</span>
+        <span id="conf-schedule" class="font-mono font-bold text-ink text-end">-</span>
+      </div>
+      <div class="flex items-start justify-between gap-2">
+        <span class="text-zinc-500 font-semibold shrink-0" data-en="Location" data-ar="الموقع">Location</span>
+        <span id="conf-address" class="font-semibold text-ink text-end leading-snug">-</span>
       </div>
     </div>
 
-    <a id="whatsapp-ticket-btn" href="https://wa.me/966502370167" target="_blank" class="btn-sheen mt-4 w-full bg-ink text-white font-bold text-xs sm:text-sm py-3 rounded-full flex items-center justify-center gap-2" data-en="Send via WhatsApp" data-ar="إرسال عبر واتساب">Send via WhatsApp</a>
-    <button onclick="closeConfirmedModal()" class="w-full mt-2 py-2.5 rounded-full bg-zinc-200 font-bold text-xs text-ink" data-en="Done" data-ar="تم">Done</button>
+    <div class="grid grid-cols-2 gap-2.5 mt-5">
+      <a id="conf-wa-btn" href="https://wa.me/966502370167" target="_blank" class="btn-sheen bg-ink text-white font-bold py-3 rounded-full text-xs flex items-center justify-center gap-1.5">
+        <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.07c-.24.68-1.42 1.31-1.95 1.39-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07s.76-2.18 1.03-2.48c.27-.3.59-.37.79-.37s.4 0 .57.01c.18.01.43-.07.67.51.24.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.38 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.49.22.57.34.07.13.07.72-.17 1.4z"/></svg>
+        <span data-en="Send WhatsApp" data-ar="إرسال واتساب">Send WhatsApp</span>
+      </a>
+      <button onclick="closeConfirmedModal()" class="py-3 rounded-full border border-zinc-300 text-ink font-bold text-xs hover:bg-zinc-100 transition" data-en="Done" data-ar="تم">Done</button>
+    </div>
   </div>
 </div>
 
-<!-- HISTORY MODAL -->
+<!-- ORDER HISTORY MODAL -->
 <div id="history-modal" class="modal-overlay">
-  <div class="bg-white w-full max-w-md p-5 sm:p-6 relative shadow-2xl modal-content border border-zinc-200">
-    <div class="flex items-center justify-between border-b border-zinc-200 pb-4 mb-4">
-      <h3 class="font-heading font-extrabold text-lg text-ink" data-en="Order History" data-ar="سجل الطلبات">Order History</h3>
-      <div class="flex items-center gap-2">
-        <button onclick="clearHistory()" id="clear-history-btn" class="hidden text-[11px] font-bold text-zinc-500 px-2.5 py-1 rounded-full border border-zinc-200" data-en="Clear" data-ar="مسح">Clear</button>
-        <button onclick="closeHistoryModal()" aria-label="Close" class="w-8 h-8 rounded-full bg-zinc-100 flex items-center justify-center">
-          <svg class="w-4 h-4 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+  <div class="bg-white w-full max-w-lg p-5 sm:p-6 relative modal-content border border-zinc-200 shadow-2xl">
+    <div class="flex items-center justify-between gap-2 pb-3 border-b border-zinc-200">
+      <div>
+        <h3 class="font-heading font-extrabold text-lg text-ink" data-en="Order History" data-ar="سجل الطلبات">Order History</h3>
+        <p class="text-[11px] text-zinc-500" data-en="Saved bookings on this device" data-ar="الطلبات المحفوظة على هذا الجهاز">Saved bookings on this device</p>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button onclick="clearHistory()" class="text-[11px] font-bold text-zinc-500 hover:text-red-600 px-2.5 py-1.5 rounded-full hover:bg-zinc-100 transition" data-en="Clear" data-ar="مسح">Clear</button>
+        <button onclick="closeHistoryModal()" aria-label="Close" class="w-8 h-8 rounded-full bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
     </div>
-    <input id="history-search" type="text" oninput="renderHistoryList()" placeholder="Search Order ID or address..." class="bw-field w-full px-3.5 py-2.5 rounded-xl text-xs font-medium mb-3">
-    <div id="history-list" class="space-y-3 max-h-[54vh] overflow-y-auto no-scrollbar pb-2"></div>
+    <div id="history-list" class="mt-4 space-y-2.5 max-h-[60vh] overflow-y-auto no-scrollbar"></div>
   </div>
 </div>
-<!-- NORA AI CHAT WIDGET (Compact Monochrome Design) -->
+
+<!-- AL TOHA SUPPORT CHAT WIDGET (PREMIUM UI + ICONS) -->
 <style>
   #nora-fab {
     position: fixed;
     right: 16px;
     bottom: 84px;
     z-index: 950;
-    height: 50px;
-    padding: 0 16px 0 10px;
+    width: 52px;
+    height: 52px;
+    padding: 0;
     border-radius: 9999px;
-    background: #09090B;
+    background: linear-gradient(145deg, #18181B, #09090B);
     color: #FFFFFF;
-    border: 1.5px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 12px 30px rgba(9, 9, 11, 0.28);
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 12px 30px rgba(9, 9, 11, 0.32);
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    font-size: 13px;
-    font-weight: 700;
+    justify-content: center;
     cursor: pointer;
     transition: transform 0.2s var(--ease-spring), box-shadow 0.2s ease;
   }
-  html[dir="rtl"] #nora-fab {
-    right: auto;
-    left: 16px;
-    padding: 0 10px 0 16px;
-  }
+  html[dir="rtl"] #nora-fab { right: auto; left: 16px; }
   @media (min-width: 1024px) {
     #nora-fab { bottom: 24px; right: 24px; }
     html[dir="rtl"] #nora-fab { left: 24px; right: auto; }
   }
-  #nora-fab:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(9, 9, 11, 0.36); }
-  #nora-fab:active { transform: scale(0.96); }
+  #nora-fab:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(9, 9, 11, 0.4); }
+  #nora-fab:active { transform: scale(0.95); }
 
   #nora-window {
     position: fixed;
-    right: 14px;
-    bottom: 142px;
+    right: 12px;
+    bottom: 144px;
     z-index: 1040;
-    width: min(370px, calc(100vw - 28px));
-    height: min(530px, calc(100dvh - 170px));
-    background: #FFFFFF;
+    width: min(372px, calc(100vw - 24px));
+    height: min(550px, calc(100dvh - 168px));
+    background: #F8F8FA;
     border: 1px solid #E4E4E7;
-    border-radius: 24px;
-    box-shadow: 0 24px 60px rgba(9, 9, 11, 0.26);
+    border-radius: 26px;
+    box-shadow: 0 28px 70px rgba(9, 9, 11, 0.28);
     display: none;
     flex-direction: column;
     overflow: hidden;
   }
-  html[dir="rtl"] #nora-window { right: auto; left: 14px; }
+  html[dir="rtl"] #nora-window { right: auto; left: 12px; }
   @media (min-width: 1024px) {
-    #nora-window { right: 24px; bottom: 84px; height: 550px; }
+    #nora-window { right: 24px; bottom: 86px; height: 570px; }
     html[dir="rtl"] #nora-window { left: 24px; right: auto; }
   }
   #nora-window.open {
@@ -2114,27 +2120,75 @@ tailwind.config = {
     from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.97); }
     to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
   }
+
+  .sara-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 7px;
+    width: 100%;
+  }
+  .sara-row-user { justify-content: flex-end; }
+  .sara-bot-avatar {
+    width: 26px;
+    height: 26px;
+    border-radius: 9999px;
+    background: #09090B;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 3px 10px rgba(9, 9, 11, 0.16);
+  }
   .nora-msg {
-    max-width: 85%;
+    max-width: 82%;
     padding: 9px 12px;
-    border-radius: 16px;
+    border-radius: 17px;
     font-size: 12.5px;
     line-height: 1.5;
     word-break: break-word;
     white-space: pre-wrap;
   }
   .nora-msg-bot {
-    align-self: flex-start;
-    background: #F4F4F5;
+    background: #FFFFFF;
     color: #09090B;
+    border: 1px solid #E4E4E7;
     border-bottom-left-radius: 5px;
+    box-shadow: 0 2px 8px rgba(9, 9, 11, 0.04);
   }
   .nora-msg-user {
-    align-self: flex-end;
     background: #09090B;
     color: #FFFFFF;
     border-bottom-right-radius: 5px;
+    box-shadow: 0 4px 12px rgba(9, 9, 11, 0.16);
   }
+  .sara-msg-time {
+    display: block;
+    font-size: 9.5px;
+    opacity: 0.52;
+    margin-top: 3px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .sara-typing-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 0;
+  }
+  .sara-typing-dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: #71717A;
+    animation: saraBounce 1.2s infinite ease-in-out both;
+  }
+  .sara-typing-dots span:nth-child(2) { animation-delay: 0.16s; }
+  .sara-typing-dots span:nth-child(3) { animation-delay: 0.32s; }
+  @keyframes saraBounce {
+    0%, 80%, 100% { transform: scale(0.6); opacity: 0.45; }
+    40% { transform: scale(1); opacity: 1; }
+  }
+
   .nora-lang-chip {
     background: #FFFFFF;
     border: 1px solid #E4E4E7;
@@ -2152,25 +2206,63 @@ tailwind.config = {
     color: #FFFFFF;
     border-color: #09090B;
   }
+  .sara-quick-bar {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 7px 10px;
+    background: #FFFFFF;
+    border-top: 1px solid #E4E4E7;
+    scrollbar-width: none;
+  }
+  .sara-quick-bar::-webkit-scrollbar { display: none; }
+  .sara-chip {
+    flex-shrink: 0;
+    padding: 5px 10px;
+    border-radius: 9999px;
+    border: 1px solid #E4E4E7;
+    background: #FAFAFA;
+    color: #09090B;
+    font-size: 11px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .sara-chip:hover {
+    background: #09090B;
+    color: #FFFFFF;
+    border-color: #09090B;
+  }
+  .sara-chip-book {
+    background: #09090B;
+    color: #FFFFFF;
+    border-color: #09090B;
+  }
 </style>
 
-<button id="nora-fab" type="button" onclick="toggleNoraChat()" aria-label="Chat with NORA AI">
-  <span class="relative flex w-8 h-8 rounded-full bg-white text-ink items-center justify-center shrink-0">
-    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-    <span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-ink"></span>
+<button id="nora-fab" type="button" onclick="toggleNoraChat()" aria-label="AL TOHA SUPPORT">
+  <span class="relative flex items-center justify-center w-full h-full">
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+    <span class="absolute top-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-ink"></span>
   </span>
-  <span>NORA AI</span>
 </button>
 
-<div id="nora-window" aria-label="NORA AI Assistant">
-  <div class="bg-ink text-white px-4 py-3 flex items-center justify-between gap-2 shrink-0">
+<div id="nora-window" aria-label="AL TOHA SUPPORT">
+  <!-- Header with Support Icon -->
+  <div class="bg-ink text-white px-4 py-3 flex items-center justify-between gap-2 shrink-0 border-b border-white/10">
     <div class="flex items-center gap-2.5 min-w-0">
-      <div class="w-9 h-9 rounded-full bg-white/15 border border-white/20 flex items-center justify-center font-heading font-extrabold text-sm shrink-0">N</div>
+      <div class="relative w-9 h-9 rounded-2xl bg-white/12 border border-white/20 flex items-center justify-center shrink-0">
+        <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+        <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-ink"></span>
+      </div>
       <div class="min-w-0">
-        <p class="font-heading font-bold text-sm leading-tight truncate">NORA • AL-TOHA Assistant</p>
+        <p class="font-heading font-extrabold text-[13.5px] leading-tight truncate tracking-tight">AL TOHA SUPPORT</p>
         <p class="text-[10.5px] text-zinc-400 flex items-center gap-1.5 mt-0.5">
           <span class="status-dot"></span>
-          <span id="nora-status-text">Online • Choose language</span>
+          <span id="nora-status-text">SARA • Choose language</span>
         </p>
       </div>
     </div>
@@ -2185,11 +2277,39 @@ tailwind.config = {
   </div>
 
   <!-- Messages Area -->
-  <div id="nora-messages" class="flex-1 overflow-y-auto p-3.5 space-y-2.5 flex flex-col bg-white no-scrollbar"></div>
+  <div id="nora-messages" class="flex-1 overflow-y-auto p-3.5 space-y-3 flex flex-col no-scrollbar"></div>
 
-  <!-- Language Selection Screen (shown first until language picked) -->
-  <div id="nora-lang-picker" class="px-3.5 pb-3.5 pt-2 bg-zincx-surface border-t border-zinc-200 shrink-0">
-    <p class="text-[11px] font-bold text-zinc-600 mb-2 text-center">Please select your preferred language, Sir</p>
+  <!-- Quick Service Shortcuts with Icons -->
+  <div id="sara-quick-bar" class="sara-quick-bar hidden shrink-0">
+    <button type="button" class="sara-chip" onclick="sendSaraShortcut('AC Service')">
+      <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v20M2 12h20m-4.9-7.1L12 10 6.9 4.9M6.9 19.1 12 14l5.1 5.1"/></svg>
+      AC
+    </button>
+    <button type="button" class="sara-chip" onclick="sendSaraShortcut('Plumber')">
+      <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+      Plumber
+    </button>
+    <button type="button" class="sara-chip" onclick="sendSaraShortcut('Electrician')">
+      <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      Electrician
+    </button>
+    <button type="button" class="sara-chip" onclick="sendSaraShortcut('Deep Cleaning')">
+      <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+      Cleaner
+    </button>
+    <button type="button" class="sara-chip" onclick="sendSaraShortcut('Pest Control')">
+      <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Pest Control
+    </button>
+    <button type="button" class="sara-chip sara-chip-book" onclick="openSaraInlineBooking()">
+      <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      Book &amp; Order
+    </button>
+  </div>
+
+  <!-- Language Selection Screen -->
+  <div id="nora-lang-picker" class="px-3.5 pb-3.5 pt-2.5 bg-white border-t border-zinc-200 shrink-0">
+    <p class="text-[11px] font-bold text-zinc-600 mb-2 text-center">Please select your preferred language</p>
     <div class="grid grid-cols-3 gap-1.5">
       <button type="button" onclick="setNoraLanguage('ar','العربية')" class="nora-lang-chip">العربية</button>
       <button type="button" onclick="setNoraLanguage('bn','বাংলা')" class="nora-lang-chip">বাংলা</button>
@@ -2201,735 +2321,641 @@ tailwind.config = {
   </div>
 
   <!-- Attachment Preview -->
-  <div id="nora-attach-preview" class="hidden px-3 py-2 bg-zincx-surface border-t border-zinc-200 flex items-center gap-2 shrink-0">
+  <div id="nora-attach-preview" class="hidden px-3 py-2 bg-white border-t border-zinc-200 flex items-center gap-2 shrink-0">
     <img id="nora-preview-img" src="" alt="Preview" class="w-10 h-10 rounded-lg object-cover border border-zinc-200 hidden">
     <span id="nora-preview-label" class="text-[11px] font-semibold text-zinc-700 truncate flex-1"></span>
     <button type="button" onclick="clearNoraAttachment()" class="text-[11px] font-bold text-zinc-500 hover:text-ink px-2 py-1">✕</button>
   </div>
 
   <!-- Chat Input Bar -->
-  <form id="nora-form" onsubmit="sendNoraMessage(event)" class="hidden p-2.5 bg-zincx-surface border-t border-zinc-200 flex items-center gap-1.5 shrink-0">
+  <form id="nora-form" onsubmit="sendNoraMessage(event)" class="hidden p-2.5 bg-white border-t border-zinc-200 flex items-center gap-1.5 shrink-0">
     <input id="nora-file-input" type="file" accept="image/*" class="hidden" onchange="onNoraImageSelect(event)">
-    <button type="button" onclick="document.getElementById('nora-file-input').click()" title="Attach photo" class="w-9 h-9 rounded-xl bg-white border border-zinc-200 text-zinc-700 hover:border-ink flex items-center justify-center shrink-0">
+    <button type="button" onclick="document.getElementById('nora-file-input').click()" title="Attach photo" class="w-9 h-9 rounded-xl bg-zincx-soft border border-zinc-200 text-zinc-700 hover:border-ink flex items-center justify-center shrink-0">
       <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
     </button>
-    <button type="button" onclick="attachNoraGps()" title="Share GPS location" class="w-9 h-9 rounded-xl bg-white border border-zinc-200 text-zinc-700 hover:border-ink flex items-center justify-center shrink-0">
+    <button type="button" onclick="attachNoraGps()" title="Share GPS location" class="w-9 h-9 rounded-xl bg-zincx-soft border border-zinc-200 text-zinc-700 hover:border-ink flex items-center justify-center shrink-0">
       <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
     </button>
-    <input id="nora-input" type="text" placeholder="Type message..." autocomplete="off" class="flex-1 min-w-0 bg-white border border-zinc-200 focus:border-ink outline-none rounded-xl px-3 py-2 text-[12.5px] font-medium text-ink">
+    <input id="nora-input" type="text" placeholder="Type message..." autocomplete="off" class="flex-1 min-w-0 bg-zincx-soft border border-zinc-200 focus:bg-white focus:border-ink outline-none rounded-xl px-3 py-2 text-[12.5px] font-medium text-ink">
     <button type="submit" id="nora-send-btn" aria-label="Send" class="w-9 h-9 rounded-xl bg-ink text-white flex items-center justify-center shrink-0 hover:opacity-90 transition">
       <svg class="w-4 h-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
     </button>
   </form>
 </div>
 
-<!-- LEAFLET JS (Free OpenStreetMap — Zero API Key Needed) -->
+<!-- LEAFLET JS -->
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
 <script>
 /* =========================================================
-   CONFIG & CONSTANTS
+   CONFIG & GLOBAL STATE
    ========================================================= */
-const ALTOHA_API_BASE = 'https://purplearm.onrender.com'; // Adjust if backend path differs
-const ALTOHA_WHATSAPP = '966502370167';
-const STORAGE_ORDERS_KEY = 'altoha_orders_v2';
-const STORAGE_LOC_KEY = 'altoha_saved_loc_v1';
-const PIN_VERTICAL_OFFSET_PX = 70; // Matches .loc-center-marker top: calc(50% - 70px)
+const ALTOHA_API_BASE = 'https://purplearm.onrender.com';
+const ORDERS_STORAGE_KEY = 'altoha_orders_v2';
+const LANG_STORAGE_KEY = 'altoha_lang';
 
-let currentLang = 'en';
-let currentServiceEn = 'General Service';
-let currentServiceAr = 'خدمة عامة';
-let quickServiceEn = 'Air Conditioner';
-let quickServiceAr = 'المكيفات والتبريد';
-let quickPriority = 'Standard';
-let selectedDistrictIndex = 0;
+let currentLang = localStorage.getItem(LANG_STORAGE_KEY) || 'en';
+let selectedQuickService = { en: 'Air Conditioner', ar: 'المكيفات والتبريد' };
+let selectedQuickPriority = 'Standard';
+let currentOrderService = { en: 'General Service', ar: 'خدمة عامة' };
+let selectedDistrictObj = null;
 
-/* =========================================================
-   RIYADH DISTRICTS (ALL MAJOR & SMALL AREAS + COORDS)
-   ========================================================= */
 const RIYADH_DISTRICTS = [
-  { en: 'An Naseem (East & West)', ar: 'النسيم (الشرقي والغربي)', eta: '20–35m', badgeEn: 'HQ Hub', badgeAr: 'المقر الرئيسي', lat: 24.7259, lng: 46.8178 },
-  { en: 'Al Mashael', ar: 'المشاعل', eta: '25–40m', badgeEn: 'Fast East', badgeAr: 'شرق الرياض', lat: 24.6425, lng: 46.8548 },
-  { en: 'Al Sulay', ar: 'السلي', eta: '25–40m', badgeEn: 'Fast East', badgeAr: 'شرق الرياض', lat: 24.6612, lng: 46.8271 },
-  { en: 'Al Saadah', ar: 'السعادة', eta: '20–35m', badgeEn: 'Nearby Hub', badgeAr: 'قريب جداً', lat: 24.6933, lng: 46.8142 },
-  { en: 'Al Fayha', ar: 'الفيحاء', eta: '25–40m', badgeEn: 'East Zone', badgeAr: 'منطقة الشرق', lat: 24.6852, lng: 46.7886 },
-  { en: 'Al Jazirah', ar: 'الجزيرة', eta: '25–40m', badgeEn: 'East Zone', badgeAr: 'منطقة الشرق', lat: 24.6625, lng: 46.7931 },
-  { en: 'Al Salam', ar: 'السلام', eta: '20–35m', badgeEn: 'Nearby Hub', badgeAr: 'قريب جداً', lat: 24.7145, lng: 46.8012 },
-  { en: 'Al Manar', ar: 'المنار', eta: '20–35m', badgeEn: 'Nearby Hub', badgeAr: 'قريب جداً', lat: 24.7279, lng: 46.7924 },
-  { en: 'Al Rawdah', ar: 'الروضة', eta: '25–40m', badgeEn: 'East Zone', badgeAr: 'منطقة الشرق', lat: 24.7327, lng: 46.7689 },
-  { en: 'Al Khaleej', ar: 'الخليج', eta: '25–40m', badgeEn: 'East Zone', badgeAr: 'منطقة الشرق', lat: 24.7695, lng: 46.7944 },
-  { en: 'Al Nahda', ar: 'النهضة', eta: '25–40m', badgeEn: 'East Zone', badgeAr: 'منطقة الشرق', lat: 24.7568, lng: 46.8068 },
-  { en: 'Al Nadwah', ar: 'الندوة', eta: '30–45m', badgeEn: 'East Zone', badgeAr: 'منطقة الشرق', lat: 24.7775, lng: 46.8542 },
-  { en: 'Al Janadriyah', ar: 'الجنادرية', eta: '35–55m', badgeEn: 'East Zone', badgeAr: 'منطقة الشرق', lat: 24.8190, lng: 46.8350 },
-  { en: 'Al Yarmuk', ar: 'اليرموك', eta: '30–45m', badgeEn: 'North-East', badgeAr: 'شمال شرق', lat: 24.8030, lng: 46.7640 },
-  { en: 'Al Ishbiliyah', ar: 'إشبيلية', eta: '25–40m', badgeEn: 'North-East', badgeAr: 'شمال شرق', lat: 24.7845, lng: 46.7745 },
-  { en: 'Al Hamra', ar: 'الحمراء', eta: '30–45m', badgeEn: 'North-East', badgeAr: 'شمال شرق', lat: 24.7776, lng: 46.7485 },
-  { en: 'Al Quds', ar: 'القدس', eta: '30–45m', badgeEn: 'North-East', badgeAr: 'شمال شرق', lat: 24.7541, lng: 46.7478 },
-  { en: 'Al Maizilah', ar: 'المعيزلة', eta: '30–45m', badgeEn: 'East Zone', badgeAr: 'منطقة الشرق', lat: 24.7905, lng: 46.8195 },
-  { en: 'Al Rimal', ar: 'الرمال', eta: '35–50m', badgeEn: 'North-East', badgeAr: 'شمال شرق', lat: 24.8535, lng: 46.7865 },
-  { en: 'Al Munsiyah', ar: 'المونسية', eta: '35–50m', badgeEn: 'North-East', badgeAr: 'شمال شرق', lat: 24.8286, lng: 46.7590 },
-  { en: 'Al Qadisiyah', ar: 'القادسية', eta: '35–50m', badgeEn: 'North-East', badgeAr: 'شمال شرق', lat: 24.8198, lng: 46.8012 },
-  { en: 'Al Ghernatah', ar: 'غرناطة', eta: '30–45m', badgeEn: 'North-East', badgeAr: 'شمال شرق', lat: 24.7852, lng: 46.7310 },
-  { en: 'Al Rabwah', ar: 'الربوة', eta: '25–40m', badgeEn: 'Central-East', badgeAr: 'وسط شرق', lat: 24.6968, lng: 46.7495 },
-  { en: 'Al Malaz', ar: 'الملز', eta: '30–45m', badgeEn: 'Central Zone', badgeAr: 'وسط الرياض', lat: 24.6656, lng: 46.7351 },
-  { en: 'Al Olaya', ar: 'العليا', eta: '35–50m', badgeEn: 'Central Zone', badgeAr: 'وسط الرياض', lat: 24.7000, lng: 46.6850 },
-  { en: 'Al Sulimaniyah', ar: 'السليمانية', eta: '30–45m', badgeEn: 'Central Zone', badgeAr: 'وسط الرياض', lat: 24.6975, lng: 46.7042 },
-  { en: 'Al Murabba', ar: 'المربع', eta: '35–50m', badgeEn: 'Central Zone', badgeAr: 'وسط الرياض', lat: 24.6552, lng: 46.7102 },
-  { en: 'Al Batha', ar: 'البطحاء', eta: '35–50m', badgeEn: 'Central Zone', badgeAr: 'وسط الرياض', lat: 24.6365, lng: 46.7138 },
-  { en: 'Al Faisaliyah', ar: 'الفيصلية', eta: '30–45m', badgeEn: 'Central-South', badgeAr: 'وسط جنوب', lat: 24.6378, lng: 46.7595 },
-  { en: 'Al Khalidiya', ar: 'الخالدية', eta: '30–45m', badgeEn: 'Central-South', badgeAr: 'وسط جنوب', lat: 24.6352, lng: 46.7405 },
-  { en: 'Al Faruq', ar: 'الفاروق', eta: '30–45m', badgeEn: 'Central-South', badgeAr: 'وسط جنوب', lat: 24.6512, lng: 46.7540 },
-  { en: 'Al Sina\'iyah (Industrial)', ar: 'الصناعية', eta: '30–45m', badgeEn: 'Industrial', badgeAr: 'الصناعية', lat: 24.6380, lng: 46.7740 },
-  { en: 'Al Nuzhah', ar: 'النزهة', eta: '30–45m', badgeEn: 'North Zone', badgeAr: 'شمال الرياض', lat: 24.7562, lng: 46.7045 },
-  { en: 'Al Mugharzat', ar: 'المغرزات', eta: '30–45m', badgeEn: 'North Zone', badgeAr: 'شمال الرياض', lat: 24.7605, lng: 46.7185 },
-  { en: 'Al Izdihar', ar: 'الازدهار', eta: '30–45m', badgeEn: 'North Zone', badgeAr: 'شمال الرياض', lat: 24.7770, lng: 46.7130 },
-  { en: 'Al Taawun', ar: 'التعاون', eta: '35–50m', badgeEn: 'North Zone', badgeAr: 'شمال الرياض', lat: 24.7745, lng: 46.6960 },
-  { en: 'Al Wadi', ar: 'الوادي', eta: '35–50m', badgeEn: 'North Zone', badgeAr: 'شمال الرياض', lat: 24.7890, lng: 46.6905 },
-  { en: 'Al Falah', ar: 'الفلاح', eta: '35–50m', badgeEn: 'North Zone', badgeAr: 'شمال الرياض', lat: 24.7960, lng: 46.7080 },
-  { en: 'Al Muruj', ar: 'المروج', eta: '35–50m', badgeEn: 'North Zone', badgeAr: 'شمال الرياض', lat: 24.7555, lng: 46.6635 },
-  { en: 'King Fahd District', ar: 'حي الملك فهد', eta: '35–50m', badgeEn: 'North Zone', badgeAr: 'شمال الرياض', lat: 24.7425, lng: 46.6780 },
-  { en: 'Al Wurud', ar: 'الورود', eta: '35–50m', badgeEn: 'Central-North', badgeAr: 'شمال وسط', lat: 24.7250, lng: 46.6760 },
-  { en: 'Al Rahmaniyah', ar: 'الرحمانية', eta: '35–50m', badgeEn: 'Central-North', badgeAr: 'شمال وسط', lat: 24.7145, lng: 46.6605 },
-  { en: 'Al Mohammadiyah', ar: 'المحمدية', eta: '40–55m', badgeEn: 'North-West', badgeAr: 'شمال غرب', lat: 24.7365, lng: 46.6470 },
-  { en: 'Al Nakheel', ar: 'النخيل', eta: '40–55m', badgeEn: 'North-West', badgeAr: 'شمال غرب', lat: 24.7460, lng: 46.6250 },
-  { en: 'Al Raid', ar: 'الرائد', eta: '40–55m', badgeEn: 'West Zone', badgeAr: 'غرب الرياض', lat: 24.7175, lng: 46.6310 },
-  { en: 'Al Sahafah', ar: 'الصحافة', eta: '40–55m', badgeEn: 'North Zone', badgeAr: 'شمال الرياض', lat: 24.7915, lng: 46.6410 },
-  { en: 'Al Yasmin', ar: 'الياسمين', eta: '40–55m', badgeEn: 'North Zone', badgeAr: 'شمال الرياض', lat: 24.8255, lng: 46.6530 },
-  { en: 'Al Narjis', ar: 'النرجس', eta: '40–60m', badgeEn: 'North Zone', badgeAr: 'شمال الرياض', lat: 24.8475, lng: 46.6765 },
-  { en: 'Al Arid', ar: 'العارض', eta: '45–60m', badgeEn: 'Far North', badgeAr: 'أقصى الشمال', lat: 24.8690, lng: 46.6230 },
-  { en: 'Al Malqa', ar: 'الملقا', eta: '45–60m', badgeEn: 'North-West', badgeAr: 'شمال غرب', lat: 24.8035, lng: 46.6075 },
-  { en: 'Hittin', ar: 'حطين', eta: '45–60m', badgeEn: 'North-West', badgeAr: 'شمال غرب', lat: 24.7670, lng: 46.6035 },
-  { en: 'Al Qirawan', ar: 'القيروان', eta: '45–60m', badgeEn: 'Far North', badgeAr: 'أقصى الشمال', lat: 24.8350, lng: 46.5870 },
-  { en: 'Al Aqiq', ar: 'العقيق', eta: '40–55m', badgeEn: 'North-West', badgeAr: 'شمال غرب', lat: 24.7690, lng: 46.6295 },
-  { en: 'Al Khuzama', ar: 'الخزامى', eta: '45–60m', badgeEn: 'West Zone', badgeAr: 'غرب الرياض', lat: 24.7160, lng: 46.5975 },
-  { en: 'Diplomatic Quarter', ar: 'الحي الدبلوماسي', eta: '45–60m', badgeEn: 'West Zone', badgeAr: 'غرب الرياض', lat: 24.6820, lng: 46.6240 },
-  { en: 'Irqah', ar: 'عرقة', eta: '45–60m', badgeEn: 'West Zone', badgeAr: 'غرب الرياض', lat: 24.6955, lng: 46.5785 },
-  { en: 'Umm Al Hamam', ar: 'أم الحمام', eta: '35–50m', badgeEn: 'West Zone', badgeAr: 'غرب الرياض', lat: 24.6950, lng: 46.6525 },
-  { en: 'Al Maathar', ar: 'المعذر', eta: '35–50m', badgeEn: 'Central-West', badgeAr: 'وسط غرب', lat: 24.6815, lng: 46.6635 },
-  { en: 'Dhahrat Laban', ar: 'ظهرة لبن', eta: '45–65m', badgeEn: 'West Zone', badgeAr: 'غرب الرياض', lat: 24.6235, lng: 46.5655 },
-  { en: 'Tuwaiq', ar: 'طويق', eta: '45–65m', badgeEn: 'West Zone', badgeAr: 'غرب الرياض', lat: 24.5815, lng: 46.5785 },
-  { en: 'Al Suwaidi', ar: 'السويدي', eta: '40–55m', badgeEn: 'South-West', badgeAr: 'جنوب غرب', lat: 24.5880, lng: 46.6580 },
-  { en: 'Al Badi\'ah', ar: 'البديعة', eta: '40–55m', badgeEn: 'South-West', badgeAr: 'جنوب غرب', lat: 24.6145, lng: 46.6430 },
-  { en: 'Al Uraija', ar: 'العريجاء', eta: '40–60m', badgeEn: 'West Zone', badgeAr: 'غرب الرياض', lat: 24.6215, lng: 46.6155 },
-  { en: 'Al Shifa', ar: 'الشفا', eta: '40–60m', badgeEn: 'South Zone', badgeAr: 'جنوب الرياض', lat: 24.5580, lng: 46.6880 },
-  { en: 'Al Aziziyah', ar: 'العزيزية', eta: '35–50m', badgeEn: 'South Zone', badgeAr: 'جنوب الرياض', lat: 24.5960, lng: 46.7625 },
-  { en: 'Al Mansourah', ar: 'المنصورة', eta: '35–50m', badgeEn: 'South Zone', badgeAr: 'جنوب الرياض', lat: 24.6095, lng: 46.7435 },
-  { en: 'Al Dar Al Baida', ar: 'الدار البيضاء', eta: '35–55m', badgeEn: 'South Zone', badgeAr: 'جنوب الرياض', lat: 24.5680, lng: 46.7845 },
-  { en: 'Al Manakh', ar: 'المناخ', eta: '35–50m', badgeEn: 'South-East', badgeAr: 'جنوب شرق', lat: 24.6060, lng: 46.7985 },
-  { en: 'Al Zahrah', ar: 'الزهرة', eta: '40–55m', badgeEn: 'South-West', badgeAr: 'جنوب غرب', lat: 24.5920, lng: 46.6410 },
-  { en: 'Al Hazm', ar: 'الحزم', eta: '45–60m', badgeEn: 'South-West', badgeAr: 'جنوب غرب', lat: 24.5570, lng: 46.6525 },
-  { en: 'Al Marwah', ar: 'المروة', eta: '40–55m', badgeEn: 'South Zone', badgeAr: 'جنوب الرياض', lat: 24.5665, lng: 46.7095 },
-  { en: 'Other Riyadh Area', ar: 'منطقة أخرى بالرياض', eta: '35–60m', badgeEn: 'All Riyadh', badgeAr: 'كافة الرياض', lat: 24.7136, lng: 46.6753 }
+  { nameEn: 'An Naseem', nameAr: 'النسيم', zone: 'East', eta: '20–35m', badgeEn: 'HQ Hub', badgeAr: 'المقر الرئيسي', lat: 24.7254, lng: 46.8226 },
+  { nameEn: 'Al Nadheem', nameAr: 'النظيم', zone: 'East', eta: '25–40m', badgeEn: 'Active', badgeAr: 'نشط', lat: 24.8056, lng: 46.8902 },
+  { nameEn: 'Ar Rawdah', nameAr: 'الروضة', zone: 'East', eta: '25–40m', badgeEn: 'Active', badgeAr: 'نشط', lat: 24.7379, lng: 46.7689 },
+  { nameEn: 'Al Khaleej', nameAr: 'الخليج', zone: 'East', eta: '25–40m', badgeEn: 'Active', badgeAr: 'نشط', lat: 24.7775, lng: 46.7945 },
+  { nameEn: 'Al Yarmuk', nameAr: 'اليرموك', zone: 'East', eta: '30–45m', badgeEn: 'Active', badgeAr: 'نشط', lat: 24.8021, lng: 46.7615 },
+  { nameEn: 'Al Hamra', nameAr: 'الحمراء', zone: 'East', eta: '30–45m', badgeEn: 'Active', badgeAr: 'نشط', lat: 24.7732, lng: 46.7521 },
+  { nameEn: 'Al Munisiyah', nameAr: 'المونسية', zone: 'East', eta: '35–50m', badgeEn: 'Active', badgeAr: 'نشط', lat: 24.8258, lng: 46.7574 },
+  { nameEn: 'Ishbiliyah', nameAr: 'إشبيلية', zone: 'East', eta: '30–45m', badgeEn: 'Active', badgeAr: 'نشط', lat: 24.7918, lng: 46.7844 },
+  { nameEn: 'Qurtubah', nameAr: 'قرطبة', zone: 'East', eta: '35–50m', badgeEn: 'Active', badgeAr: 'نشط', lat: 24.8124, lng: 46.7347 },
+  { nameEn: 'Al Rimal', nameAr: 'الرمال', zone: 'East', eta: '35–55m', badgeEn: 'Active', badgeAr: 'نشط', lat: 24.8473, lng: 46.8191 },
+  { nameEn: 'Al Fayha', nameAr: 'الفيحاء', zone: 'East', eta: '25–40m', badgeEn: 'Active', badgeAr: 'نشط', lat: 24.6778, lng: 46.8012 },
+  { nameEn: 'As Saadah', nameAr: 'السعادة', zone: 'East', eta: '25–40m', badgeEn: 'Active', badgeAr: 'نشط', lat: 24.6881, lng: 46.8271 },
+  { nameEn: 'Al Sulay', nameAr: 'السلي', zone: 'East', eta: '30–45m', badgeEn: 'Active', badgeAr: 'نشط', lat: 24.6512, lng: 46.8422 },
+  { nameEn: 'As Salam', nameAr: 'السلام', zone: 'East', eta: '25–40m', badgeEn: 'Active', badgeAr: 'نشط', lat: 24.7165, lng: 46.7985 },
+  { nameEn: 'Al Manar', nameAr: 'المنار', zone: 'East', eta: '25–40m', badgeEn: 'Active', badgeAr: 'نشط', lat: 24.7252, lng: 46.7851 },
+  { nameEn: 'Al Olaya', nameAr: 'العليا', zone: 'Central', eta: '35–50m', badgeEn: 'Priority', badgeAr: 'أولوية', lat: 24.7008, lng: 46.6849 },
+  { nameEn: 'Al Malaz', nameAr: 'الملز', zone: 'Central', eta: '30–45m', badgeEn: 'Active', badgeAr: 'نشط', lat: 24.6694, lng: 46.7279 },
+  { nameEn: 'Al Murabba', nameAr: 'المربع', zone: 'Central', eta: '35–50m', badgeEn: 'Active', badgeAr: 'نشط', lat: 24.6487, lng: 46.7105 },
+  { nameEn: 'Al Sulaymaniyah', nameAr: 'السليمانية', zone: 'Central', eta: '35–50m', badgeEn: 'Active', badgeAr: 'نشط', lat: 24.6967, lng: 46.6989 },
+  { nameEn: 'Al Batha', nameAr: 'البطحاء', zone: 'Central', eta: '35–55m', badgeEn: 'Active', badgeAr: 'نشط', lat: 24.6345, lng: 46.7166 },
+  { nameEn: 'Al Wurud', nameAr: 'الورود', zone: 'Central', eta: '35–50m', badgeEn: 'Active', badgeAr: 'نشط', lat: 24.7226, lng: 46.6789 },
+  { nameEn: 'King Fahd', nameAr: 'الملك فهد', zone: 'Central', eta: '35–50m', badgeEn: 'Active', badgeAr: 'نشط', lat: 24.7364, lng: 46.6669 },
+  { nameEn: 'Al Yasmin', nameAr: 'الياسمين', zone: 'North', eta: '40–60m', badgeEn: 'Active', badgeAr: 'نشط', lat: 24.8231, lng: 46.6416 },
+  { nameEn: 'Al Narjis', nameAr: 'النرجس', zone: 'North', eta: '45–60m', badgeEn: 'Active', badgeAr: 'نشط', lat: 24.8481, lng: 46.6524 },
+  { nameEn: 'Hittin', nameAr: 'حطين', zone: 'North', eta: '40–60m', badgeEn: 'Active', badgeAr: 'نشط', lat: 24.7652, lng: 46.6054 },
+  { nameEn: 'Al Malqa', nameAr: 'الملقا', zone: 'North', eta: '40–60m', badgeEn: 'Active', badgeAr: 'نشط', lat: 24.8031, lng: 46.6122 },
+  { nameEn: 'As Sahafah', nameAr: 'الصحافة', zone: 'North', eta: '40–55m', badgeEn: 'Active', badgeAr: 'نشط', lat: 24.7912, lng: 46.6425 },
+  { nameEn: 'Al Nakheel', nameAr: 'النخيل', zone: 'North', eta: '40–55m', badgeEn: 'Active', badgeAr: 'نشط', lat: 24.7458, lng: 46.6258 },
+  { nameEn: 'Al Aqiq', nameAr: 'العقيق', zone: 'North', eta: '40–55m', badgeEn: 'Active', badgeAr: 'نشط', lat: 24.7689, lng: 46.6285 },
+  { nameEn: 'Al Nuzhah', nameAr: 'النزهة', zone: 'North', eta: '30–45m', badgeEn: 'Active', badgeAr: 'نشط', lat: 24.7568, lng: 46.7069 },
+  { nameEn: 'Al Muruj', nameAr: 'المروج', zone: 'North', eta: '35–50m', badgeEn: 'Active', badgeAr: 'نشط', lat: 24.7581, lng: 46.6632 },
+  { nameEn: 'Al Suwaidi', nameAr: 'السويدي', zone: 'West', eta: '40–60m', badgeEn: 'Active', badgeAr: 'نشط', lat: 24.5964, lng: 46.6788 },
+  { nameEn: 'Dhahrat Laban', nameAr: 'ظهرة لبن', zone: 'West', eta: '45–65m', badgeEn: 'Active', badgeAr: 'نشط', lat: 24.6365, lng: 46.5582 },
+  { nameEn: 'Al Badiah', nameAr: 'البديعة', zone: 'West', eta: '40–55m', badgeEn: 'Active', badgeAr: 'نشط', lat: 24.6145, lng: 46.6521 },
+  { nameEn: 'Tuwaiq', nameAr: 'طويق', zone: 'West', eta: '45–65m', badgeEn: 'Active', badgeAr: 'نشط', lat: 24.5772, lng: 46.5844 },
+  { nameEn: 'Al Shifa', nameAr: 'الشفا', zone: 'South', eta: '40–60m', badgeEn: 'Active', badgeAr: 'نشط', lat: 24.5584, lng: 46.6975 },
+  { nameEn: 'Al Aziziyah', nameAr: 'العزيزية', zone: 'South', eta: '35–55m', badgeEn: 'Active', badgeAr: 'نشط', lat: 24.5858, lng: 46.7681 },
+  { nameEn: 'Al Mansurah', nameAr: 'المنصورة', zone: 'South', eta: '35–50m', badgeEn: 'Active', badgeAr: 'نشط', lat: 24.6095, lng: 46.7422 },
+  { nameEn: 'Al Dar Al Baida', nameAr: 'الدار البيضاء', zone: 'South', eta: '40–60m', badgeEn: 'Active', badgeAr: 'نشط', lat: 24.5528, lng: 46.7745 }
 ];
 
 const FAQ_DATA = [
   {
-    qEn: 'How are service prices calculated?',
-    qAr: 'كيف يتم احتساب أسعار الخدمات؟',
-    aEn: 'All charges are based on the actual work required. Our team inspects and confirms a fair, affordable total before starting any job — zero hidden fees.',
-    aAr: 'يتم تحديد جميع الأسعار حسب حجم وطبيعة العمل الفعلي المطلوب. يؤكد لك الفريق التكلفة النهائية المناسبة قبل البدء بدون أي رسوم خفية.'
+    qEn: 'How is pricing calculated?',
+    qAr: 'كيف يتم احتساب الأسعار؟',
+    aEn: 'Pricing is fair, transparent, and based on the exact job scope required. Our technician confirms the affordable rate with you before starting work.',
+    aAr: 'يتم تحديد السعر بشكل شفاف وعادل حسب طبيعة وحجم العمل المطلوب، ويؤكد الفني التكلفة معك قبل البدء.'
   },
   {
-    qEn: 'How fast can a technician arrive in Riyadh?',
-    qAr: 'كم يستغرق وصول الفني داخل الرياض؟',
-    aEn: 'For An Naseem and East Riyadh, ETA is typically 20–35 minutes. Across all other Riyadh districts, our mobile units reach you within 35–60 minutes.',
-    aAr: 'في حي النسيم وشرق الرياض يصل الفني خلال 20 إلى 35 دقيقة غالباً، وفي باقي أحياء الرياض خلال 35 إلى 60 دقيقة.'
+    qEn: 'Do you cover all Riyadh districts?',
+    qAr: 'هل تغطون جميع أحياء الرياض؟',
+    aEn: 'Yes! Our HQ is in An Naseem, and we dispatch teams across East, Central, North, West, and South Riyadh 24/7.',
+    aAr: 'نعم! مقرنا الرئيسي في النسيم، ونرسل فرقنا إلى شرق ووسط وشمال وغرب وجنوب الرياض على مدار الساعة.'
   },
   {
-    qEn: 'Do I need to pay anything in advance?',
-    qAr: 'هل يلزم دفع أي مبلغ مسبق؟',
-    aEn: 'No advance payment is needed for standard or emergency callouts. You pay only after the job is completed to your satisfaction.',
-    aAr: 'لا يتطلب أي دفع مسبق للطلبات العادية أو الطارئة. يتم الدفع فقط بعد إتمام العمل ورضاك الكامل.'
+    qEn: 'How fast can you send a technician for an emergency?',
+    qAr: 'كم يستغرق وصول الفني في حالات الطوارئ؟',
+    aEn: 'For emergency requests (ASAP), our priority dispatch aims to arrive within 30 to 60 minutes depending on your district and traffic.',
+    aAr: 'في حالات الطوارئ (فوري)، يسعى فريقنا للوصول خلال 30 إلى 60 دقيقة حسب موقع الحي وحالة المرور.'
   },
   {
-    qEn: 'How does the live map pin help the technician?',
-    qAr: 'كيف يساعد تحديد الموقع على الخريطة؟',
-    aEn: 'Pinning your exact gate/villa on the map plus adding your National Address (e.g., RQND8635) or Apt No. sends exact GPS coordinates directly to our technician.',
-    aAr: 'تحديد موقع البوابة أو الفيلا بدقة مع العنوان الوطني أو رقم الشقة يرسل إحداثيات GPS مباشرة إلى الفني للوصول أسرع.'
-  },
-  {
-    qEn: 'Do you provide annual maintenance contracts (AMC)?',
+    qEn: 'Do you offer Annual Maintenance Contracts (AMC)?',
     qAr: 'هل تقدمون عقود صيانة سنوية (AMC)؟',
-    aEn: 'Yes. We offer custom yearly contracts covering AC, plumbing, electrical, cleaning & pest control for villas, offices, restaurants, and buildings.',
-    aAr: 'نعم، نوفر عقود صيانة سنوية مخصصة تشمل التكييف والسباكة والكهرباء والتنظيف ومكافحة الحشرات للفلل والمكاتب والمطاعم والمباني.'
+    aEn: 'Yes, we provide customized AMC plans for villas, residential buildings, offices, and commercial complexes covering AC, cleaning, plumbing, electrical & pest control.',
+    aAr: 'نعم، نوفر عقود صيانة سنوية مخصصة للفلل والعمائر والمكاتب والمجمعات التجارية تشمل التكييف والتنظيف والسباكة والكهرباء ومكافحة الحشرات.'
   }
 ];
 
-/* =========================================================
-   HELPERS (SAFE ESCAPE, TOAST, CLIPBOARD, DATE)
-   ========================================================= */
 function escapeHtml(str) {
-  return String(str ?? '').replace(/[&<>"']/g, s => ({
+  return String(str ?? '').replace(/[&<>"']/g, (m) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  }[s]));
-}
-
-let toastTimer = null;
-function showToast(enMsg, arMsg, isError = false) {
-  const toast = document.getElementById('toast');
-  const icon = document.getElementById('toast-icon');
-  const msg = document.getElementById('toast-msg');
-  if (!toast || !msg) return;
-  msg.textContent = currentLang === 'ar' ? (arMsg || enMsg) : enMsg;
-  icon.innerHTML = isError
-    ? '<svg class="w-3.5 h-3.5 text-red-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>'
-    : '<svg class="w-3.5 h-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>';
-  toast.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
-}
-
-function copyText(text, enMsg, arMsg) {
-  const clean = String(text || '').trim();
-  if (!clean) return;
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(clean).then(() => showToast(enMsg, arMsg)).catch(() => fallbackCopy(clean, enMsg, arMsg));
-  } else {
-    fallbackCopy(clean, enMsg, arMsg);
-  }
-}
-function fallbackCopy(text, enMsg, arMsg) {
-  const ta = document.createElement('textarea');
-  ta.value = text;
-  ta.style.position = 'fixed';
-  ta.style.opacity = '0';
-  document.body.appendChild(ta);
-  ta.select();
-  try { document.execCommand('copy'); showToast(enMsg, arMsg); } catch (e) {}
-  document.body.removeChild(ta);
+  }[m]));
 }
 
 function getRiyadhDateISO(offsetDays = 0) {
-  const d = new Date();
-  const riyadhNow = new Date(d.toLocaleString('en-US', { timeZone: 'Asia/Riyadh' }));
-  riyadhNow.setDate(riyadhNow.getDate() + offsetDays);
-  const y = riyadhNow.getFullYear();
-  const m = String(riyadhNow.getMonth() + 1).padStart(2, '0');
-  const day = String(riyadhNow.getDate()).padStart(2, '0');
+  const now = new Date();
+  const riyadhMs = now.getTime() + (now.getTimezoneOffset() * 60000) + (3 * 3600000) + (offsetDays * 86400000);
+  const d = new Date(riyadhMs);
+  const y = d.getUTCFullYear();
+  const m = String(d.getUTCMonth() + 1).padStart(2, '0');
+  const day = String(d.getUTCDate()).padStart(2, '0');
   return `${y}-${m}-${day}`;
 }
 
 /* =========================================================
-   HEADER, DRAWER, SCROLL PROGRESS & REVEAL
+   TOAST & CLIPBOARD
    ========================================================= */
+let toastTimer = null;
+function showToast(enMsg, arMsg, isError = false) {
+  const toast = document.getElementById('toast');
+  const msgEl = document.getElementById('toast-msg');
+  const iconEl = document.getElementById('toast-icon');
+  if (!toast || !msgEl) return;
+
+  msgEl.textContent = currentLang === 'ar' ? (arMsg || enMsg) : enMsg;
+  toast.style.background = isError ? '#DC2626' : '#09090B';
+  if (iconEl) {
+    iconEl.innerHTML = isError
+      ? `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`
+      : `<svg class="w-3.5 h-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>`;
+  }
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+}
+
+function copyText(text, enToast = 'Copied', arToast = 'تم النسخ') {
+  if (navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast(enToast, arToast)).catch(() => fallbackCopy(text, enToast, arToast));
+  } else {
+    fallbackCopy(text, enToast, arToast);
+  }
+}
+function fallbackCopy(text, enToast, arToast) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch (_) {}
+  ta.remove();
+  showToast(enToast, arToast);
+}
+
+/* =========================================================
+   LANGUAGE TOGGLE & MENU
+   ========================================================= */
+function applyLanguage(lang) {
+  currentLang = lang === 'ar' ? 'ar' : 'en';
+  localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+
+  document.querySelectorAll('[data-en][data-ar]').forEach((el) => {
+    el.textContent = currentLang === 'ar' ? el.getAttribute('data-ar') : el.getAttribute('data-en');
+  });
+  document.querySelectorAll('[data-placeholder-en][data-placeholder-ar]').forEach((el) => {
+    el.placeholder = currentLang === 'ar' ? el.getAttribute('data-placeholder-ar') : el.getAttribute('data-placeholder-en');
+  });
+
+  const langBtnText = document.getElementById('lang-btn-text');
+  if (langBtnText) langBtnText.textContent = currentLang === 'ar' ? 'English' : 'العربية';
+
+  const brandEl = document.querySelector('.typewriter-brand');
+  const primary = document.querySelector('.brand-primary-text');
+  const secondary = document.querySelector('.brand-secondary-text');
+  if (brandEl && primary && secondary) {
+    brandEl.classList.toggle('is-arabic', currentLang === 'ar');
+    primary.textContent = currentLang === 'ar' ? 'أل توها' : 'AL-TOHA';
+    secondary.textContent = currentLang === 'ar' ? 'للخدمات' : 'SERVICE COMPANY';
+  }
+
+  populateDistrictSelects();
+  renderDistrictPills();
+  renderFaq();
+  updateEstimator();
+  updateSlotSummaryBadge();
+  updateOrderLocationCard();
+
+  const modalSvcEl = document.getElementById('modal-service-name');
+  if (modalSvcEl) modalSvcEl.textContent = currentLang === 'ar' ? currentOrderService.ar : currentOrderService.en;
+
+  requestAnimationFrame(() => {
+    positionThumb('quick-prio-seg', 'quick-prio-thumb');
+    positionThumb('svc-filter-seg', 'svc-filter-thumb');
+    layoutSvcCarousel(true);
+  });
+}
+
+function toggleLanguage() {
+  applyLanguage(currentLang === 'en' ? 'ar' : 'en');
+}
+
 function toggleMenu() {
   const menu = document.getElementById('side-menu');
   const overlay = document.getElementById('menu-overlay');
   const isOpen = menu.classList.toggle('open');
-  if (isOpen) {
-    overlay.classList.remove('opacity-0', 'pointer-events-none');
-    overlay.classList.add('opacity-100');
-  } else {
-    overlay.classList.add('opacity-0', 'pointer-events-none');
-    overlay.classList.remove('opacity-100');
-  }
+  overlay.classList.toggle('opacity-0', !isOpen);
+  overlay.classList.toggle('pointer-events-none', !isOpen);
+  document.body.style.overflow = isOpen ? 'hidden' : '';
 }
 
-let scrollTick = false;
-window.addEventListener('scroll', () => {
-  if (scrollTick) return;
-  scrollTick = true;
-  requestAnimationFrame(() => {
-    const header = document.getElementById('main-header');
-    const prog = document.getElementById('scroll-progress');
-    const y = window.scrollY || document.documentElement.scrollTop;
-    if (header) header.classList.toggle('is-scrolled', y > 16);
-    if (prog) {
-      const h = document.documentElement.scrollHeight - window.innerHeight;
-      prog.style.transform = `scaleX(${h > 0 ? Math.min(1, Math.max(0, y / h)) : 0})`;
-    }
-    scrollTick = false;
-  });
-}, { passive: true });
+/* =========================================================
+   SCROLL EFFECTS, REVEAL & COUNTERS
+   ========================================================= */
+function initScrollEffects() {
+  const header = document.getElementById('main-header');
+  const progress = document.getElementById('scroll-progress');
+  window.addEventListener('scroll', () => {
+    const sy = window.scrollY || 0;
+    header?.classList.toggle('is-scrolled', sy > 10);
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    if (progress) progress.style.transform = `scaleX(${Math.min(1, sy / maxScroll)})`;
+  }, { passive: true });
 
-function initReveals() {
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        obs.unobserve(entry.target);
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (en.isIntersecting) {
+        en.target.classList.add('is-visible');
+        io.unobserve(en.target);
       }
     });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
-  // Count-up numbers in hero
-  document.querySelectorAll('[data-count]').forEach(el => {
+  document.querySelectorAll('[data-count]').forEach((el) => {
     const target = parseFloat(el.getAttribute('data-count'));
-    const dec = parseInt(el.getAttribute('data-decimal') || '0', 10);
-    const dur = 900;
-    const start = performance.now();
-    const step = (now) => {
-      const p = Math.min(1, (now - start) / dur);
-      const val = target * (1 - Math.pow(1 - p, 3));
-      el.textContent = dec ? val.toFixed(dec) : Math.round(val).toString();
-      if (p < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
+    const decimals = parseInt(el.getAttribute('data-decimal') || '0', 10);
+    let cur = 0;
+    const steps = 28;
+    const inc = target / steps;
+    const timer = setInterval(() => {
+      cur += inc;
+      if (cur >= target) {
+        el.textContent = decimals ? target.toFixed(decimals) : Math.round(target);
+        clearInterval(timer);
+      } else {
+        el.textContent = decimals ? cur.toFixed(decimals) : Math.round(cur);
+      }
+    }, 28);
   });
 }
 
 /* =========================================================
-   SEGMENTED THUMB POSITIONING (LTR & RTL SAFE)
+   SEGMENTED CONTROL THUMB
    ========================================================= */
-function moveSegmentedThumb(wrapId, thumbId, activeBtn) {
+function positionThumb(wrapId, thumbId) {
   const wrap = document.getElementById(wrapId);
   const thumb = document.getElementById(thumbId);
-  if (!wrap || !thumb || !activeBtn) return;
-  thumb.style.left = '0px';
-  thumb.style.width = `${activeBtn.offsetWidth}px`;
-  thumb.style.transform = `translate3d(${activeBtn.offsetLeft}px, 0, 0)`;
-}
-
-function syncAllThumbs() {
-  const prioActive = document.querySelector('#quick-prio-seg .segmented-btn.active');
-  if (prioActive) moveSegmentedThumb('quick-prio-seg', 'quick-prio-thumb', prioActive);
-  const svcActive = document.querySelector('#svc-filter-seg .segmented-btn.active');
-  if (svcActive) moveSegmentedThumb('svc-filter-seg', 'svc-filter-thumb', svcActive);
-}
-
-/* =========================================================
-   LANGUAGE SWITCHER (EN <-> AR)
-   ========================================================= */
-function toggleLanguage() {
-  currentLang = currentLang === 'en' ? 'ar' : 'en';
-  const html = document.documentElement;
-  html.setAttribute('lang', currentLang);
-  html.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
-
-  const btnText = document.getElementById('lang-btn-text');
-  if (btnText) btnText.textContent = currentLang === 'ar' ? 'English' : 'العربية';
-
-  // Brand header font & text
-  document.querySelectorAll('.typewriter-brand').forEach(el => el.classList.toggle('is-arabic', currentLang === 'ar'));
-  document.querySelectorAll('.brand-primary-text').forEach(el => el.textContent = currentLang === 'ar' ? 'أل توها' : 'AL-TOHA');
-  document.querySelectorAll('.brand-secondary-text').forEach(el => el.textContent = currentLang === 'ar' ? 'للخدمات' : 'SERVICE COMPANY');
-
-  // Translate static elements
-  document.querySelectorAll('[data-en][data-ar]').forEach(el => {
-    el.textContent = el.getAttribute(`data-${currentLang}`);
-  });
-  document.querySelectorAll('[data-placeholder-en][data-placeholder-ar]').forEach(el => {
-    el.setAttribute('placeholder', el.getAttribute(`data-placeholder-${currentLang}`));
-  });
-
-  // Update dynamic components
-  populateDistrictControls();
-  updateCoverageCard();
-  updateEstimator();
-  renderFaq();
-  updateSlotSummaryBadge();
-  updateModalServiceLabel();
-  updateLocationSummaryUI();
-  renderHistoryList();
-  requestAnimationFrame(() => {
-    syncAllThumbs();
-    layoutCarousel(true);
-  });
+  if (!wrap || !thumb) return;
+  const active = wrap.querySelector('.segmented-btn.active');
+  if (!active) return;
+  const wRect = wrap.getBoundingClientRect();
+  const aRect = active.getBoundingClientRect();
+  thumb.style.width = `${aRect.width}px`;
+  thumb.style.transform = `translate3d(${aRect.left - wRect.left - 4}px, 0, 0)`;
 }
 
 /* =========================================================
    QUICK DISPATCH CARD
    ========================================================= */
 function selectQuickService(btn, en, ar) {
-  quickServiceEn = en;
-  quickServiceAr = ar;
-  document.querySelectorAll('#quick-service-grid .qd-tile').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('#quick-service-grid .qd-tile').forEach((b) => b.classList.remove('active'));
   btn.classList.add('active');
+  selectedQuickService = { en, ar };
 }
 
 function setQuickPriority(prio, btn) {
-  quickPriority = prio;
-  document.querySelectorAll('#quick-prio-seg .segmented-btn').forEach(b => b.classList.remove('active'));
+  selectedQuickPriority = prio;
+  document.querySelectorAll('#quick-prio-seg .segmented-btn').forEach((b) => b.classList.remove('active'));
   btn.classList.add('active');
-  moveSegmentedThumb('quick-prio-seg', 'quick-prio-thumb', btn);
+  positionThumb('quick-prio-seg', 'quick-prio-thumb');
 }
 
 function launchQuickDispatch() {
-  const qZone = document.getElementById('quick-zone');
-  const idx = qZone ? parseInt(qZone.value, 10) : 0;
-  if (!Number.isNaN(idx) && RIYADH_DISTRICTS[idx]) {
-    selectedDistrictIndex = idx;
-    applyDistrictToLocState(idx, false);
-    updateCoverageCard();
+  const qZone = document.getElementById('quick-zone')?.value || 'An Naseem';
+  const dObj = RIYADH_DISTRICTS.find((d) => d.nameEn === qZone) || RIYADH_DISTRICTS[0];
+  if (dObj && !locState.isPinned) {
+    locState.district = dObj.nameEn;
+    locState.lat = dObj.lat;
+    locState.lng = dObj.lng;
+    locState.title = currentLang === 'ar' ? `${dObj.nameAr}، الرياض` : `${dObj.nameEn}, Riyadh`;
+    locState.sub = currentLang === 'ar' ? 'اضغط لتحديد الموقع الدقيق على الخريطة' : 'Tap to pin exact building on map';
   }
-  openOrderModal(quickServiceEn, quickServiceAr);
-  selectServiceType(quickPriority);
+  openOrderModal(selectedQuickService.en, selectedQuickService.ar);
+  selectServiceType(selectedQuickPriority);
 }
 
 /* =========================================================
    SERVICES CAROUSEL & FILTER
    ========================================================= */
 let svcFilter = 'all';
-let svcSlideIdx = 0;
-let svcVisibleCount = 3;
+let svcIndex = 0;
 let svcAutoTimer = null;
-let svcIsPaused = false;
-const SVC_AUTO_MS = 2200;
 
 function getSvcCards() {
   return Array.from(document.querySelectorAll('#svc-carousel-track .svc-card'));
 }
 
-function computeVisibleCount() {
-  if (window.innerWidth >= 1024) return 3;
-  if (window.innerWidth >= 768) return 2;
+function getVisibleCount() {
+  const w = window.innerWidth;
+  if (w >= 1024) return 3;
+  if (w >= 768) return 2;
   return 1;
 }
 
 function filterServices(cat, btn) {
   svcFilter = cat;
-  document.querySelectorAll('#svc-filter-seg .segmented-btn').forEach(b => b.classList.remove('active'));
-  if (btn) {
-    btn.classList.add('active');
-    moveSegmentedThumb('svc-filter-seg', 'svc-filter-thumb', btn);
-  }
+  document.querySelectorAll('#svc-filter-seg .segmented-btn').forEach((b) => b.classList.remove('active'));
+  btn?.classList.add('active');
+  positionThumb('svc-filter-seg', 'svc-filter-thumb');
+
   const track = document.getElementById('svc-carousel-track');
   const dotsWrap = document.getElementById('svc-carousel-dots');
   const cards = getSvcCards();
 
   if (cat === 'all') {
     track.classList.remove('is-filtered');
-    cards.forEach(c => {
-      c.classList.remove('is-filtered-out', 'svc-card-pop');
-      c.style.width = '';
-    });
-    if (dotsWrap) dotsWrap.classList.remove('hidden');
-    svcSlideIdx = 0;
-    layoutCarousel(true);
-    restartSvcAuto();
+    cards.forEach((c) => c.classList.remove('is-filtered-out', 'svc-card-pop'));
+    dotsWrap?.classList.remove('hidden');
+    svcIndex = 0;
+    layoutSvcCarousel(true);
+    startSvcAuto();
   } else {
     stopSvcAuto();
     track.classList.add('is-filtered');
-    track.style.transform = 'none';
-    if (dotsWrap) dotsWrap.classList.add('hidden');
-    cards.forEach((c, i) => {
-      const match = c.getAttribute('data-category') === cat || c.getAttribute('data-category') === 'all';
-      c.style.width = '';
+    track.style.transform = '';
+    dotsWrap?.classList.add('hidden');
+    cards.forEach((c) => {
+      const match = c.getAttribute('data-category') === cat;
+      c.classList.toggle('is-filtered-out', !match);
       c.classList.remove('svc-is-off');
+      c.style.minWidth = '';
       if (match) {
-        c.classList.remove('is-filtered-out');
+        c.classList.remove('svc-card-pop');
         void c.offsetWidth;
         c.classList.add('svc-card-pop');
-        c.style.animationDelay = `${i * 30}ms`;
-      } else {
-        c.classList.add('is-filtered-out');
       }
     });
   }
 }
 
-function layoutCarousel(instant = false) {
+function layoutSvcCarousel(instant = false) {
   if (svcFilter !== 'all') return;
-  const vp = document.getElementById('svc-carousel-viewport');
+  const viewport = document.getElementById('svc-carousel-viewport');
   const track = document.getElementById('svc-carousel-track');
-  if (!vp || !track) return;
+  const dotsWrap = document.getElementById('svc-carousel-dots');
+  if (!viewport || !track) return;
 
   const cards = getSvcCards();
-  svcVisibleCount = computeVisibleCount();
+  const visible = getVisibleCount();
   const gap = 24;
-  const vpW = vp.clientWidth;
-  const cardW = Math.max(240, (vpW - gap * (svcVisibleCount - 1)) / svcVisibleCount);
-  cards.forEach(c => { c.style.width = `${cardW}px`; c.style.flexShrink = '0'; });
+  const vpWidth = viewport.clientWidth;
+  const cardWidth = Math.max(250, (vpWidth - gap * (visible - 1)) / visible);
+  const maxIdx = Math.max(0, cards.length - visible);
+  if (svcIndex > maxIdx) svcIndex = 0;
+  if (svcIndex < 0) svcIndex = maxIdx;
 
-  const maxIdx = Math.max(0, cards.length - svcVisibleCount);
-  if (svcSlideIdx > maxIdx) svcSlideIdx = 0;
-  if (svcSlideIdx < 0) svcSlideIdx = maxIdx;
-
-  const offset = svcSlideIdx * (cardW + gap);
-  const dirSign = document.documentElement.getAttribute('dir') === 'rtl' ? 1 : -1;
   if (instant) track.classList.add('is-instant');
-  track.style.transform = `translate3d(${dirSign * offset}px, 0, 0)`;
+  cards.forEach((c, idx) => {
+    c.style.minWidth = `${cardWidth}px`;
+    c.style.maxWidth = `${cardWidth}px`;
+    const isOff = idx < svcIndex || idx >= svcIndex + visible;
+    c.classList.toggle('svc-is-off', isOff);
+  });
+
+  const shift = svcIndex * (cardWidth + gap);
+  const dirMul = document.documentElement.dir === 'rtl' ? 1 : -1;
+  track.style.transform = `translate3d(${dirMul * shift}px, 0, 0)`;
+
   if (instant) {
-    void track.offsetWidth;
+    track.offsetHeight;
     track.classList.remove('is-instant');
   }
 
-  cards.forEach((c, i) => {
-    const isVis = i >= svcSlideIdx && i < svcSlideIdx + svcVisibleCount;
-    c.classList.toggle('svc-is-off', !isVis);
-  });
-
-  renderSvcDots(maxIdx + 1);
+  if (dotsWrap) {
+    const totalSlides = maxIdx + 1;
+    dotsWrap.innerHTML = '';
+    for (let i = 0; i < totalSlides; i++) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = `svc-dot ${i === svcIndex ? 'active' : ''}`;
+      b.setAttribute('aria-label', `Slide ${i + 1}`);
+      b.innerHTML = `<span class="svc-dot-fill"></span>`;
+      b.onclick = () => { svcIndex = i; layoutSvcCarousel(false); restartSvcAuto(); };
+      dotsWrap.appendChild(b);
+    }
+  }
 }
 
-function renderSvcDots(total) {
-  const wrap = document.getElementById('svc-carousel-dots');
-  if (!wrap) return;
-  if (total <= 1) { wrap.innerHTML = ''; return; }
-  wrap.classList.toggle('is-paused', svcIsPaused);
-  wrap.innerHTML = Array.from({ length: total }, (_, i) =>
-    `<button type="button" class="svc-dot${i === svcSlideIdx ? ' active' : ''}" aria-label="Slide ${i + 1}" onclick="goToSvcSlide(${i})"><span class="svc-dot-fill"></span></button>`
-  ).join('');
+function startSvcAuto() {
+  stopSvcAuto();
+  if (svcFilter !== 'all') return;
+  svcAutoTimer = setInterval(() => {
+    const maxIdx = Math.max(0, getSvcCards().length - getVisibleCount());
+    svcIndex = svcIndex >= maxIdx ? 0 : svcIndex + 1;
+    layoutSvcCarousel(false);
+  }, 2400);
 }
-
-function goToSvcSlide(idx) {
-  svcSlideIdx = idx;
-  layoutCarousel(false);
-  restartSvcAuto();
-}
-
 function stopSvcAuto() {
-  clearInterval(svcAutoTimer);
+  if (svcAutoTimer) clearInterval(svcAutoTimer);
   svcAutoTimer = null;
 }
-
 function restartSvcAuto() {
   stopSvcAuto();
-  if (svcFilter !== 'all' || svcIsPaused || document.hidden) return;
-  svcAutoTimer = setInterval(() => {
-    if (svcFilter !== 'all' || svcIsPaused || document.hidden) return;
-    const maxIdx = Math.max(0, getSvcCards().length - svcVisibleCount);
-    svcSlideIdx = svcSlideIdx >= maxIdx ? 0 : svcSlideIdx + 1;
-    layoutCarousel(false);
-  }, SVC_AUTO_MS);
+  startSvcAuto();
 }
 
-function initCarouselGestures() {
-  const wrap = document.getElementById('svc-carousel-wrap');
+function initSvcSwipe() {
   const vp = document.getElementById('svc-carousel-viewport');
-  if (!wrap || !vp) return;
-
-  wrap.addEventListener('mouseenter', () => {
-    svcIsPaused = true;
-    document.getElementById('svc-carousel-dots')?.classList.add('is-paused');
-    stopSvcAuto();
-  });
-  wrap.addEventListener('mouseleave', () => {
-    svcIsPaused = false;
-    document.getElementById('svc-carousel-dots')?.classList.remove('is-paused');
-    restartSvcAuto();
-  });
-
-  let startX = 0, deltaX = 0, dragging = false;
-  vp.addEventListener('touchstart', (e) => {
-    startX = e.touches[0].clientX;
-    deltaX = 0;
-    dragging = true;
-    svcIsPaused = true;
-    stopSvcAuto();
-  }, { passive: true });
-  vp.addEventListener('touchmove', (e) => {
-    if (!dragging) return;
-    deltaX = e.touches[0].clientX - startX;
-  }, { passive: true });
-  vp.addEventListener('touchend', () => {
-    if (!dragging) return;
-    dragging = false;
-    svcIsPaused = false;
-    if (svcFilter === 'all' && Math.abs(deltaX) > 42) {
-      const isRtl = document.documentElement.getAttribute('dir') === 'rtl';
-      const maxIdx = Math.max(0, getSvcCards().length - svcVisibleCount);
-      const next = isRtl ? (deltaX > 0) : (deltaX < 0);
-      svcSlideIdx = next ? (svcSlideIdx >= maxIdx ? 0 : svcSlideIdx + 1) : (svcSlideIdx <= 0 ? maxIdx : svcSlideIdx - 1);
-      layoutCarousel(false);
+  if (!vp) return;
+  let startX = 0;
+  vp.addEventListener('pointerdown', (e) => { startX = e.clientX; stopSvcAuto(); });
+  vp.addEventListener('pointerup', (e) => {
+    if (svcFilter !== 'all') return;
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) > 45) {
+      const rtl = document.documentElement.dir === 'rtl';
+      const maxIdx = Math.max(0, getSvcCards().length - getVisibleCount());
+      const next = rtl ? dx > 0 : dx < 0;
+      svcIndex = next ? Math.min(maxIdx, svcIndex + 1) : Math.max(0, svcIndex - 1);
+      layoutSvcCarousel(false);
     }
-    restartSvcAuto();
-  });
-
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) stopSvcAuto(); else restartSvcAuto();
+    startSvcAuto();
   });
 }
 
 /* =========================================================
    SCOPE ESTIMATOR
    ========================================================= */
-let estSvc = 'ac';
+let estService = 'ac';
 let estTier = 'standard';
 
 const EST_CONFIG = {
   ac: {
     code: 'AC', en: 'Air Conditioner', ar: 'المكيفات',
-    unitEn: 'AC Units', unitAr: 'عدد المكيفات', labelEn: 'Number of AC Units', labelAr: 'عدد وحدات التكييف',
-    itemsEn: ['Cooling efficiency & gas pressure check', 'Filter, drain pipe & coil wash', 'Thermostat & electrical safety test'],
-    itemsAr: ['فحص التبريد وضغط الغاز', 'تنظيف الفلتر والصرف والملفات', 'فحص الترموستات وسلامة الكهرباء']
+    labelEn: 'Number of AC Units', labelAr: 'عدد المكيفات', unitEn: 'Units', unitAr: 'مكيفات',
+    min: 1, max: 12, def: 3,
+    incEn: ['Gas pressure & cooling check', 'Filter & coil sanitization', 'Compressor & drain inspection'],
+    incAr: ['فحص ضغط الغاز والتبريد', 'تنظيف الفلاتر والملفات', 'فحص الكمبروسر وتصريف المياه']
   },
   cleaning: {
     code: 'CLN', en: 'Deep Cleaning', ar: 'تنظيف عميق',
-    unitEn: 'Rooms / Areas', unitAr: 'غرف / مساحات', labelEn: 'Rooms / Majlis Areas', labelAr: 'عدد الغرف أو المجالس',
-    itemsEn: ['Eco-safe floor & surface sanitization', 'Kitchen grease & bathroom deep scrub', 'Dusting, glass & finishing check'],
-    itemsAr: ['تعقيم الأرضيات والأسطح بمواد آمنة', 'تنظيف عميق للمطبخ والحمامات', 'إزالة الغبار وتلميع الزجاج']
+    labelEn: 'Number of Rooms', labelAr: 'عدد الغرف', unitEn: 'Rooms', unitAr: 'غرف',
+    min: 1, max: 10, def: 4,
+    incEn: ['Full floor, kitchen & bath scrubbing', 'Eco-safe hospital-grade sanitizer', 'Glass, doors & AC vents dusting'],
+    incAr: ['تنظيف الأرضيات والمطابخ والحمامات', 'مواد تعقيم آمنة وصديقة للبيئة', 'تنظيف الزجاج والأبواب وفتحات التكييف']
   },
   plumber: {
-    code: 'PLB', en: 'Plumber', ar: 'سباك',
-    unitEn: 'Points / Fixtures', unitAr: 'نقاط سباكة', labelEn: 'Number of Points / Fixtures', labelAr: 'عدد نقاط السباكة أو الأعطال',
-    itemsEn: ['Pressure & leak inspection', 'Pipe/valve repair or heater setup', 'Water flow & sealant verification'],
-    itemsAr: ['فحص الضغط واكتشاف التسربات', 'إصلاح الأنابيب والمحابس أو السخانات', 'اختبار تدفق المياه والعزل']
+    code: 'PLM', en: 'Plumber', ar: 'سباك',
+    labelEn: 'Number of Fixtures / Points', labelAr: 'عدد النقاط / الأعطال', unitEn: 'Points', unitAr: 'نقاط',
+    min: 1, max: 10, def: 2,
+    incEn: ['Leak detection & pressure check', 'Pipe sealing & valve replacement', 'Water heater & pump inspection'],
+    incAr: ['كشف التسربات وفحص الضغط', 'عزل الأنابيب وتغيير المحابس', 'فحص السخانات والمضخات']
   },
   electrician: {
     code: 'ELC', en: 'Electrician', ar: 'كهربائي',
-    unitEn: 'Points / Circuits', unitAr: 'نقاط كهرباء', labelEn: 'Switches / Lights / Circuits', labelAr: 'عدد المفاتيح أو الإنارة أو القواطع',
-    itemsEn: ['DB panel & breaker load inspection', 'Fault isolation & safe wiring fix', 'Voltage test & load balancing'],
-    itemsAr: ['فحص لوحة التوزيع والقواطع', 'عزل الأعطال وإصلاح التمديدات بأمان', 'قياس الجهد وضبط الأحمال']
+    labelEn: 'Circuits / Points', labelAr: 'عدد الدوائر / النقاط', unitEn: 'Points', unitAr: 'نقاط',
+    min: 1, max: 12, def: 3,
+    incEn: ['DB panel & breaker safety check', 'Short-circuit fault isolation', 'Switches, sockets & lighting install'],
+    incAr: ['فحص لوحة القواطع والأمان', 'عزل وإصلاح الالتماس الكهربائي', 'تركيب الأفياش والمفاتيح والإنارة']
   },
   pest: {
     code: 'PST', en: 'Pest Control Service', ar: 'مكافحة الحشرات',
-    unitEn: 'Rooms / Zones', unitAr: 'غرف / مناطق', labelEn: 'Rooms / Zones to Treat', labelAr: 'عدد الغرف أو المناطق للمعالجة',
-    itemsEn: ['Odorless, family-safe spray application', 'Gel baiting for kitchen & crevices', 'Preventive barrier & follow-up advice'],
-    itemsAr: ['رش آمن بدون رائحة ومناسب للعائلة', 'جل مخصص للمطابخ والشقوق', 'حاجز وقائي وإرشادات المتابعة']
+    labelEn: 'Rooms / Areas', labelAr: 'عدد الغرف / المساحات', unitEn: 'Areas', unitAr: 'مناطق',
+    min: 1, max: 12, def: 4,
+    incEn: ['Odorless, family-safe spray treatment', 'Gel bait for kitchen cabinets', 'Cracks, drains & entry-point sealing'],
+    incAr: ['رش بدون رائحة وآمن للعائلة', 'جل مخصص لخزائن المطبخ', 'معالجة الشقوق والمصارف']
   }
 };
 
 function setEstService(svc, btn) {
-  estSvc = svc;
-  document.querySelectorAll('#est-service-btns .qd-tile').forEach(b => b.classList.remove('active'));
+  estService = svc;
+  document.querySelectorAll('#est-service-btns .qd-tile').forEach((b) => b.classList.remove('active'));
   btn.classList.add('active');
+  const cfg = EST_CONFIG[svc];
+  const slider = document.getElementById('est-slider');
+  if (slider) {
+    slider.min = cfg.min;
+    slider.max = cfg.max;
+    slider.value = cfg.def;
+  }
   updateEstimator();
 }
 
 function setEstTier(tier, btn) {
   estTier = tier;
-  document.querySelectorAll('#est-tier-btns .qd-tile').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('#est-tier-btns .qd-tile').forEach((b) => b.classList.remove('active'));
   btn.classList.add('active');
   updateEstimator();
 }
 
 function updateEstimator() {
-  const slider = document.getElementById('est-slider');
-  const count = parseInt(slider?.value || '3', 10);
-  const cfg = EST_CONFIG[estSvc] || EST_CONFIG.ac;
-  const ar = currentLang === 'ar';
-
-  document.getElementById('est-slider-label').textContent = ar ? cfg.labelAr : cfg.labelEn;
-  document.getElementById('est-count-badge').textContent = String(count);
+  const cfg = EST_CONFIG[estService];
+  const count = parseInt(document.getElementById('est-slider')?.value || cfg.def, 10);
+  document.getElementById('est-slider-label').textContent = currentLang === 'ar' ? cfg.labelAr : cfg.labelEn;
+  document.getElementById('est-count-badge').textContent = count;
   document.getElementById('est-code').textContent = `${cfg.code} • ${count}×`;
-  document.getElementById('est-title').textContent = ar ? `${cfg.ar} — ${count} ${cfg.unitAr}` : `${cfg.en} — ${count} ${cfg.unitEn}`;
+  document.getElementById('est-title').textContent = currentLang === 'ar'
+    ? `${cfg.ar} — ${count} ${cfg.unitAr}`
+    : `${cfg.en} — ${count} ${cfg.unitEn}`;
 
-  const tierFactor = estTier === 'deep' ? 1.45 : estTier === 'urgent' ? 1.15 : 1;
-  const baseMins = estSvc === 'cleaning' ? 40 : estSvc === 'ac' ? 30 : 25;
-  const totalMin = Math.round(count * baseMins * tierFactor);
-  const crew = (count >= 6 || (estSvc === 'cleaning' && count >= 4)) ? (estTier === 'deep' ? 3 : 2) : (estSvc === 'cleaning' && count >= 2 ? 2 : 1);
-  const minEst = Math.max(30, Math.round((totalMin / crew) * 0.85));
-  const maxEst = Math.max(45, Math.round((totalMin / crew) * 1.15));
-
-  const crewLabel = ar ? (crew === 1 ? 'فني واحد' : `${crew} فنيين`) : (crew === 1 ? '1 Tech' : `${crew} Techs`);
+  const crew = count >= 6 ? 3 : count >= 3 ? 2 : 1;
+  const crewLabel = currentLang === 'ar' ? `${crew} فني` : `${crew} ${crew > 1 ? 'Techs' : 'Tech'}`;
   document.getElementById('est-crew').textContent = crewLabel;
-  document.getElementById('est-time').textContent = maxEst > 180
-    ? `${(minEst / 60).toFixed(1)}–${(maxEst / 60).toFixed(1)}h`
-    : `${minEst}–${maxEst}m`;
 
-  const items = ar ? cfg.itemsAr : cfg.itemsEn;
-  document.getElementById('est-includes').innerHTML = items.map(it =>
-    `<li class="flex items-start gap-2"><svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>${escapeHtml(it)}</span></li>`
-  ).join('');
+  const baseMins = estTier === 'deep' ? 45 : estTier === 'urgent' ? 30 : 35;
+  const lo = Math.max(45, Math.round((count * baseMins) / Math.max(1, crew * 0.85)));
+  const hi = lo + 30;
+  document.getElementById('est-time').textContent = `${lo}–${hi}m`;
+
+  const ul = document.getElementById('est-includes');
+  const items = currentLang === 'ar' ? cfg.incAr : cfg.incEn;
+  ul.innerHTML = items.map((t) => `
+    <li class="flex items-start gap-2">
+      <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      <span>${escapeHtml(t)}</span>
+    </li>`).join('');
 }
 
 function bookEstimatedScope() {
-  const count = parseInt(document.getElementById('est-slider')?.value || '3', 10);
-  const cfg = EST_CONFIG[estSvc] || EST_CONFIG.ac;
-  const tierEn = estTier === 'deep' ? 'Deep / Full' : estTier === 'urgent' ? 'Emergency' : 'Standard';
-  const tierAr = estTier === 'deep' ? 'شامل / عميق' : estTier === 'urgent' ? 'طوارئ' : 'أساسي';
-  openOrderModal(`${cfg.en} — ${count} ${cfg.unitEn} (${tierEn})`, `${cfg.ar} — ${count} ${cfg.unitAr} (${tierAr})`);
+  const cfg = EST_CONFIG[estService];
+  const count = document.getElementById('est-slider')?.value || cfg.def;
+  openOrderModal(`${cfg.en} (${count} ${cfg.unitEn})`, `${cfg.ar} (${count} ${cfg.unitAr})`);
   selectServiceType(estTier === 'urgent' ? 'Emergency' : 'Standard');
 }
 
 /* =========================================================
-   COVERAGE & DISTRICT CONTROLS
+   DISTRICTS & FAQ
    ========================================================= */
-function populateDistrictControls() {
-  const qZone = document.getElementById('quick-zone');
-  const mDist = document.getElementById('order-district-select');
-  const grid = document.getElementById('district-selector');
-  const ar = currentLang === 'ar';
-
-  const optsHtml = RIYADH_DISTRICTS.map((d, i) =>
-    `<option value="${i}"${i === selectedDistrictIndex ? ' selected' : ''}>${escapeHtml(ar ? d.ar : d.en)} (${escapeHtml(d.eta)})</option>`
-  ).join('');
-
-  if (qZone) qZone.innerHTML = optsHtml;
-  if (mDist) mDist.innerHTML = optsHtml;
-
-  if (grid) {
-    grid.innerHTML = RIYADH_DISTRICTS.map((d, i) =>
-      `<button type="button" onclick="selectCoverageDistrict(${i})" class="zone-pill${i === selectedDistrictIndex ? ' active' : ''} px-3 py-1.5 rounded-full text-[11.5px] font-semibold">${escapeHtml(ar ? d.ar : d.en)}</button>`
-    ).join('');
-  }
+function populateDistrictSelects() {
+  const html = RIYADH_DISTRICTS.map((d) => {
+    const label = currentLang === 'ar' ? `${d.nameAr} (${d.nameEn})` : d.nameEn;
+    return `<option value="${escapeHtml(d.nameEn)}">${escapeHtml(label)}</option>`;
+  }).join('');
+  const qSel = document.getElementById('quick-zone');
+  const lSel = document.getElementById('loc-district-select');
+  if (qSel) qSel.innerHTML = html;
+  if (lSel) lSel.innerHTML = html;
 }
 
-function selectCoverageDistrict(idx) {
-  selectedDistrictIndex = idx;
-  document.querySelectorAll('#district-selector .zone-pill').forEach((p, i) => p.classList.toggle('active', i === idx));
-  const qZone = document.getElementById('quick-zone');
-  const mDist = document.getElementById('order-district-select');
-  if (qZone) qZone.value = String(idx);
-  if (mDist) mDist.value = String(idx);
+function renderDistrictPills() {
+  const wrap = document.getElementById('district-selector');
+  if (!wrap) return;
+  if (!selectedDistrictObj) selectedDistrictObj = RIYADH_DISTRICTS[0];
+  wrap.innerHTML = RIYADH_DISTRICTS.map((d) => {
+    const active = selectedDistrictObj.nameEn === d.nameEn;
+    const label = currentLang === 'ar' ? d.nameAr : d.nameEn;
+    return `<button type="button" onclick="selectDistrict('${escapeHtml(d.nameEn)}')" class="zone-pill ${active ? 'active' : ''} px-3 py-1.5 rounded-full text-xs font-semibold">${escapeHtml(label)}</button>`;
+  }).join('');
   updateCoverageCard();
 }
 
+function selectDistrict(nameEn) {
+  selectedDistrictObj = RIYADH_DISTRICTS.find((d) => d.nameEn === nameEn) || RIYADH_DISTRICTS[0];
+  renderDistrictPills();
+}
+
 function updateCoverageCard() {
-  const d = RIYADH_DISTRICTS[selectedDistrictIndex] || RIYADH_DISTRICTS[0];
-  const ar = currentLang === 'ar';
-  const nameEl = document.getElementById('cov-zone-name');
-  const etaEl = document.getElementById('cov-eta');
-  const badgeEl = document.getElementById('cov-badge');
-  if (nameEl) nameEl.textContent = ar ? d.ar : d.en;
-  if (etaEl) etaEl.textContent = d.eta;
-  if (badgeEl) badgeEl.textContent = ar ? d.badgeAr : d.badgeEn;
+  if (!selectedDistrictObj) return;
+  document.getElementById('cov-zone-name').textContent = currentLang === 'ar' ? selectedDistrictObj.nameAr : selectedDistrictObj.nameEn;
+  document.getElementById('cov-eta').textContent = selectedDistrictObj.eta;
+  document.getElementById('cov-badge').textContent = currentLang === 'ar' ? selectedDistrictObj.badgeAr : selectedDistrictObj.badgeEn;
 }
 
 function bookSelectedDistrict() {
-  applyDistrictToLocState(selectedDistrictIndex, false);
-  openOrderModal(quickServiceEn, quickServiceAr);
+  if (selectedDistrictObj) {
+    locState.district = selectedDistrictObj.nameEn;
+    locState.lat = selectedDistrictObj.lat;
+    locState.lng = selectedDistrictObj.lng;
+    locState.title = currentLang === 'ar' ? `${selectedDistrictObj.nameAr}، الرياض` : `${selectedDistrictObj.nameEn}, Riyadh`;
+    locState.sub = currentLang === 'ar' ? 'اضغط لتحديد الموقع الدقيق على الخريطة' : 'Tap to pin exact building on map';
+  }
+  openOrderModal('General Service', 'خدمة عامة');
 }
 
-/* =========================================================
-   FAQ ACCORDION
-   ========================================================= */
 function renderFaq() {
-  const wrap = document.getElementById('faq-list');
-  if (!wrap) return;
-  const ar = currentLang === 'ar';
-  wrap.innerHTML = FAQ_DATA.map((item, idx) => `
-    <div class="faq-item${idx === 0 ? ' open' : ''}">
-      <button type="button" onclick="toggleFaqItem(this)" class="w-full py-4 sm:py-5 flex items-center justify-between gap-4 text-start">
-        <span class="font-heading font-bold text-sm sm:text-[15px] text-ink">${escapeHtml(ar ? item.qAr : item.qEn)}</span>
-        <span class="faq-plus w-7 h-7 rounded-full bg-zinc-100 text-ink flex items-center justify-center shrink-0">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+  const list = document.getElementById('faq-list');
+  if (!list) return;
+  list.innerHTML = FAQ_DATA.map((item, idx) => `
+    <div class="faq-item py-4 ${idx === 0 ? 'open' : ''}">
+      <button type="button" onclick="this.parentElement.classList.toggle('open')" class="w-full flex items-center justify-between gap-4 text-start">
+        <span class="font-heading font-bold text-sm sm:text-[15px] text-ink">${escapeHtml(currentLang === 'ar' ? item.qAr : item.qEn)}</span>
+        <span class="faq-plus w-7 h-7 rounded-full bg-zincx-soft border border-zinc-200 flex items-center justify-center shrink-0 text-ink">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
         </span>
       </button>
-      <div class="faq-panel"><div><p class="pb-5 text-xs sm:text-sm text-zinc-600 leading-relaxed">${escapeHtml(ar ? item.aAr : item.aEn)}</p></div></div>
+      <div class="faq-panel">
+        <div><p class="pt-2.5 text-xs sm:text-sm text-zinc-500 leading-relaxed">${escapeHtml(currentLang === 'ar' ? item.aAr : item.aEn)}</p></div>
+      </div>
     </div>
   `).join('');
 }
 
-function toggleFaqItem(btn) {
-  const item = btn.closest('.faq-item');
-  if (!item) return;
-  const wasOpen = item.classList.contains('open');
-  document.querySelectorAll('#faq-list .faq-item').forEach(el => el.classList.remove('open'));
-  if (!wasOpen) item.classList.add('open');
-}
-
 /* =========================================================
-   BOOKING MODAL, DATES & TIME SLOTS
+   ORDER MODAL & COMPACT SELECT TIME DROPDOWN
    ========================================================= */
-function updateModalServiceLabel() {
-  const el = document.getElementById('modal-service-name');
-  if (el) el.textContent = currentLang === 'ar' ? currentServiceAr : currentServiceEn;
-}
+function openOrderModal(serviceEn, serviceAr) {
+  currentOrderService = { en: serviceEn || 'General Service', ar: serviceAr || 'خدمة عامة' };
+  const svcLabel = document.getElementById('modal-service-name');
+  if (svcLabel) svcLabel.textContent = currentLang === 'ar' ? currentOrderService.ar : currentOrderService.en;
 
-function openOrderModal(en, ar) {
-  currentServiceEn = en || 'General Service';
-  currentServiceAr = ar || 'خدمة عامة';
-  updateModalServiceLabel();
-  document.getElementById('order-loc-card')?.classList.remove('loc-error');
+  const dateInput = document.getElementById('order-date');
+  if (dateInput && !dateInput.value) dateInput.value = getRiyadhDateISO(0);
+  if (!document.getElementById('order-type').value) selectServiceType('Standard');
 
-  if (!document.getElementById('order-date').value) {
-    pickDateOffset(0);
-  }
-  updateLocationSummaryUI();
   updateSlotSummaryBadge();
-  document.getElementById('order-modal').classList.add('show');
+  updateOrderLocationCard();
+
+  const modal = document.getElementById('order-modal');
+  modal?.classList.add('show');
   document.body.style.overflow = 'hidden';
 }
 
 function closeOrderModal() {
-  document.getElementById('order-modal').classList.remove('show');
-  if (!document.getElementById('loc-map-modal').classList.contains('show') &&
-      !document.getElementById('loc-details-modal').classList.contains('show')) {
-    document.body.style.overflow = '';
-  }
+  document.getElementById('order-modal')?.classList.remove('show');
+  document.body.style.overflow = '';
 }
 
 function selectServiceType(type) {
@@ -2943,745 +2969,468 @@ function selectServiceType(type) {
   if (isEmerg) {
     document.getElementById('order-time').value = 'ASAP';
   } else {
-    const activeSlot = document.querySelector('#time-slot-grid .qd-tile.active');
-    document.getElementById('order-time').value = activeSlot ? activeSlot.getAttribute('data-slot') : '5 - 7 AM';
+    const sel = document.getElementById('order-time-select');
+    document.getElementById('order-time').value = sel ? sel.value : '5 - 7 AM';
   }
   updateSlotSummaryBadge();
 }
 
-function pickDateOffset(days) {
+function onTimeSlotSelectChange(val) {
+  document.getElementById('order-time').value = val || '5 - 7 AM';
+  updateSlotSummaryBadge();
+}
+
+function pickDateOffset(offset) {
   const dateInput = document.getElementById('order-date');
-  if (!dateInput) return;
-  dateInput.min = getRiyadhDateISO(0);
-  dateInput.value = getRiyadhDateISO(days);
-  [0, 1, 2].forEach(i => document.getElementById(`date-chip-${i}`)?.classList.toggle('active', i === days));
+  if (dateInput) dateInput.value = getRiyadhDateISO(offset);
+  [0, 1, 2].forEach((i) => {
+    document.getElementById(`date-chip-${i}`)?.classList.toggle('active', i === offset);
+  });
   updateSlotSummaryBadge();
 }
 
 function onManualDateChange() {
   const val = document.getElementById('order-date')?.value;
-  [0, 1, 2].forEach(i => document.getElementById(`date-chip-${i}`)?.classList.toggle('active', val === getRiyadhDateISO(i)));
-  updateSlotSummaryBadge();
-}
-
-function selectTimeSlot(btn) {
-  document.querySelectorAll('#time-slot-grid .qd-tile').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  document.getElementById('order-time').value = btn.getAttribute('data-slot') || '5 - 7 AM';
+  [0, 1, 2].forEach((i) => {
+    document.getElementById(`date-chip-${i}`)?.classList.toggle('active', val === getRiyadhDateISO(i));
+  });
   updateSlotSummaryBadge();
 }
 
 function updateSlotSummaryBadge() {
   const badge = document.getElementById('slot-summary-badge');
+  if (!badge) return;
   const d = document.getElementById('order-date')?.value || getRiyadhDateISO(0);
   const t = document.getElementById('order-time')?.value || '5 - 7 AM';
-  if (badge) badge.textContent = `${d} • ${t}`;
+  badge.textContent = `${d} • ${t}`;
 }
 
 /* =========================================================
-   LEAFLET MAP PIN PICKER + GPS + NOMINATIM + ADDRESS SHEET
+   LEAFLET MAP PIN PICKER & ADDRESS DETAILS SHEET
    ========================================================= */
-let orderMap = null;
-let orderAccuracyCircle = null;
-let orderGpsMarker = null;
-let revGeocodeTimer = null;
-let revAbortCtrl = null;
-let searchDebounceTimer = null;
-let searchAbortCtrl = null;
-let skipNextMoveReverse = false;
+let altohaMap = null;
+let locSearchTimer = null;
+let locReverseTimer = null;
 
 const locState = {
   isPinned: false,
-  lat: RIYADH_DISTRICTS[0].lat,
-  lng: RIYADH_DISTRICTS[0].lng,
-  accuracyMeters: null,
-  title: 'Al Naseem Al Sharqi',
-  subtitle: 'Riyadh - Saudi Arabia - حي النسيم الشرقي',
-  districtIdx: 0,
-  addressType: 'Home',
-  aptVilla: '',
-  nationalAddress: '',
-  directions: '',
-  nickname: '',
-  receiverName: '',
-  receiverPhone: ''
+  lat: 24.7254,
+  lng: 46.8226,
+  title: 'An Naseem, Riyadh',
+  sub: 'Move map pin to your building entrance',
+  placeType: 'Home',
+  district: 'An Naseem',
+  building: '',
+  apt: '',
+  nationalCode: '',
+  note: ''
 };
 
-function loadSavedLocation() {
-  try {
-    const raw = localStorage.getItem(STORAGE_LOC_KEY);
-    if (!raw) return;
-    const saved = JSON.parse(raw);
-    if (saved && typeof saved.lat === 'number' && typeof saved.lng === 'number') {
-      Object.assign(locState, saved);
-      selectedDistrictIndex = Number.isInteger(saved.districtIdx) ? saved.districtIdx : 0;
-    }
-  } catch (e) {}
-}
-
-function persistLocation() {
-  try {
-    localStorage.setItem(STORAGE_LOC_KEY, JSON.stringify(locState));
-  } catch (e) {}
-}
-
 function buildFullAddressString() {
-  const dist = RIYADH_DISTRICTS[locState.districtIdx] || RIYADH_DISTRICTS[0];
-  const distLabel = currentLang === 'ar' ? dist.ar : dist.en;
   const parts = [];
-  if (locState.nickname) parts.push(locState.nickname);
-  if (locState.addressType) parts.push(locState.addressType);
-  if (locState.aptVilla) parts.push(`Apt/Villa: ${locState.aptVilla}`);
-  if (locState.nationalAddress) parts.push(locState.nationalAddress.toUpperCase());
-  if (locState.title) parts.push(locState.title);
-  else parts.push(distLabel);
-  if (locState.directions) parts.push(`(${locState.directions})`);
-  return parts.join(', ');
+  if (locState.district) parts.push(locState.district);
+  if (locState.building) parts.push(locState.building);
+  if (locState.apt) parts.push(locState.apt);
+  if (locState.nationalCode) parts.push(locState.nationalCode);
+  if (locState.note) parts.push(locState.note);
+  return parts.length ? parts.join(', ') : `${locState.title} (${locState.lat.toFixed(5)}, ${locState.lng.toFixed(5)})`;
 }
 
-function updateLocationSummaryUI() {
+function updateOrderLocationCard() {
+  const card = document.getElementById('order-loc-card');
   const titleEl = document.getElementById('order-loc-title');
   const subEl = document.getElementById('order-loc-sub');
-  const actionEl = document.getElementById('order-loc-action-label');
   const hiddenInput = document.getElementById('order-address');
-  const ar = currentLang === 'ar';
+  if (!titleEl || !subEl) return;
 
   if (locState.isPinned) {
-    const headParts = [];
-    if (locState.nickname) headParts.push(locState.nickname);
-    else headParts.push(locState.addressType || (ar ? 'موقع محدد' : 'Pinned Location'));
-    if (locState.title) headParts.push(locState.title);
-    if (titleEl) titleEl.textContent = headParts.join(' • ');
-
-    const subParts = [];
-    if (locState.aptVilla) subParts.push(`#${locState.aptVilla}`);
-    if (locState.nationalAddress) subParts.push(locState.nationalAddress.toUpperCase());
-    if (subParts.length === 0) subParts.push(locState.subtitle);
-    if (subEl) subEl.textContent = subParts.join(' • ');
-
-    if (actionEl) actionEl.textContent = ar ? 'تعديل' : 'Edit';
+    card?.classList.remove('loc-error');
+    titleEl.textContent = `${locState.placeType} • ${locState.district}`;
+    subEl.textContent = buildFullAddressString();
     if (hiddenInput) hiddenInput.value = buildFullAddressString();
   } else {
-    if (titleEl) titleEl.textContent = ar ? 'حدد الموقع الدقيق على الخريطة' : 'Pin exact location on map';
-    if (subEl) subEl.textContent = ar ? 'موقع GPS • العنوان الوطني • رقم الشقة أو الفيلا' : 'Live GPS • National Address • Apt / Villa';
-    if (actionEl) actionEl.textContent = ar ? 'تحديد' : 'Pin / Edit';
-    if (hiddenInput) hiddenInput.value = '';
-  }
-
-  // Sync Screen 1 & Screen 2 labels
-  const mTitle = document.getElementById('map-card-title');
-  const mSub = document.getElementById('map-card-sub');
-  const dTitle = document.getElementById('details-preview-title');
-  const dSub = document.getElementById('details-preview-sub');
-  if (mTitle) mTitle.textContent = locState.title || `${locState.lat.toFixed(5)}, ${locState.lng.toFixed(5)}`;
-  if (mSub) mSub.textContent = locState.subtitle || 'Riyadh - Saudi Arabia';
-  if (dTitle) dTitle.textContent = locState.title || `${locState.lat.toFixed(5)}, ${locState.lng.toFixed(5)}`;
-  if (dSub) dSub.textContent = locState.subtitle || 'Riyadh - Saudi Arabia';
-}
-
-function getPinLatLng() {
-  if (!orderMap) return { lat: locState.lat, lng: locState.lng };
-  const sz = orderMap.getSize();
-  const ll = orderMap.containerPointToLatLng([sz.x / 2, sz.y / 2 - PIN_VERTICAL_OFFSET_PX]);
-  return { lat: ll.lat, lng: ll.lng };
-}
-
-function panMapPinTo(lat, lng, zoom = 17, animate = true) {
-  if (!orderMap) return;
-  const z = zoom || orderMap.getZoom();
-  const targetPt = orderMap.project([lat, lng], z);
-  const shiftedCenter = orderMap.unproject([targetPt.x, targetPt.y + PIN_VERTICAL_OFFSET_PX], z);
-  skipNextMoveReverse = true;
-  orderMap.setView(shiftedCenter, z, { animate });
-}
-
-function ensureOrderMapInitialized() {
-  const container = document.getElementById('altoha-order-map');
-  if (!container || typeof L === 'undefined') return;
-  container.setAttribute('dir', 'ltr');
-
-  if (!orderMap) {
-    orderMap = L.map('altoha-order-map', {
-      zoomControl: false,
-      attributionControl: true
-    }).setView([locState.lat, locState.lng], 16);
-
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '© OSM'
-    }).addTo(orderMap);
-
-    const markerEl = document.getElementById('loc-center-marker');
-    orderMap.on('movestart', () => {
-      if (markerEl) markerEl.classList.add('is-dragging');
-      document.getElementById('loc-search-results')?.classList.remove('open');
-    });
-
-    orderMap.on('moveend', () => {
-      if (markerEl) markerEl.classList.remove('is-dragging');
-      const pt = getPinLatLng();
-      locState.lat = pt.lat;
-      locState.lng = pt.lng;
-      if (skipNextMoveReverse) {
-        skipNextMoveReverse = false;
-        return;
-      }
-      scheduleReverseGeocode(pt.lat, pt.lng);
-    });
+    titleEl.textContent = currentLang === 'ar' ? 'حدد الموقع الدقيق على الخريطة' : 'Pin exact location on map';
+    subEl.textContent = currentLang === 'ar' ? 'موقع GPS • العنوان الوطني • رقم الشقة أو الفيلا' : 'Live GPS • National Address • Apt / Villa';
   }
 }
 
 function openLocationPicker(mode = 'map') {
-  document.getElementById('order-loc-card')?.classList.remove('loc-error');
   const mapModal = document.getElementById('loc-map-modal');
-  const detailsModal = document.getElementById('loc-details-modal');
-
-  if (mode === 'details') {
-    detailsModal.classList.add('show');
-    syncDetailsFormFromState();
-  } else {
-    detailsModal.classList.remove('show');
-    mapModal.classList.add('show');
-    ensureOrderMapInitialized();
-    setTimeout(() => {
-      if (orderMap) {
-        orderMap.invalidateSize();
-        panMapPinTo(locState.lat, locState.lng, 16, false);
-        if (!locState.isPinned) scheduleReverseGeocode(locState.lat, locState.lng);
-      }
-    }, 100);
-    setTimeout(() => orderMap && orderMap.invalidateSize(), 300);
-  }
-  document.body.style.overflow = 'hidden';
+  mapModal.classList.add('show');
+  if (!altohaMap) initOrderMap();
+  setTimeout(() => {
+    altohaMap?.invalidateSize();
+    altohaMap?.setView([locState.lat, locState.lng], 16, { animate: false });
+    updateMapAddrReadout();
+  }, 160);
 }
 
-function closeLocationPicker() {
-  document.getElementById('loc-map-modal').classList.remove('show');
-  document.getElementById('loc-details-modal').classList.remove('show');
-  document.getElementById('loc-search-results')?.classList.remove('open');
-  if (!document.getElementById('order-modal').classList.contains('show')) {
-    document.body.style.overflow = '';
-  }
+function closeLocationMap() {
+  document.getElementById('loc-map-modal')?.classList.remove('show');
 }
 
-function applyDistrictToLocState(idx, triggerReverse = false) {
-  const d = RIYADH_DISTRICTS[idx];
-  if (!d) return;
-  locState.districtIdx = idx;
-  if (!locState.isPinned || triggerReverse) {
-    locState.lat = d.lat;
-    locState.lng = d.lng;
-    locState.title = currentLang === 'ar' ? d.ar : d.en;
-    locState.subtitle = currentLang === 'ar' ? `الرياض - المملكة العربية السعودية - ${d.en}` : `Riyadh - Saudi Arabia - ${d.ar}`;
-  }
-  updateLocationSummaryUI();
-}
+function initOrderMap() {
+  if (typeof L === 'undefined') return;
+  altohaMap = L.map('altoha-order-map', { zoomControl: false }).setView([locState.lat, locState.lng], 15);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; OpenStreetMap'
+  }).addTo(altohaMap);
 
-function onModalDistrictSelect() {
-  const sel = document.getElementById('order-district-select');
-  const idx = parseInt(sel?.value || '0', 10);
-  if (Number.isNaN(idx) || !RIYADH_DISTRICTS[idx]) return;
-  selectedDistrictIndex = idx;
-  locState.districtIdx = idx;
-  const d = RIYADH_DISTRICTS[idx];
-  // Move map coordinates only if user hasn't manually pinned something close
-  locState.lat = d.lat;
-  locState.lng = d.lng;
-  locState.title = currentLang === 'ar' ? d.ar : d.en;
-  locState.subtitle = `Riyadh - Saudi Arabia - ${currentLang === 'ar' ? d.en : d.ar}`;
-  updateLocationSummaryUI();
-  updateCoverageCard();
-  if (orderMap) panMapPinTo(d.lat, d.lng, 15, false);
-}
-
-function nearestDistrictIndex(lat, lng) {
-  let bestIdx = 0;
-  let bestDist = Infinity;
-  RIYADH_DISTRICTS.forEach((d, i) => {
-    const dx = d.lat - lat;
-    const dy = d.lng - lng;
-    const dist = dx * dx + dy * dy;
-    if (dist < bestDist) { bestDist = dist; bestIdx = i; }
+  const markerEl = document.getElementById('loc-center-marker');
+  altohaMap.on('movestart', () => markerEl?.classList.add('is-dragging'));
+  altohaMap.on('moveend', () => {
+    markerEl?.classList.remove('is-dragging');
+    const c = altohaMap.getCenter();
+    locState.lat = Number(c.lat.toFixed(6));
+    locState.lng = Number(c.lng.toFixed(6));
+    updateMapAddrReadout();
+    clearTimeout(locReverseTimer);
+    locReverseTimer = setTimeout(() => reverseGeocode(locState.lat, locState.lng), 500);
   });
-  return bestIdx;
 }
 
-function scheduleReverseGeocode(lat, lng) {
-  clearTimeout(revGeocodeTimer);
-  const titleEl = document.getElementById('map-card-title');
-  if (titleEl) titleEl.textContent = currentLang === 'ar' ? 'جاري تحديد العنوان...' : 'Pinpointing address...';
-  revGeocodeTimer = setTimeout(() => reverseGeocodeLatLng(lat, lng), 420);
+function updateMapAddrReadout() {
+  document.getElementById('map-addr-title').textContent = locState.title;
+  document.getElementById('map-addr-sub').textContent = locState.sub;
+  document.getElementById('map-addr-coords').textContent = `${locState.lat.toFixed(5)}, ${locState.lng.toFixed(5)}`;
 }
 
-async function reverseGeocodeLatLng(lat, lng) {
-  if (revAbortCtrl) revAbortCtrl.abort();
-  revAbortCtrl = new AbortController();
-  const nearIdx = nearestDistrictIndex(lat, lng);
-  locState.districtIdx = nearIdx;
-
+async function reverseGeocode(lat, lng) {
   try {
-    const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}&zoom=18&addressdetails=1&accept-language=${currentLang === 'ar' ? 'ar,en' : 'en,ar'}`;
-    const res = await fetch(url, { signal: revAbortCtrl.signal });
-    if (!res.ok) throw new Error('Reverse lookup failed');
+    const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&accept-language=${currentLang}`);
+    if (!res.ok) return;
     const data = await res.json();
     const addr = data.address || {};
-
-    const road = addr.road || addr.street || addr.pedestrian || addr.neighbourhood || addr.suburb || '';
-    const house = addr.house_number || addr.building || '';
-    const area = addr.suburb || addr.quarter || addr.city_district || addr.neighbourhood || RIYADH_DISTRICTS[nearIdx].en;
-    const city = addr.city || addr.town || addr.state || 'Riyadh';
-    const postcode = addr.postcode || '';
-
-    locState.title = [house, road].filter(Boolean).join(' ') || area || `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
-    locState.subtitle = [area, city, postcode, 'Saudi Arabia'].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(' - ');
-  } catch (err) {
-    if (err.name === 'AbortError') return;
-    const d = RIYADH_DISTRICTS[nearIdx];
-    locState.title = `${currentLang === 'ar' ? d.ar : d.en} (${lat.toFixed(5)}, ${lng.toFixed(5)})`;
-    locState.subtitle = `Riyadh - Saudi Arabia`;
-  }
-  updateLocationSummaryUI();
-}
-
-function captureOrderGpsLocation() {
-  const btnText = document.getElementById('loc-gps-btn-text');
-  const accEl = document.getElementById('map-card-accuracy');
-  if (!navigator.geolocation) {
-    showToast('GPS not supported on this device', 'الموقع غير مدعوم في جهازك', true);
-    return;
-  }
-  if (btnText) btnText.textContent = currentLang === 'ar' ? 'جاري التحديد...' : 'Locating...';
-
-  navigator.geolocation.getCurrentPosition(
-    (pos) => {
-      const { latitude, longitude, accuracy } = pos.coords;
-      locState.lat = latitude;
-      locState.lng = longitude;
-      locState.accuracyMeters = Math.round(accuracy || 0);
-      locState.isPinned = true;
-
-      ensureOrderMapInitialized();
-      if (orderMap) {
-        if (orderAccuracyCircle) orderMap.removeLayer(orderAccuracyCircle);
-        if (orderGpsMarker) orderMap.removeLayer(orderGpsMarker);
-        orderAccuracyCircle = L.circle([latitude, longitude], {
-          radius: Math.min(accuracy || 25, 250),
-          color: '#3B82F6',
-          fillColor: '#3B82F6',
-          fillOpacity: 0.14,
-          weight: 1.5
-        }).addTo(orderMap);
-        orderGpsMarker = L.circleMarker([latitude, longitude], {
-          radius: 6,
-          fillColor: '#2563EB',
-          color: '#FFFFFF',
-          weight: 2,
-          fillOpacity: 1
-        }).addTo(orderMap);
-        panMapPinTo(latitude, longitude, 17, true);
-      }
-
-      if (accEl) {
-        accEl.textContent = currentLang === 'ar'
-          ? `دقة GPS: ±${locState.accuracyMeters} متر`
-          : `GPS accuracy: ±${locState.accuracyMeters}m`;
-        accEl.classList.remove('hidden');
-      }
-      if (btnText) btnText.textContent = currentLang === 'ar' ? 'موقعي الحالي' : 'Current location';
-      reverseGeocodeLatLng(latitude, longitude);
-      showToast('Live GPS captured', 'تم تحديد موقعك بدقة');
-    },
-    () => {
-      if (btnText) btnText.textContent = currentLang === 'ar' ? 'موقعي الحالي' : 'Current location';
-      showToast('Enable GPS permission or drag the pin', 'يرجى تفعيل صلاحية الموقع أو تحريك الدبوس', true);
-    },
-    { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
-  );
-}
-
-function onLocSearchInput() {
-  clearTimeout(searchDebounceTimer);
-  const q = document.getElementById('loc-search-input')?.value.trim() || '';
-  if (q.length < 3) {
-    document.getElementById('loc-search-results')?.classList.remove('open');
-    return;
-  }
-  searchDebounceTimer = setTimeout(() => runLocSearch(false), 380);
-}
-
-async function runLocSearch(force) {
-  const q = document.getElementById('loc-search-input')?.value.trim() || '';
-  const box = document.getElementById('loc-search-results');
-  if (!box) return;
-  if (!q || (!force && q.length < 3)) return;
-
-  if (searchAbortCtrl) searchAbortCtrl.abort();
-  searchAbortCtrl = new AbortController();
-
-  box.innerHTML = `<div class="p-3 text-xs text-zinc-500 text-center">${currentLang === 'ar' ? 'جاري البحث...' : 'Searching Riyadh...'}</div>`;
-  box.classList.add('open');
-
-  try {
-    const query = /riyadh|الرياض/i.test(q) ? q : `${q}, Riyadh`;
-    const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&q=${encodeURIComponent(query)}&countrycodes=sa&limit=6&viewbox=46.30,25.15,47.15,24.30&accept-language=${currentLang === 'ar' ? 'ar,en' : 'en,ar'}`;
-    const res = await fetch(url, { signal: searchAbortCtrl.signal });
-    const rows = await res.json();
-
-    if (!Array.isArray(rows) || rows.length === 0) {
-      box.innerHTML = `<div class="p-3 text-xs text-zinc-500 text-center">${currentLang === 'ar' ? 'لا توجد نتائج مطابقة' : 'No matching places found'}</div>`;
-      return;
+    locState.title = addr.suburb || addr.neighbourhood || addr.road || 'Riyadh';
+    locState.sub = data.display_name || `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+    if (addr.suburb) {
+      const found = RIYADH_DISTRICTS.find((d) => addr.suburb.toLowerCase().includes(d.nameEn.toLowerCase()));
+      if (found) locState.district = found.nameEn;
     }
-
-    box.innerHTML = rows.map((r, i) => {
-      const title = escapeHtml((r.name || r.display_name.split(',')[0] || '').trim());
-      const full = escapeHtml(r.display_name || '');
-      return `<button type="button" class="loc-search-item" onclick='pickSearchResult(${JSON.stringify({
-        lat: parseFloat(r.lat),
-        lng: parseFloat(r.lon),
-        title: (r.name || r.display_name.split(',')[0] || '').trim(),
-        sub: (r.display_name || '').split(',').slice(1, 4).join(' - ').trim()
-      })})'>
-        <svg class="w-4 h-4 text-ink mt-0.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
-        <span class="min-w-0 flex-1"><span class="block font-bold text-[#181822] truncate">${title}</span><span class="block text-[11px] text-zinc-500 truncate">${full}</span></span>
-      </button>`;
-    }).join('');
-  } catch (err) {
-    if (err.name === 'AbortError') return;
-    box.innerHTML = `<div class="p-3 text-xs text-zinc-500 text-center">${currentLang === 'ar' ? 'تعذر البحث الآن' : 'Search unavailable — drag pin manually'}</div>`;
-  }
+    updateMapAddrReadout();
+  } catch (_) {}
 }
 
-function pickSearchResult(item) {
-  if (!item || Number.isNaN(item.lat) || Number.isNaN(item.lng)) return;
-  locState.lat = item.lat;
-  locState.lng = item.lng;
-  locState.title = item.title || `${item.lat.toFixed(5)}, ${item.lng.toFixed(5)}`;
-  locState.subtitle = item.sub || 'Riyadh - Saudi Arabia';
-  locState.districtIdx = nearestDistrictIndex(item.lat, item.lng);
-  locState.isPinned = true;
+function locateUserOnOrderMap(showFeedback = false) {
+  if (!navigator.geolocation) {
+    showToast('GPS not supported', 'الموقع غير مدعوم', true);
+    return;
+  }
+  if (showFeedback) showToast('Getting live GPS...', 'جاري تحديد موقعك...');
+  navigator.geolocation.getCurrentPosition((pos) => {
+    locState.lat = Number(pos.coords.latitude.toFixed(6));
+    locState.lng = Number(pos.coords.longitude.toFixed(6));
+    altohaMap?.setView([locState.lat, locState.lng], 17, { animate: true });
+    reverseGeocode(locState.lat, locState.lng);
+    if (showFeedback) showToast('GPS pinned', 'تم تحديد موقعك');
+  }, () => {
+    showToast('Please enable GPS permission', 'يرجى تفعيل صلاحية الموقع', true);
+  }, { enableHighAccuracy: true, timeout: 10000 });
+}
+
+function onLocSearchInput(val) {
+  const clearBtn = document.getElementById('loc-search-clear');
+  const resultsEl = document.getElementById('loc-search-results');
+  clearBtn?.classList.toggle('hidden', !val.trim());
+  clearTimeout(locSearchTimer);
+  if (!val.trim()) {
+    resultsEl?.classList.remove('open');
+    return;
+  }
+  locSearchTimer = setTimeout(async () => {
+    const q = encodeURIComponent(`${val.trim()}, Riyadh, Saudi Arabia`);
+    try {
+      const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=5&q=${q}`);
+      const list = await res.json();
+      if (!Array.isArray(list) || list.length === 0) {
+        resultsEl.innerHTML = `<div class="p-3 text-xs text-zinc-500 text-center">No results found</div>`;
+      } else {
+        resultsEl.innerHTML = list.map((it) => `
+          <button type="button" class="loc-search-item" onclick="pickSearchResult(${Number(it.lat)}, ${Number(it.lon)}, '${escapeHtml(it.display_name).replace(/'/g, '')}')">
+            <svg class="w-4 h-4 text-zinc-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+            <span class="line-clamp-2">${escapeHtml(it.display_name)}</span>
+          </button>`).join('');
+      }
+      resultsEl.classList.add('open');
+    } catch (_) {}
+  }, 420);
+}
+
+function pickSearchResult(lat, lng, label) {
+  locState.lat = Number(lat.toFixed(6));
+  locState.lng = Number(lng.toFixed(6));
+  locState.title = label.split(',')[0] || 'Riyadh';
+  locState.sub = label;
+  altohaMap?.setView([locState.lat, locState.lng], 17, { animate: true });
+  updateMapAddrReadout();
   document.getElementById('loc-search-results')?.classList.remove('open');
-  document.getElementById('loc-search-input').value = item.title || '';
-  updateLocationSummaryUI();
-  panMapPinTo(item.lat, item.lng, 17, true);
 }
 
-function syncDetailsFormFromState() {
-  selectAddressType(locState.addressType || 'Home');
-  const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
-  setVal('loc-apt', locState.aptVilla);
-  setVal('loc-national', locState.nationalAddress);
-  setVal('loc-directions', locState.directions);
-  setVal('loc-nickname', locState.nickname);
-  setVal('loc-receiver-name', locState.receiverName);
-  setVal('loc-receiver-phone', locState.receiverPhone);
-  const sel = document.getElementById('order-district-select');
-  if (sel) sel.value = String(locState.districtIdx);
-  updateLocationSummaryUI();
+function clearLocSearch() {
+  const inp = document.getElementById('loc-search-input');
+  if (inp) inp.value = '';
+  document.getElementById('loc-search-clear')?.classList.add('hidden');
+  document.getElementById('loc-search-results')?.classList.remove('open');
 }
 
-function openAddressDetailsSheet() {
-  // Commit exact pin coordinates from Screen 1
-  if (orderMap) {
-    const pt = getPinLatLng();
-    locState.lat = pt.lat;
-    locState.lng = pt.lng;
-  }
+function confirmMapPinAndOpenDetails() {
+  document.getElementById('details-addr-title').textContent = locState.title;
+  document.getElementById('details-addr-sub').textContent = `${locState.lat.toFixed(5)}, ${locState.lng.toFixed(5)}`;
+  const dSel = document.getElementById('loc-district-select');
+  if (dSel && locState.district) dSel.value = locState.district;
+  document.getElementById('loc-map-modal')?.classList.remove('show');
+  document.getElementById('loc-details-modal')?.classList.add('show');
+}
+
+function backToMapFromDetails() {
+  document.getElementById('loc-details-modal')?.classList.remove('show');
+  openLocationPicker('map');
+}
+
+function closeLocationDetails() {
+  document.getElementById('loc-details-modal')?.classList.remove('show');
+}
+
+function selectLocType(type, btn) {
+  locState.placeType = type;
+  document.querySelectorAll('.loc-type-pill').forEach((b) => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function saveLocationDetails() {
+  locState.district = document.getElementById('loc-district-select')?.value || 'An Naseem';
+  locState.building = (document.getElementById('loc-bldg-input')?.value || '').trim();
+  locState.apt = (document.getElementById('loc-apt-input')?.value || '').trim();
+  locState.nationalCode = (document.getElementById('loc-national-input')?.value || '').trim().toUpperCase();
+  locState.note = (document.getElementById('loc-note-input')?.value || '').trim();
   locState.isPinned = true;
-  syncDetailsFormFromState();
-  document.getElementById('loc-details-modal').classList.add('show');
-}
-
-function backToMapPicker() {
-  document.getElementById('loc-details-modal').classList.remove('show');
-  document.getElementById('loc-map-modal').classList.add('show');
-  setTimeout(() => orderMap && orderMap.invalidateSize(), 100);
-}
-
-function selectAddressType(type) {
-  locState.addressType = type;
-  document.querySelectorAll('#loc-type-group .loc-type-pill').forEach(btn => {
-    btn.classList.toggle('active', btn.getAttribute('data-addr-type') === type);
-  });
-}
-
-function toggleReceiverFields() {
-  document.getElementById('loc-receiver-fields')?.classList.toggle('hidden');
-}
-
-function saveAddressDetails() {
-  locState.aptVilla = (document.getElementById('loc-apt')?.value || '').trim();
-  locState.nationalAddress = (document.getElementById('loc-national')?.value || '').trim().toUpperCase();
-  locState.directions = (document.getElementById('loc-directions')?.value || '').trim();
-  locState.nickname = (document.getElementById('loc-nickname')?.value || '').trim();
-  locState.receiverName = (document.getElementById('loc-receiver-name')?.value || '').trim();
-  locState.receiverPhone = (document.getElementById('loc-receiver-phone')?.value || '').trim();
-  const selIdx = parseInt(document.getElementById('order-district-select')?.value || String(locState.districtIdx), 10);
-  if (!Number.isNaN(selIdx)) locState.districtIdx = selIdx;
-  locState.isPinned = true;
-
-  persistLocation();
-  updateLocationSummaryUI();
-  document.getElementById('order-loc-card')?.classList.remove('loc-error');
-  document.getElementById('loc-details-modal').classList.remove('show');
-  document.getElementById('loc-map-modal').classList.remove('show');
-  showToast('Address saved', 'تم حفظ العنوان بنجاح');
+  closeLocationDetails();
+  updateOrderLocationCard();
+  showToast('Location saved', 'تم حفظ الموقع');
 }
 
 /* =========================================================
-   ORDER SUBMISSION, FIREBASE BACKEND SYNC & HISTORY
+   PROCESS ORDER & ORDER HISTORY
    ========================================================= */
 function loadOrders() {
-  try {
-    const raw = localStorage.getItem(STORAGE_ORDERS_KEY);
-    const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed : [];
-  } catch (e) { return []; }
+  try { return JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]'); } catch (_) { return []; }
 }
-
 function saveOrders(list) {
-  try { localStorage.setItem(STORAGE_ORDERS_KEY, JSON.stringify(list)); } catch (e) {}
-  updateHistoryBadges(list.length);
+  localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(list));
+  updateHistoryBadges();
 }
-
-function updateHistoryBadges(count) {
-  const hb = document.getElementById('header-history-badge');
-  const db = document.getElementById('drawer-history-badge');
-  if (hb) {
-    hb.textContent = String(count);
-    hb.classList.toggle('hidden', count === 0);
+function updateHistoryBadges() {
+  const count = loadOrders().length;
+  const hBadge = document.getElementById('header-history-badge');
+  const dBadge = document.getElementById('drawer-history-badge');
+  if (hBadge) {
+    hBadge.textContent = count;
+    hBadge.classList.toggle('hidden', count === 0);
   }
-  if (db) db.textContent = String(count);
+  if (dBadge) dBadge.textContent = count;
 }
 
 async function processOrder(e) {
   e.preventDefault();
   const name = (document.getElementById('order-name')?.value || '').trim();
   const phone = (document.getElementById('order-phone')?.value || '').trim();
-  const orderType = document.getElementById('order-type')?.value || 'Standard';
+  const priority = document.getElementById('order-type')?.value || 'Standard';
   const dateVal = document.getElementById('order-date')?.value || getRiyadhDateISO(0);
   const timeVal = document.getElementById('order-time')?.value || '5 - 7 AM';
-  const addrCard = document.getElementById('order-loc-card');
 
   if (!locState.isPinned) {
-    addrCard?.classList.add('loc-error');
-    showToast('Please pin your location on the map first', 'يرجى تحديد موقعك على الخريطة أولاً', true);
+    document.getElementById('order-loc-card')?.classList.add('loc-error');
+    showToast('Please pin your location on the map', 'يرجى تحديد موقعك على الخريطة', true);
     openLocationPicker('map');
     return;
   }
 
-  const submitBtn = e.target.querySelector('button[type="submit"]');
-  const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
-  if (submitBtn) {
-    submitBtn.disabled = true;
-    submitBtn.innerHTML = `<span class="inline-flex items-center justify-center gap-2"><span class="spinner"></span><span>${currentLang === 'ar' ? 'جاري التأكيد...' : 'Confirming...'}</span></span>`;
-  }
-
-  const dist = RIYADH_DISTRICTS[locState.districtIdx] || RIYADH_DISTRICTS[0];
   const orderId = `ALTOHA-${Math.floor(100000 + Math.random() * 900000)}`;
   const fullAddr = buildFullAddressString();
-  const googleMapsUrl = `https://www.google.com/maps?q=${locState.lat.toFixed(6)},${locState.lng.toFixed(6)}`;
+  const googleMapsUrl = `https://www.google.com/maps?q=${locState.lat},${locState.lng}`;
 
   const payload = {
     orderId,
     source: 'website',
-    service: currentLang === 'ar' ? currentServiceAr : currentServiceEn,
-    serviceEn: currentServiceEn,
-    serviceAr: currentServiceAr,
+    service: currentOrderService.en,
+    serviceEn: currentOrderService.en,
+    serviceAr: currentOrderService.ar,
     customerName: name,
     phone,
-    priority: orderType,
+    priority,
     date: dateVal,
     timeSlot: timeVal,
     schedule: `${dateVal} (${timeVal})`,
     address: fullAddr,
-    district: currentLang === 'ar' ? dist.ar : dist.en,
-    districtEn: dist.en,
-    districtAr: dist.ar,
+    district: locState.district,
     location: {
-      lat: Number(locState.lat.toFixed(6)),
-      lng: Number(locState.lng.toFixed(6)),
-      accuracyMeters: locState.accuracyMeters,
+      lat: locState.lat,
+      lng: locState.lng,
+      placeType: locState.placeType,
+      building: locState.building,
+      apt: locState.apt,
+      nationalCode: locState.nationalCode,
+      note: locState.note,
       googleMapsUrl,
-      addressType: locState.addressType,
-      aptVilla: locState.aptVilla,
-      nationalAddress: locState.nationalAddress,
-      directions: locState.directions,
-      nickname: locState.nickname,
-      title: locState.title,
-      subtitle: locState.subtitle,
-      fullAddress: fullAddr,
-      receiverName: locState.receiverName,
-      receiverPhone: locState.receiverPhone
+      fullAddress: fullAddr
     },
     lang: currentLang,
     createdAt: new Date().toISOString()
   };
 
-  // Non-blocking sync to Render/Firestore backend (timeout-safe)
   try {
-    const ctrl = new AbortController();
-    const tId = setTimeout(() => ctrl.abort(), 5000);
     await fetch(`${ALTOHA_API_BASE}/api/orders`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-      signal: ctrl.signal
+      body: JSON.stringify(payload)
     });
-    clearTimeout(tId);
   } catch (err) {
-    // Still confirm locally + WhatsApp even if Render is sleeping/offline
-    console.warn('Order backend sync warning:', err?.message || err);
+    console.warn('Order sync warning:', err?.message || err);
   }
 
-  // Save in local history
   const orders = loadOrders();
   orders.unshift(payload);
   saveOrders(orders.slice(0, 50));
 
-  // Populate Ticket Modal
-  document.getElementById('confirmed-order-id').textContent = `#${orderId}`;
-  document.getElementById('confirmed-service-name').textContent = currentLang === 'ar' ? currentServiceAr : currentServiceEn;
-  document.getElementById('confirmed-order-type').textContent = orderType === 'Emergency'
-    ? (currentLang === 'ar' ? 'طوارئ (فوري)' : 'Emergency (ASAP)')
-    : (currentLang === 'ar' ? 'عادي' : 'Standard');
-  document.getElementById('confirmed-order-schedule').textContent = `${dateVal} • ${timeVal}`;
-  document.getElementById('confirmed-order-location').textContent = fullAddr;
-
-  const waLines = [
-    `*AL-TOHA SERVICE ORDER*`,
-    `Order ID: #${orderId}`,
-    `Service: ${currentServiceEn}`,
-    `Priority: ${orderType}`,
-    `Schedule: ${dateVal} | ${timeVal}`,
-    `Name: ${name}`,
-    `Phone: ${phone}`,
-    `Address (${locState.addressType}): ${fullAddr}`,
-    locState.nationalAddress ? `National Address: ${locState.nationalAddress}` : '',
-    locState.aptVilla ? `Apt/Villa: ${locState.aptVilla}` : '',
-    locState.directions ? `Directions: ${locState.directions}` : '',
-    locState.receiverName ? `Receiver: ${locState.receiverName} (${locState.receiverPhone})` : '',
-    `Live Map Pin: ${googleMapsUrl}`
-  ].filter(Boolean).join('\n');
-
-  document.getElementById('whatsapp-ticket-btn').href = `https://wa.me/${ALTOHA_WHATSAPP}?text=${encodeURIComponent(waLines)}`;
-
-  if (submitBtn) {
-    submitBtn.disabled = false;
-    submitBtn.innerHTML = originalBtnHtml;
-  }
-
   closeOrderModal();
-  document.getElementById('confirmed-modal').classList.add('show');
-  document.body.style.overflow = 'hidden';
+  document.getElementById('conf-id').textContent = orderId;
+  document.getElementById('conf-service').textContent = currentLang === 'ar' ? currentOrderService.ar : currentOrderService.en;
+  document.getElementById('conf-priority').textContent = priority;
+  document.getElementById('conf-name').textContent = name;
+  document.getElementById('conf-phone').textContent = phone;
+  document.getElementById('conf-schedule').textContent = `${dateVal} • ${timeVal}`;
+  document.getElementById('conf-address').textContent = fullAddr;
+
+  const waText = encodeURIComponent(
+    `Hello AL-TOHA! New Booking Confirmed:\nID: #${orderId}\nService: ${currentOrderService.en}\nPriority: ${priority}\nName: ${name}\nPhone: ${phone}\nSchedule: ${dateVal} (${timeVal})\nLocation: ${fullAddr}\nMap: ${googleMapsUrl}`
+  );
+  document.getElementById('conf-wa-btn').href = `https://wa.me/966502370167?text=${waText}`;
+  document.getElementById('confirmed-modal')?.classList.add('show');
 }
 
 function closeConfirmedModal() {
-  document.getElementById('confirmed-modal').classList.remove('show');
-  document.body.style.overflow = '';
+  document.getElementById('confirmed-modal')?.classList.remove('show');
 }
 
 function openHistoryModal() {
-  renderHistoryList();
-  document.getElementById('history-modal').classList.add('show');
+  const list = document.getElementById('history-list');
+  const orders = loadOrders();
+  if (!orders.length) {
+    list.innerHTML = `<div class="text-center py-10 text-xs text-zinc-400 font-semibold">${currentLang === 'ar' ? 'لا توجد طلبات محفوظة بعد.' : 'No saved orders yet.'}</div>`;
+  } else {
+    list.innerHTML = orders.map((o) => `
+      <div class="bg-zincx-soft border border-zinc-200 rounded-2xl p-3.5 text-xs space-y-1">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-mono font-bold text-ink">#${escapeHtml(o.orderId)}</span>
+          <span class="px-2 py-0.5 rounded-full bg-ink text-white text-[10px] font-bold">${escapeHtml(o.priority || 'Standard')}</span>
+        </div>
+        <p class="font-bold text-ink text-sm">${escapeHtml(currentLang === 'ar' ? (o.serviceAr || o.service) : (o.serviceEn || o.service))}</p>
+        <p class="text-zinc-600">${escapeHtml(o.schedule || o.date || '')}</p>
+        <p class="text-zinc-500 truncate">${escapeHtml(o.address || '')}</p>
+      </div>
+    `).join('');
+  }
+  document.getElementById('history-modal')?.classList.add('show');
   document.body.style.overflow = 'hidden';
 }
 
 function closeHistoryModal() {
-  document.getElementById('history-modal').classList.remove('show');
+  document.getElementById('history-modal')?.classList.remove('show');
   document.body.style.overflow = '';
 }
 
 function clearHistory() {
   saveOrders([]);
-  renderHistoryList();
+  openHistoryModal();
   showToast('History cleared', 'تم مسح السجل');
 }
 
-function renderHistoryList() {
-  const listEl = document.getElementById('history-list');
-  const clearBtn = document.getElementById('clear-history-btn');
-  const q = (document.getElementById('history-search')?.value || '').trim().toLowerCase();
-  if (!listEl) return;
-
-  const orders = loadOrders();
-  updateHistoryBadges(orders.length);
-  if (clearBtn) clearBtn.classList.toggle('hidden', orders.length === 0);
-
-  const filtered = q
-    ? orders.filter(o => (`${o.orderId} ${o.service} ${o.address} ${o.district}`).toLowerCase().includes(q))
-    : orders;
-
-  if (filtered.length === 0) {
-    listEl.innerHTML = `<div class="text-center py-8 text-xs text-zinc-400">${currentLang === 'ar' ? 'لا توجد طلبات محفوظة' : 'No saved orders yet.'}</div>`;
-    return;
-  }
-
-  listEl.innerHTML = filtered.map(o => `
-    <div class="border border-zinc-200 rounded-2xl p-3.5 bg-zincx-surface space-y-1.5">
-      <div class="flex items-center justify-between gap-2">
-        <span class="font-mono font-bold text-xs text-ink" dir="ltr">#${escapeHtml(o.orderId)}</span>
-        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white border border-zinc-200 text-zinc-700">${escapeHtml(o.priority)}</span>
-      </div>
-      <p class="font-heading font-bold text-sm text-ink">${escapeHtml(currentLang === 'ar' ? (o.serviceAr || o.service) : (o.serviceEn || o.service))}</p>
-      <p class="text-[11px] text-zinc-600 line-clamp-2">${escapeHtml(o.address || o.district)}</p>
-      <div class="flex items-center justify-between pt-2 border-t border-zinc-200 text-[10.5px]">
-        <span class="font-mono text-zinc-500" dir="ltr">${escapeHtml(o.date)} • ${escapeHtml(o.timeSlot)}</span>
-        ${o.location?.googleMapsUrl ? `<a href="${escapeHtml(o.location.googleMapsUrl)}" target="_blank" class="font-bold text-ink underline">${currentLang === 'ar' ? 'الخريطة' : 'Map Pin'}</a>` : ''}
-      </div>
-    </div>
-  `).join('');
-}
-
 /* =========================================================
-   NORA AI CHAT WIDGET (LANGUAGE-FIRST + PHOTO + GPS)
+   AL TOHA SUPPORT CHAT WIDGET (PREMIUM UI + REQUIRED GPS ORDER)
    ========================================================= */
 let noraLang = '';
 let noraSessionId = localStorage.getItem('nora_session_id') || (`web-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`);
 localStorage.setItem('nora_session_id', noraSessionId);
 let noraAttachedFile = null;
 let noraAttachedGps = null;
+let saraOrderLocation = null;
+
+const SARA_BOT_ICON_SVG = `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>`;
 
 const NORA_GREETINGS = {
-  ar: 'مرحباً بحضرتك سيدي! أنا نورة من شركة أل توها للخدمات في الرياض. كيف يمكنني مساعدتك اليوم؟ (تكييف، تنظيف عميق، سباكة، كهرباء أو مكافحة حشرات)',
-  bn: 'আসসালামু আলাইকুম স্যার! আমি NORA, AL-TOHA Service Company (রিয়াদ) থেকে বলছি। আপনাকে আজ কীভাবে সাহায্য করতে পারি স্যার? (AC, ক্লিনিং, প্লাম্বিং, ইলেকট্রিক্যাল বা পেস্ট কন্ট্রোল)',
-  hi: 'नमस्ते सर! मैं NORA हूँ, AL-TOHA Service Company (रियाद) से। आज मैं आपकी क्या मदद कर सकती हूँ सर? (AC, डीप क्लीनिंग, प्लंबिंग, इलेक्ट्रिकल या पेस्ट कंट्रोल)',
-  en: 'Hello Sir! I am NORA from AL-TOHA Service Company, Riyadh. How may I assist you today, Sir? (AC, Deep Cleaning, Plumbing, Electrical, or Pest Control)',
-  ne: 'नमस्ते सर! म NORA हुँ, AL-TOHA Service Company (रियाद) बाट। आज म हजुरलाई कसरी सहयोग गर्न सक्छु सर? (AC, क्लिनिङ, प्लम्बिङ, इलेक्ट्रिकल वा पेस्ट कन्ट्रोल)',
-  tl: 'Hello Sir! Ako po si NORA mula sa AL-TOHA Service Company sa Riyadh. Paano ko po kayo matutulungan ngayon, Sir?'
+  ar: 'مرحباً! أنا سارة من دعم أل توها في الرياض. كيف يمكنني مساعدتك اليوم؟',
+  bn: 'আসসালামু আলাইকুম! আমি SARA, AL TOHA SUPPORT (রিয়াদ) থেকে বলছি। কীভাবে সাহায্য করতে পারি?',
+  hi: 'नमस्ते! मैं SARA हूँ, AL TOHA SUPPORT (रियाद) से। आज मैं आपकी क्या मदद कर सकती हूँ?',
+  en: 'Hello! I am SARA from AL TOHA SUPPORT, Riyadh. How can I help you today?',
+  ne: 'नमस्ते! म SARA हुँ, AL TOHA SUPPORT (रियाद) बाट। म हजुरलाई कसरी सहयोग गर्न सक्छु?',
+  tl: 'Hello! Ako si SARA mula sa AL TOHA SUPPORT sa Riyadh. Paano po ako makakatulong?'
 };
+
+function getChatTimeStr() {
+  return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+}
 
 function toggleNoraChat() {
   const win = document.getElementById('nora-window');
   const open = win.classList.toggle('open');
   if (open && document.getElementById('nora-messages').children.length === 0) {
-    appendNoraMsg('bot', 'Welcome, Sir! Please choose your language below so I can assist you comfortably.');
+    appendNoraMsg('bot', 'Welcome to AL TOHA SUPPORT! Please select your language below.');
   }
 }
 
-function appendNoraMsg(role, text, imgUrl = '') {
+function appendNoraMsg(role, text, imgUrl = '', isTyping = false) {
   const box = document.getElementById('nora-messages');
   if (!box) return null;
-  const div = document.createElement('div');
-  div.className = `nora-msg ${role === 'user' ? 'nora-msg-user' : 'nora-msg-bot'}`;
+
+  const row = document.createElement('div');
+  row.className = `sara-row ${role === 'user' ? 'sara-row-user' : ''}`;
+
+  if (role !== 'user') {
+    const av = document.createElement('div');
+    av.className = 'sara-bot-avatar';
+    av.innerHTML = SARA_BOT_ICON_SVG;
+    row.appendChild(av);
+  }
+
+  const bubble = document.createElement('div');
+  bubble.className = `nora-msg ${role === 'user' ? 'nora-msg-user' : 'nora-msg-bot'}`;
+
   if (imgUrl) {
     const img = document.createElement('img');
     img.src = imgUrl;
-    img.className = 'w-full max-w-[200px] rounded-xl mb-1.5 object-cover border border-black/10';
-    div.appendChild(img);
+    img.className = 'w-full max-w-[195px] rounded-xl mb-1.5 object-cover border border-black/10';
+    bubble.appendChild(img);
   }
-  const span = document.createElement('span');
-  span.textContent = text;
-  div.appendChild(span);
-  box.appendChild(div);
+
+  const body = document.createElement('span');
+  body.className = 'sara-msg-body';
+  if (isTyping) {
+    body.innerHTML = `<span class="sara-typing-dots"><span></span><span></span><span></span></span>`;
+  } else {
+    body.textContent = text;
+  }
+  bubble.appendChild(body);
+
+  if (!isTyping) {
+    const tm = document.createElement('span');
+    tm.className = 'sara-msg-time';
+    tm.textContent = getChatTimeStr();
+    bubble.appendChild(tm);
+  }
+
+  row.appendChild(bubble);
+  box.appendChild(row);
   box.scrollTop = box.scrollHeight;
-  return div;
+  return bubble;
 }
 
 function setNoraLanguage(code, label) {
   noraLang = code;
   document.getElementById('nora-lang-picker').classList.add('hidden');
   document.getElementById('nora-form').classList.remove('hidden');
-  document.getElementById('nora-status-text').textContent = `Online • ${label}`;
+  document.getElementById('sara-quick-bar')?.classList.remove('hidden');
+  document.getElementById('nora-status-text').textContent = `SARA • ${label}`;
   appendNoraMsg('bot', NORA_GREETINGS[code] || NORA_GREETINGS.en);
   document.getElementById('nora-input')?.focus();
 }
@@ -3690,7 +3439,166 @@ function resetNoraLanguage() {
   noraLang = '';
   document.getElementById('nora-lang-picker').classList.remove('hidden');
   document.getElementById('nora-form').classList.add('hidden');
-  document.getElementById('nora-status-text').textContent = 'Online • Choose language';
+  document.getElementById('sara-quick-bar')?.classList.add('hidden');
+  document.getElementById('nora-status-text').textContent = 'SARA • Choose language';
+}
+
+function sendSaraShortcut(serviceText) {
+  const input = document.getElementById('nora-input');
+  if (!input) return;
+  input.value = `I need ${serviceText}`;
+  document.getElementById('nora-form')?.requestSubmit();
+}
+
+function openSaraInlineBooking() {
+  const box = document.getElementById('nora-messages');
+  if (!box) return;
+  document.getElementById('sara-inline-order-card')?.remove();
+
+  if (noraAttachedGps) {
+    saraOrderLocation = { ...noraAttachedGps };
+  } else if (locState.isPinned) {
+    saraOrderLocation = {
+      lat: Number(locState.lat.toFixed(6)),
+      lng: Number(locState.lng.toFixed(6)),
+      address: buildFullAddressString()
+    };
+  } else {
+    saraOrderLocation = null;
+  }
+
+  const card = document.createElement('div');
+  card.id = 'sara-inline-order-card';
+  card.className = 'w-full bg-white border border-zinc-200 rounded-2xl p-3 space-y-2 shadow-sm';
+  card.innerHTML = `
+    <div class="flex items-center justify-between">
+      <p class="font-heading font-extrabold text-xs text-ink flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        Quick In-Chat Order
+      </p>
+      <span class="text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-600">GPS Required</span>
+    </div>
+    <select id="sara-svc" class="bw-field w-full px-2.5 py-2 rounded-xl text-xs font-semibold">
+      <option value="Air Conditioner">Air Conditioner</option>
+      <option value="Deep Cleaning">Deep Cleaning</option>
+      <option value="Plumber">Plumber</option>
+      <option value="Electrician">Electrician</option>
+      <option value="Pest Control Service">Pest Control</option>
+    </select>
+    <input id="sara-name" type="text" placeholder="Your Full Name" class="bw-field w-full px-2.5 py-2 rounded-xl text-xs font-medium">
+    <input id="sara-phone" type="tel" placeholder="+966 5X XXX XXXX" dir="ltr" class="bw-field w-full px-2.5 py-2 rounded-xl text-xs font-mono font-semibold">
+    <button type="button" id="sara-gps-btn" onclick="captureSaraOrderGps()" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl border ${saraOrderLocation ? 'border-emerald-500 bg-emerald-50 text-emerald-800' : 'border-zinc-300 bg-zincx-soft text-ink'} text-xs font-bold transition">
+      <span class="flex items-center gap-1.5 truncate">
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+        <span id="sara-gps-label" class="truncate">${saraOrderLocation ? `Captured: ${escapeHtml(saraOrderLocation.address)}` : 'Capture Live GPS Location *'}</span>
+      </span>
+      <span class="text-[10px] underline shrink-0">${saraOrderLocation ? 'Update' : 'Locate'}</span>
+    </button>
+    <input id="sara-addr" type="text" placeholder="Apt / Villa / Landmark (optional)" class="bw-field w-full px-2.5 py-2 rounded-xl text-xs font-medium" value="${escapeHtml(saraOrderLocation?.address || '')}">
+    <button type="button" onclick="submitSaraInlineOrder()" class="w-full bg-ink text-white font-bold py-2.5 rounded-xl text-xs hover:opacity-90 transition flex items-center justify-center gap-1.5">
+      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      Book &amp; Confirm Order
+    </button>
+  `;
+  box.appendChild(card);
+  box.scrollTop = box.scrollHeight;
+}
+
+function captureSaraOrderGps() {
+  const lbl = document.getElementById('sara-gps-label');
+  const btn = document.getElementById('sara-gps-btn');
+  const addrInput = document.getElementById('sara-addr');
+  if (!navigator.geolocation) {
+    showToast('GPS not supported on this device', 'الموقع غير مدعوم', true);
+    return;
+  }
+  if (lbl) lbl.textContent = 'Capturing live GPS...';
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      const lat = Number(pos.coords.latitude.toFixed(6));
+      const lng = Number(pos.coords.longitude.toFixed(6));
+      const coordStr = `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+      saraOrderLocation = { lat, lng, address: coordStr };
+      noraAttachedGps = { lat, lng, address: coordStr };
+      if (btn) {
+        btn.classList.remove('border-zinc-300', 'bg-zincx-soft', 'text-ink', 'border-red-500', 'bg-red-50');
+        btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-800');
+      }
+      if (lbl) lbl.textContent = `GPS Captured: ${coordStr}`;
+      if (addrInput && !addrInput.value.trim()) addrInput.value = coordStr;
+      showToast('Live GPS captured', 'تم تحديد موقعك بنجاح');
+    },
+    () => {
+      if (lbl) lbl.textContent = 'Enable GPS permission & retry *';
+      if (btn) btn.classList.add('border-red-500', 'bg-red-50');
+      showToast('Please allow GPS permission', 'يرجى تفعيل صلاحية الموقع', true);
+    },
+    { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
+  );
+}
+
+async function submitSaraInlineOrder() {
+  const svc = document.getElementById('sara-svc')?.value || 'Air Conditioner';
+  const name = (document.getElementById('sara-name')?.value || '').trim();
+  const phone = (document.getElementById('sara-phone')?.value || '').trim();
+  const noteAddr = (document.getElementById('sara-addr')?.value || '').trim();
+
+  if (!name || !phone) {
+    showToast('Please enter name & phone number', 'يرجى إدخال الاسم ورقم الجوال', true);
+    return;
+  }
+  if (!saraOrderLocation || typeof saraOrderLocation.lat !== 'number') {
+    document.getElementById('sara-gps-btn')?.classList.add('border-red-500', 'bg-red-50');
+    showToast('Please capture live GPS location first', 'يرجى تحديد موقع GPS أولاً', true);
+    return;
+  }
+
+  const orderId = `ALTOHA-${Math.floor(100000 + Math.random() * 900000)}`;
+  const dateVal = getRiyadhDateISO(0);
+  const googleMapsUrl = `https://www.google.com/maps?q=${saraOrderLocation.lat},${saraOrderLocation.lng}`;
+  const fullAddr = noteAddr || saraOrderLocation.address;
+
+  const payload = {
+    orderId,
+    source: 'sara-chat',
+    service: svc,
+    serviceEn: svc,
+    serviceAr: svc,
+    customerName: name,
+    phone,
+    priority: 'Standard',
+    date: dateVal,
+    timeSlot: 'ASAP',
+    schedule: `${dateVal} (ASAP)`,
+    address: fullAddr,
+    district: fullAddr,
+    location: {
+      lat: saraOrderLocation.lat,
+      lng: saraOrderLocation.lng,
+      googleMapsUrl,
+      fullAddress: fullAddr
+    },
+    lang: noraLang || currentLang,
+    createdAt: new Date().toISOString()
+  };
+
+  try {
+    await fetch(`${ALTOHA_API_BASE}/api/orders`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+  } catch (err) {
+    console.warn('In-chat order sync warning:', err?.message || err);
+  }
+
+  const orders = loadOrders();
+  orders.unshift(payload);
+  saveOrders(orders.slice(0, 50));
+
+  document.getElementById('sara-inline-order-card')?.remove();
+  appendNoraMsg('bot', `Order Confirmed!\nID: #${orderId}\nService: ${svc}\nName: ${name}\nPhone: ${phone}\nGPS: ${saraOrderLocation.lat}, ${saraOrderLocation.lng}\nMap: ${googleMapsUrl}\nOur Riyadh team will contact you shortly.`);
+  showToast('Order confirmed with GPS', 'تم تأكيد الطلب مع الموقع');
 }
 
 function onNoraImageSelect(e) {
@@ -3708,10 +3616,11 @@ function onNoraImageSelect(e) {
 
 function attachNoraGps() {
   if (locState.isPinned) {
-    noraAttachedGps = { lat: locState.lat, lng: locState.lng, address: buildFullAddressString() };
+    noraAttachedGps = { lat: Number(locState.lat.toFixed(6)), lng: Number(locState.lng.toFixed(6)), address: buildFullAddressString() };
+    saraOrderLocation = { ...noraAttachedGps };
     const prev = document.getElementById('nora-attach-preview');
     document.getElementById('nora-preview-img').classList.add('hidden');
-    document.getElementById('nora-preview-label').textContent = `📍 ${locState.title}`;
+    document.getElementById('nora-preview-label').textContent = `GPS: ${locState.title}`;
     prev.classList.remove('hidden');
     return;
   }
@@ -3726,9 +3635,10 @@ function attachNoraGps() {
       lng: Number(pos.coords.longitude.toFixed(6)),
       address: `${pos.coords.latitude.toFixed(5)}, ${pos.coords.longitude.toFixed(5)}`
     };
+    saraOrderLocation = { ...noraAttachedGps };
     const prev = document.getElementById('nora-attach-preview');
     document.getElementById('nora-preview-img').classList.add('hidden');
-    document.getElementById('nora-preview-label').textContent = `📍 GPS: ${noraAttachedGps.address}`;
+    document.getElementById('nora-preview-label').textContent = `GPS: ${noraAttachedGps.address}`;
     prev.classList.remove('hidden');
   }, () => showToast('GPS permission denied', 'تم رفض صلاحية الموقع', true), { enableHighAccuracy: true, timeout: 10000 });
 }
@@ -3746,7 +3656,7 @@ async function sendNoraMessage(e) {
   const text = (input?.value || '').trim();
   if (!text && !noraAttachedFile && !noraAttachedGps) return;
 
-  const userDisplay = [text, noraAttachedGps ? `📍 ${noraAttachedGps.address} (https://maps.google.com/?q=${noraAttachedGps.lat},${noraAttachedGps.lng})` : ''].filter(Boolean).join('\n');
+  const userDisplay = [text, noraAttachedGps ? `GPS: ${noraAttachedGps.address}\nhttps://maps.google.com/?q=${noraAttachedGps.lat},${noraAttachedGps.lng}` : ''].filter(Boolean).join('\n');
   const previewUrl = noraAttachedFile ? URL.createObjectURL(noraAttachedFile) : '';
   appendNoraMsg('user', userDisplay || 'Photo attached', previewUrl);
 
@@ -3755,7 +3665,7 @@ async function sendNoraMessage(e) {
   input.value = '';
   clearNoraAttachment();
 
-  const typingNode = appendNoraMsg('bot', '...');
+  const typingBubble = appendNoraMsg('bot', '', '', true);
   const sendBtn = document.getElementById('nora-send-btn');
   sendBtn.disabled = true;
 
@@ -3784,12 +3694,22 @@ async function sendNoraMessage(e) {
 
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
-    const reply = data.reply || data.message || data.response || 'Thank you, Sir. Could you please share your service type, address, phone number, and preferred date/time?';
-    if (typingNode) typingNode.querySelector('span').textContent = reply;
+    const reply = data.reply || data.message || data.response || 'Thank you! Tap "Book & Order" above to share your GPS and confirm your booking.';
+    if (typingBubble) {
+      typingBubble.querySelector('.sara-msg-body').textContent = reply;
+      const tm = document.createElement('span');
+      tm.className = 'sara-msg-time';
+      tm.textContent = getChatTimeStr();
+      typingBubble.appendChild(tm);
+    }
   } catch (err) {
-    if (typingNode) {
-      typingNode.querySelector('span').textContent =
-        'Sir, our live server is waking up right now. Please tap "Book Now" or message us on WhatsApp (+966 50 237 0167) for instant dispatch!';
+    if (typingBubble) {
+      typingBubble.querySelector('.sara-msg-body').textContent =
+        'Our live server is waking up right now. Tap "Book & Order" above (with GPS capture) or message us on WhatsApp (+966 50 237 0167)!';
+      const tm = document.createElement('span');
+      tm.className = 'sara-msg-time';
+      tm.textContent = getChatTimeStr();
+      typingBubble.appendChild(tm);
     }
   } finally {
     sendBtn.disabled = false;
@@ -3799,53 +3719,32 @@ async function sendNoraMessage(e) {
 }
 
 /* =========================================================
-   GLOBAL KEYBOARD & BACKDROP CLOSERS + INIT
+   GLOBAL KEYBOARD & BOOT
    ========================================================= */
 document.addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape') return;
-  if (document.getElementById('loc-details-modal').classList.contains('show')) return backToMapPicker();
-  if (document.getElementById('loc-map-modal').classList.contains('show')) return closeLocationPicker();
-  if (document.getElementById('confirmed-modal').classList.contains('show')) return closeConfirmedModal();
-  if (document.getElementById('history-modal').classList.contains('show')) return closeHistoryModal();
-  if (document.getElementById('order-modal').classList.contains('show')) return closeOrderModal();
-  if (document.getElementById('side-menu').classList.contains('open')) return toggleMenu();
-});
-
-['order-modal', 'confirmed-modal', 'history-modal'].forEach(id => {
-  document.getElementById(id)?.addEventListener('click', (e) => {
-    if (e.target.id === id) {
-      if (id === 'order-modal') closeOrderModal();
-      if (id === 'confirmed-modal') closeConfirmedModal();
-      if (id === 'history-modal') closeHistoryModal();
-    }
-  });
-});
-
-document.getElementById('loc-details-modal')?.addEventListener('click', (e) => {
-  if (e.target.id === 'loc-details-modal') backToMapPicker();
+  if (e.key === 'Escape') {
+    closeOrderModal();
+    closeLocationMap();
+    closeLocationDetails();
+    closeConfirmedModal();
+    closeHistoryModal();
+    const menu = document.getElementById('side-menu');
+    if (menu?.classList.contains('open')) toggleMenu();
+  }
 });
 
 window.addEventListener('resize', () => {
-  syncAllThumbs();
-  layoutCarousel(true);
+  positionThumb('quick-prio-seg', 'quick-prio-thumb');
+  positionThumb('svc-filter-seg', 'svc-filter-thumb');
+  layoutSvcCarousel(true);
 });
 
-window.addEventListener('DOMContentLoaded', () => {
-  loadSavedLocation();
-  populateDistrictControls();
-  updateCoverageCard();
-  updateEstimator();
-  renderFaq();
-  pickDateOffset(0);
-  updateLocationSummaryUI();
-  updateHistoryBadges(loadOrders().length);
-  initReveals();
-  initCarouselGestures();
-  requestAnimationFrame(() => {
-    syncAllThumbs();
-    layoutCarousel(true);
-    restartSvcAuto();
-  });
+document.addEventListener('DOMContentLoaded', () => {
+  applyLanguage(currentLang);
+  updateHistoryBadges();
+  initScrollEffects();
+  initSvcSwipe();
+  startSvcAuto();
 });
 </script>
 </body>
