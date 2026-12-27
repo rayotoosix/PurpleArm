@@ -1,5 +1,5 @@
-// server.js - AL-TOHA SERVICE COMPANY (FINAL)
-// Language Selection + Gentleman Concierge AI + Instant Order Trigger + Auto-Assign (Render Ready)
+// server.js - AL-TOHA SERVICE COMPANY (FINAL SYNCED)
+// NORA Concierge AI + Rich Map Pin Location + Website Order + Auto-Assign (Render Ready)
 
 try { require('dotenv').config(); } catch (_) {}
 const express = require('express');
@@ -102,7 +102,125 @@ function getRiyadhClockInfo() {
   };
 }
 
-// --- 1.3 Utility Helpers ---
+// --- 1.3 Utility & Location Helpers ---
+const LANG_MAP = {
+  ar: 'Arabic',
+  arabic: 'Arabic',
+  bn: 'Bangla',
+  bangla: 'Bangla',
+  bengali: 'Bangla',
+  hi: 'Hindi',
+  hindi: 'Hindi',
+  en: 'English',
+  english: 'English',
+  ne: 'Nepali',
+  nepali: 'Nepali',
+  tl: 'Filipino',
+  fil: 'Filipino',
+  filipino: 'Filipino',
+  tagalog: 'Filipino',
+};
+
+function normalizeLanguageName(raw) {
+  const key = String(raw || '').trim().toLowerCase();
+  return LANG_MAP[key] || String(raw || '').trim();
+}
+
+function buildGoogleMapsUrl(lat, lng) {
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+  return `https://www.google.com/maps?q=${lat.toFixed(6)},${lng.toFixed(6)}`;
+}
+
+function toFiniteCoord(val, fallback) {
+  const n = Number(val);
+  return Number.isFinite(n) && n !== 0 ? n : fallback;
+}
+
+function extractRichLocation(src = {}) {
+  const locObj = (src.location && typeof src.location === 'object' && !Array.isArray(src.location))
+    ? src.location
+    : {};
+  const coordsObj = (locObj.coords && typeof locObj.coords === 'object') ? locObj.coords : {};
+
+  const lat = toFiniteCoord(locObj.lat ?? coordsObj.lat ?? src.lat, 24.7136);
+  const lng = toFiniteCoord(locObj.lng ?? coordsObj.lng ?? src.lng, 46.6753);
+  const accRaw = locObj.accuracyMeters ?? src.accuracyMeters;
+  const accuracyMeters = Number.isFinite(Number(accRaw)) && Number(accRaw) > 0
+    ? Math.round(Number(accRaw))
+    : null;
+
+  const addressType = String(locObj.addressType || src.addressType || '').trim();
+  const aptVilla = String(locObj.aptVilla || src.aptVilla || '').trim();
+  const nationalAddress = String(locObj.nationalAddress || src.nationalAddress || '').trim().toUpperCase();
+  const directions = String(locObj.directions || src.directions || '').trim();
+  const nickname = String(locObj.nickname || src.nickname || '').trim();
+  const title = String(locObj.title || src.title || '').trim();
+  const subtitle = String(locObj.subtitle || src.subtitle || '').trim();
+  const receiverName = String(locObj.receiverName || src.receiverName || '').trim();
+  const receiverPhone = String(locObj.receiverPhone || src.receiverPhone || '').trim();
+  const area = String(src.district || src.area || locObj.area || src.districtEn || 'Riyadh').trim();
+
+  const rawAddress = typeof src.location === 'string'
+    ? src.location.trim()
+    : String(src.address || locObj.fullAddress || '').trim();
+  const fullAddress = rawAddress || [
+    nickname,
+    addressType,
+    aptVilla ? `Apt/Villa: ${aptVilla}` : '',
+    nationalAddress,
+    title || area,
+    directions ? `(${directions})` : '',
+  ].filter(Boolean).join(', ') || `${area}, Riyadh`;
+
+  const googleMapsUrl = String(locObj.googleMapsUrl || src.googleMapsUrl || '').trim()
+    || buildGoogleMapsUrl(lat, lng);
+
+  const extraNoteLines = [];
+  if (nickname || addressType) extraNoteLines.push(`Type: ${[nickname, addressType].filter(Boolean).join(' / ')}`);
+  if (aptVilla) extraNoteLines.push(`Apt/Villa: ${aptVilla}`);
+  if (nationalAddress) extraNoteLines.push(`National Addr: ${nationalAddress}`);
+  if (directions) extraNoteLines.push(`Directions: ${directions}`);
+  if (receiverName || receiverPhone) {
+    extraNoteLines.push(`Receiver: ${[receiverName, receiverPhone].filter(Boolean).join(' - ')}`);
+  }
+
+  return {
+    area,
+    lat: Number(lat.toFixed(6)),
+    lng: Number(lng.toFixed(6)),
+    accuracyMeters,
+    googleMapsUrl,
+    addressType,
+    aptVilla,
+    nationalAddress,
+    directions,
+    nickname,
+    title,
+    subtitle,
+    fullAddress,
+    receiverName,
+    receiverPhone,
+    extraNoteSummary: extraNoteLines.join(' | '),
+    locationDoc: {
+      lat: Number(lat.toFixed(6)),
+      lng: Number(lng.toFixed(6)),
+      accuracyMeters,
+      googleMapsUrl,
+      area,
+      addressType,
+      aptVilla,
+      nationalAddress,
+      directions,
+      nickname,
+      title,
+      subtitle,
+      fullAddress,
+      receiverName,
+      receiverPhone,
+    },
+  };
+}
+
 function stripDataUrlPrefix(b64) {
   const s = String(b64 || '').trim();
   const idx = s.indexOf('base64,');
@@ -461,29 +579,43 @@ app.get('/api/chat-health', async (req, res) => {
   res.json(status);
 });
 
-// --- 2.2 AI CHAT + VISION ---
+// --- 2.2 AI CHAT + VISION (NORA) ---
 app.post('/api/chat', async (req, res) => {
   try {
     const {
       userId,
+      sessionId,
       message = '',
       imageBase64 = null,
+      image = null,
       imageMime = 'image/jpeg',
       location = {},
       history = [],
       preferredLanguage = '',
+      language = '',
     } = req.body;
 
-    const areaFromDropdown = typeof location === 'string' ? location : (location?.area || '');
-    const coords = (location && typeof location === 'object' && location.coords) ? location.coords : null;
-    const finalMime = imageBase64 ? detectMimeType(imageBase64, imageMime) : 'image/jpeg';
+    const resolvedUserId = userId || sessionId || 'guest';
+    const resolvedImageB64 = imageBase64 || image || null;
+    const resolvedLang = normalizeLanguageName(preferredLanguage || language);
+
+    const locObj = (location && typeof location === 'object') ? location : {};
+    const areaFromDropdown = typeof location === 'string'
+      ? location
+      : (locObj.area || locObj.title || locObj.address || '');
+    const coords = locObj.coords
+      || ((Number.isFinite(Number(locObj.lat)) && Number.isFinite(Number(locObj.lng)))
+          ? { lat: Number(locObj.lat), lng: Number(locObj.lng) }
+          : null);
+
+    const finalMime = resolvedImageB64 ? detectMimeType(resolvedImageB64, imageMime) : 'image/jpeg';
     const clock = getRiyadhClockInfo();
     const hasPriorHistory = Array.isArray(history) && history.some(h => h && h.text);
 
     const [priceSnap, settingsDoc, photoUrl] = await Promise.all([
       db.collection('priceTable').get(),
       db.collection('adminSettings').doc('default').get(),
-      imageBase64 ? uploadBase64ToStorage(imageBase64, finalMime, 'chat_photos') : Promise.resolve(null),
+      resolvedImageB64 ? uploadBase64ToStorage(resolvedImageB64, finalMime, 'chat_photos') : Promise.resolve(null),
     ]);
 
     const livePriceTable = priceSnap.docs.map(d => {
@@ -501,7 +633,7 @@ app.post('/api/chat', async (req, res) => {
     const activePrices = livePriceTable.length ? livePriceTable : INITIAL_PRICE_TABLE;
 
     const systemPrompt = `
-You are Tariq / Sara — a warm, calm, deeply polite senior customer coordinator & booking concierge at **AL-TOHA SERVICE COMPANY** in Riyadh, Saudi Arabia.
+You are **NORA** — a warm, calm, deeply polite senior customer coordinator & booking concierge at **AL-TOHA SERVICE COMPANY** in Riyadh, Saudi Arabia.
 
 ABOUT AL-TOHA:
 - HQ: An Naseem, Riyadh. Fast 20–30 min arrival in East Riyadh & 24/7 dispatch across ALL Riyadh districts.
@@ -527,7 +659,7 @@ OFFICIAL CHARGES:
 - Applicable VAT stated in final quotation. NEVER mention any "Analysis Fee 10 SAR".
 
 CONVERSATION & AUTO-BOOKING RULES:
-1. **SELECTED LANGUAGE (STRICT):** ${preferredLanguage || 'Auto-detect strictly from the customer message (DO NOT default to Bengali!)'}
+1. **SELECTED LANGUAGE (STRICT):** ${resolvedLang || 'Auto-detect strictly from the customer message (DO NOT default to Bengali!)'}
    - If preferredLanguage is set (Arabic, Bangla, Hindi, English, Nepali, or Filipino), ALWAYS reply strictly in THAT language.
    - If preferredLanguage is empty, strictly mirror the language the customer typed in (e.g., English -> English, Arabic -> Arabic). NEVER default to Bengali unless the user chose Bangla or wrote in Bengali.
 2. **Tone & Respectful Address (STRICT):**
@@ -566,18 +698,18 @@ RETURN ONLY VALID JSON:
 
     const userParts = [
       {
-        text: `User ID: ${userId || 'guest'}
-Preferred Language: ${preferredLanguage || 'Auto-detect'}
-Area Dropdown (fallback only): ${areaFromDropdown || 'Not specified'}
+        text: `User ID: ${resolvedUserId}
+Preferred Language: ${resolvedLang || 'Auto-detect'}
+Area / Location Hint: ${areaFromDropdown || 'Not specified'}
 Customer Message: ${message || '(Customer sent a photo without text. Inspect visible details carefully, explain what you see politely, assess severity, give an honest estimate if in priceTable, and invite them to tap Book & Confirm Order if ready.)'}`,
       },
     ];
 
-    if (imageBase64) {
+    if (resolvedImageB64) {
       userParts.push({
         inlineData: {
           mimeType: finalMime,
-          data: stripDataUrlPrefix(imageBase64),
+          data: stripDataUrlPrefix(resolvedImageB64),
         },
       });
     }
@@ -609,6 +741,12 @@ Customer Message: ${message || '(Customer sent a photo without text. Inspect vis
       ? String(parsed.area).trim()
       : (areaFromDropdown || 'Al Naseem Al Sharqi');
 
+    const draftLocation = {
+      ...(locObj || {}),
+      area: resolvedArea,
+      ...(coords ? { coords, lat: coords.lat, lng: coords.lng } : {}),
+    };
+
     return res.json({
       success: true,
       usedModel,
@@ -617,9 +755,10 @@ Customer Message: ${message || '(Customer sent a photo without text. Inspect vis
       customerConfirmed: Boolean(parsed.customerConfirmed),
       photoUrl: photoUrl || null,
       orderDraft: {
-        userId: userId || 'guest',
+        userId: resolvedUserId,
         area: resolvedArea,
-        location,
+        location: draftLocation,
+        address: locObj.fullAddress || locObj.address || areaFromDropdown || '',
         lat: coords?.lat ?? null,
         lng: coords?.lng ?? null,
         category: parsed.category || 'General Service',
@@ -722,38 +861,63 @@ app.get('/api/ai-logs', async (req, res) => {
   }
 });
 
-// --- 3. ORDER (Website Form) ---
-app.post('/api/order', async (req, res) => {
+// --- 3. ORDER (Website Form — Supports Rich Map Pin + Legacy Flat Payload) ---
+async function handleWebsiteOrder(req, res) {
   try {
+    const body = req.body || {};
     const {
-      orderId, service, serviceType, type, name, phone, district, address,
-      date, preferredDate, preferredTime, timeSlot, notes, dispatchNote,
-      staffNote, amountSar, lat, lng,
-    } = req.body;
+      orderId, service, serviceEn, serviceAr, serviceType, priority, type,
+      name, customerName, phone, date, preferredDate, preferredTime, timeSlot,
+      notes, dispatchNote, staffNote, amountSar, districtEn, districtAr, lang, source,
+    } = body;
 
     const finalOrderId = orderId || `ALTOHA-${Math.floor(100000 + Math.random() * 900000)}`;
+    const finalName = String(name || customerName || '').trim();
+    const finalServiceType = serviceType || priority || type || 'Standard';
     const finalDate = preferredDate || date || getRiyadhTimeString();
     const finalTime = preferredTime || timeSlot || '-';
-    const finalNote = notes || dispatchNote || staffNote || '';
+    const richLoc = extractRichLocation(body);
+
+    const baseNote = String(notes || dispatchNote || staffNote || '').trim();
+    const finalDispatchNote = [baseNote, richLoc.extraNoteSummary].filter(Boolean).join(' | ');
 
     const docData = {
       orderId: finalOrderId,
-      service: service || '',
-      serviceType: serviceType || type || 'Standard',
-      type: type || 'helper',
-      name: name || '',
-      phone: phone || '',
-      district: district || '',
-      address: address || '',
+      source: source || 'website',
+      lang: lang || 'en',
+      service: service || serviceEn || '',
+      serviceEn: serviceEn || service || '',
+      serviceAr: serviceAr || '',
+      serviceType: finalServiceType,
+      priority: priority || finalServiceType,
+      type: type || finalServiceType,
+      name: finalName,
+      customerName: finalName,
+      phone: String(phone || '').trim(),
+      district: richLoc.area,
+      districtEn: districtEn || richLoc.area,
+      districtAr: districtAr || '',
+      address: richLoc.fullAddress,
+      location: richLoc.locationDoc,
+      googleMapsUrl: richLoc.googleMapsUrl,
+      lat: richLoc.lat,
+      lng: richLoc.lng,
+      accuracyMeters: richLoc.accuracyMeters,
+      addressType: richLoc.addressType,
+      aptVilla: richLoc.aptVilla,
+      nationalAddress: richLoc.nationalAddress,
+      directions: richLoc.directions,
+      nickname: richLoc.nickname,
+      receiverName: richLoc.receiverName,
+      receiverPhone: richLoc.receiverPhone,
       date: finalDate,
       preferredDate: finalDate,
       preferredTime: finalTime,
-      notes: finalNote,
-      dispatchNote: dispatchNote || finalNote,
-      staffNote: staffNote || finalNote,
+      timeSlot: finalTime,
+      notes: baseNote || richLoc.extraNoteSummary,
+      dispatchNote: finalDispatchNote,
+      staffNote: String(staffNote || finalDispatchNote),
       amountSar: Number(amountSar) || 0,
-      lat: Number(lat) || 24.7136,
-      lng: Number(lng) || 46.6753,
       status: 'Pending',
       assignedStaffId: null,
       assignedStaffName: null,
@@ -762,16 +926,20 @@ app.post('/api/order', async (req, res) => {
       declineReason: '',
       declinedBy: '',
       proofPhotoUrl: null,
+      riyadhTime: getRiyadhTimeString(),
       createdAt: admin.firestore.FieldValue.serverTimestamp(),
       updatedAt: admin.firestore.FieldValue.serverTimestamp(),
     };
 
     await db.collection('orders').doc(finalOrderId).set(docData);
-    res.json({ success: true, orderId: finalOrderId });
+    res.json({ success: true, orderId: finalOrderId, googleMapsUrl: richLoc.googleMapsUrl });
   } catch (e) {
     res.status(500).json({ success: false, message: e.message });
   }
-});
+}
+
+app.post('/api/order', handleWebsiteOrder);
+app.post('/api/orders', handleWebsiteOrder); // Compatibility alias
 
 // --- 4. Orders List (Admin App) ---
 app.get('/api/orders', async (req, res) => {
@@ -783,7 +951,7 @@ app.get('/api/orders', async (req, res) => {
   }
 });
 
-// --- 4.1 ORDER ASSIGN (Admin Manual + AI Auto-Assign: Role + Rating) ---
+// --- 4.1 ORDER ASSIGN (Admin Manual + AI Auto-Assign: Role + Zone + Rating) ---
 app.post('/api/assign', async (req, res) => {
   try {
     const { orderId, staffId, staffName, staffRole, orderData } = req.body;
@@ -804,12 +972,10 @@ app.post('/api/assign', async (req, res) => {
     // B) AI Auto-Assign (works even when Admin App is closed)
     if (orderData && typeof orderData === 'object') {
       const newOrderId = orderData.orderId || `ALTOHA-${Math.floor(100000 + Math.random() * 900000)}`;
-      const locObj = (orderData.location && typeof orderData.location === 'object') ? orderData.location : {};
-      const area = orderData.area || orderData.district || locObj.area || 'Riyadh';
-      const category = orderData.category || 'General Service';
+      const richLoc = extractRichLocation(orderData);
+      const area = richLoc.area;
+      const category = orderData.category || orderData.service || 'General Service';
       const visitCharge = Number(orderData.visitCharge) || INITIAL_ADMIN_SETTINGS.visitChargeInside;
-      const lat = Number(orderData.lat ?? locObj.coords?.lat) || 24.7136;
-      const lng = Number(orderData.lng ?? locObj.coords?.lng) || 46.6753;
 
       const [staffSnap, ordersSnap] = await Promise.all([
         db.collection('staff_accounts').get(),
@@ -876,6 +1042,8 @@ Pick the single best staff id based on role, zone, and rating. Return JSON: {"st
       const finalStaffId = chosenStaff ? (chosenStaff.id || chosenStaff.docId) : null;
       const finalStatus = chosenStaff ? 'Assigned' : 'Pending Queue';
       const nowRiyadh = getRiyadhTimeString();
+      const baseProblem = String(orderData.problem || orderData.notes || '').trim();
+      const finalDispatchNote = [baseProblem, richLoc.extraNoteSummary].filter(Boolean).join(' | ');
 
       const orderDoc = {
         orderId: newOrderId,
@@ -887,21 +1055,30 @@ Pick the single best staff id based on role, zone, and rating. Return JSON: {"st
         phone: orderData.phone || '',
         district: area,
         area,
-        location: orderData.location || `${area}, Riyadh`,
-        address: orderData.address || `${area}, Riyadh`,
+        location: richLoc.locationDoc,
+        googleMapsUrl: richLoc.googleMapsUrl,
+        address: richLoc.fullAddress,
+        addressType: richLoc.addressType,
+        aptVilla: richLoc.aptVilla,
+        nationalAddress: richLoc.nationalAddress,
+        directions: richLoc.directions,
+        nickname: richLoc.nickname,
+        receiverName: richLoc.receiverName,
+        receiverPhone: richLoc.receiverPhone,
+        accuracyMeters: richLoc.accuracyMeters,
         date: nowRiyadh,
         preferredDate: orderData.preferredDate || nowRiyadh,
         preferredTime: orderData.preferredTime || '-',
-        notes: orderData.problem || '',
-        dispatchNote: orderData.problem || '',
+        notes: baseProblem,
+        dispatchNote: finalDispatchNote,
         staffNote: '',
-        problem: orderData.problem || '',
+        problem: baseProblem,
         amountSar: Number(orderData.amountSar) || 0,
         estimatedPrice: orderData.estimatedPrice || '',
         visitCharge,
         finalPrice: null,
-        lat,
-        lng,
+        lat: richLoc.lat,
+        lng: richLoc.lng,
         status: finalStatus,
         assignedStaffId: finalStaffId,
         assignedStaffName: chosenStaff ? (chosenStaff.name || '') : '',
@@ -913,7 +1090,7 @@ Pick the single best staff id based on role, zone, and rating. Return JSON: {"st
         photoUrl: orderData.photoUrl || null,
         proofPhotoUrl: null,
         riyadhTime: nowRiyadh,
-        source: 'web_ai_chat',
+        source: orderData.source || 'web_ai_chat',
         createdAt: admin.firestore.FieldValue.serverTimestamp(),
         updatedAt: admin.firestore.FieldValue.serverTimestamp(),
       };
